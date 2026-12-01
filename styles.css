@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Portfolio Web App — นายณัฐสิทธิ์ ศรีรักษ์ (Executive Medical Blue Theme)
-   Responsive-First • Safe Area • Glassmorphism • Professional Navy & Blue
+   Portfolio Web App — นายณัฐสิทธิ์ ศรีรักษ์ (Modern Aurora Blue Theme)
+   Animated Aurora Orbs • Dot-Grid Tech Mesh • Glass Cards • Shimmer Hover
    ========================================================================== */
 
 *,
@@ -26,7 +26,8 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
 }
 
 img,
@@ -46,7 +47,7 @@ a {
 input,
 select,
 textarea {
-  font-size: 16px !important; /* ป้องกัน iOS Safari Auto-Zoom */
+  font-size: 16px !important;
 }
 
 /* Fluid Typography */
@@ -60,71 +61,153 @@ textarea {
   line-height: 1.25;
 }
 
-/* Executive Blue Ambient Mesh */
+/* Modern Architectural Dot-Grid + Aurora Mesh */
 .bg-mesh {
+  background-color: #f1f5fb;
   background-image:
-    radial-gradient(at 8% 8%, rgba(29, 78, 216, 0.11) 0px, transparent 50%),
-    radial-gradient(at 92% 14%, rgba(37, 99, 235, 0.11) 0px, transparent 50%),
-    radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.08) 0px, transparent 55%);
+    radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px),
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.16) 0px, transparent 52%),
+    radial-gradient(at 100% 10%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
+    radial-gradient(at 60% 100%, rgba(99, 102, 241, 0.14) 0px, transparent 55%);
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
 }
 
 .dark .bg-mesh {
+  background-color: #060d1f;
   background-image:
-    radial-gradient(at 8% 8%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
-    radial-gradient(at 92% 14%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
-    radial-gradient(at 50% 92%, rgba(29, 78, 216, 0.14) 0px, transparent 55%);
+    radial-gradient(rgba(96, 165, 250, 0.12) 1px, transparent 1px),
+    radial-gradient(at 5% 5%, rgba(37, 99, 235, 0.26) 0px, transparent 52%),
+    radial-gradient(at 95% 12%, rgba(14, 165, 233, 0.22) 0px, transparent 50%),
+    radial-gradient(at 50% 95%, rgba(79, 70, 229, 0.20) 0px, transparent 55%);
+}
+
+/* Animated Floating Aurora Orbs (Behind Content) */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.dark .aurora-orb {
+  opacity: 0.30;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, #3b82f6 0%, #1d4ed8 60%, transparent 100%);
+  animation: floatOrb1 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  top: 28%;
+  right: -120px;
+  background: radial-gradient(circle, #38bdf8 0%, #0284c7 60%, transparent 100%);
+  animation: floatOrb2 22s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 440px;
+  height: 440px;
+  bottom: -140px;
+  left: 30%;
+  background: radial-gradient(circle, #818cf8 0%, #4338ca 60%, transparent 100%);
+  animation: floatOrb3 25s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(70px, 55px) scale(1.12); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-65px, 60px) scale(1.15); }
+}
+
+@keyframes floatOrb3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(55px, -50px) scale(1.1); }
 }
 
 /* Executive Glass Navbar */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .dark .glass-nav {
-  background: rgba(10, 18, 36, 0.86);
+  background: rgba(8, 15, 34, 0.80);
 }
 
-/* Executive Hero Gradient Card */
+/* Executive Hero Animated Gradient Card */
 .executive-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e40af 100%);
+  background: linear-gradient(125deg, #0b1633 0%, #172554 45%, #1d4ed8 85%, #0284c7 100%);
+  background-size: 200% 200%;
+  animation: heroShift 14s ease infinite;
 }
 
+@keyframes heroShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Modern Glass & Shimmer Bento Card */
 .bento-card {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.25s ease,
-              border-color 0.25s ease;
+  position: relative;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
 }
 
 .bento-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px -10px rgba(29, 78, 216, 0.16);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -12px rgba(37, 99, 235, 0.22),
+              0 0 0 1px rgba(59, 130, 246, 0.28);
 }
 
 .dark .bento-card:hover {
-  box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 18px 38px -12px rgba(56, 189, 248, 0.25),
+              0 0 0 1px rgba(96, 165, 250, 0.35);
 }
 
 /* Stylish Placeholder Pattern */
 .placeholder-surface {
   background-image:
-    linear-gradient(135deg, rgba(29, 78, 216, 0.07) 0%, rgba(14, 165, 233, 0.07) 100%),
+    linear-gradient(135deg, rgba(29, 78, 216, 0.08) 0%, rgba(14, 165, 233, 0.08) 100%),
     radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
   background-size: 100% 100%, 16px 16px;
 }
 
 .dark .placeholder-surface {
   background-image:
-    linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%),
+    linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(14, 165, 233, 0.14) 100%),
     radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
 }
 
-/* Subtle Reveal Animation */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -133,7 +216,7 @@ textarea {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .no-scrollbar::-webkit-scrollbar {

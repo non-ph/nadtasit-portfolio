@@ -154,18 +154,27 @@
       )
       .join('');
 
+    const metricCards = [
+      { bar: 'from-amber-400 to-orange-500', tint: 'from-amber-50/90 to-white/90 dark:from-amber-950/35 dark:to-slate-900/90', border: 'border-amber-200/80 dark:border-amber-800/50', text: 'text-amber-600 dark:text-amber-400' },
+      { bar: 'from-blue-500 to-indigo-600', tint: 'from-blue-50/90 to-white/90 dark:from-blue-950/40 dark:to-slate-900/90', border: 'border-blue-200/80 dark:border-blue-800/50', text: 'text-blue-700 dark:text-blue-400' },
+      { bar: 'from-sky-400 to-cyan-500', tint: 'from-sky-50/90 to-white/90 dark:from-sky-950/40 dark:to-slate-900/90', border: 'border-sky-200/80 dark:border-sky-800/50', text: 'text-sky-600 dark:text-sky-400' },
+      { bar: 'from-emerald-400 to-teal-500', tint: 'from-emerald-50/90 to-white/90 dark:from-emerald-950/35 dark:to-slate-900/90', border: 'border-emerald-200/80 dark:border-emerald-800/50', text: 'text-emerald-600 dark:text-emerald-400' }
+    ];
+
     document.getElementById('highlights-grid').innerHTML = highlights
-      .map(
-        (h) => `
-        <div class="bento-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 sm:p-5 shadow-sm print-border">
-          <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${metricStyles[h.accent] || metricStyles.teal}">
+      .map((h, i) => {
+        const st = metricCards[i % metricCards.length];
+        return `
+        <div class="bento-card overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-4 sm:p-5 shadow-sm print-border">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${st.bar}"></div>
+          <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${st.text}">
             ${h.value}
           </div>
           <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1">${h.label}</div>
-          <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${h.sub}</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">${h.sub}</div>
         </div>
-      `
-      )
+      `;
+      })
       .join('');
   }
 
@@ -255,7 +264,8 @@
     document.getElementById('experience-list').innerHTML = experience
       .map(
         (exp) => `
-        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 shadow-sm space-y-3 print-border">
+        <div class="bento-card overflow-hidden rounded-2xl border border-blue-200/70 dark:border-slate-800 bg-gradient-to-br from-white/95 to-blue-50/40 dark:from-slate-900/90 dark:to-blue-950/25 p-5 pl-6 shadow-sm space-y-3 print-border">
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${exp.current ? 'from-blue-600 via-sky-500 to-indigo-600' : 'from-slate-400 to-slate-500'}"></div>
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h4 class="font-bold text-slate-900 dark:text-white text-base">${exp.role}</h4>
@@ -264,7 +274,7 @@
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
               exp.current
-                ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25'
+                ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }">${exp.period}</span>
           </div>
@@ -288,46 +298,55 @@
     document.getElementById('education-list').innerHTML = education
       .map(
         (edu) => `
-        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 sm:p-5 shadow-sm space-y-1.5 print-border">
+        <div class="bento-card overflow-hidden rounded-2xl border border-sky-200/70 dark:border-slate-800 bg-gradient-to-br from-white/95 to-sky-50/40 dark:from-slate-900/90 dark:to-sky-950/20 p-4 sm:p-5 pl-6 shadow-sm space-y-1.5 print-border">
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${edu.current ? 'from-sky-500 to-blue-600' : 'from-indigo-400 to-blue-500'}"></div>
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold ${edu.current ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}">${edu.period}</span>
             ${
               edu.current
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/12 text-sky-700 dark:text-sky-300">${ui.sections.studyingBadge}</span>`
+                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">${ui.sections.studyingBadge}</span>`
                 : ''
             }
           </div>
           <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${edu.degree}</h4>
           <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${edu.institution}</div>
-          ${edu.detail ? `<div class="text-xs font-medium text-blue-700 dark:text-blue-400 pt-1">${edu.detail}</div>` : ''}
+          ${edu.detail ? `<div class="text-xs font-semibold text-blue-700 dark:text-blue-400 pt-1">${edu.detail}</div>` : ''}
         </div>
       `
       )
       .join('');
 
+    const skillPalettes = [
+      { iconBg: 'from-blue-600 to-indigo-600', cardTint: 'from-white/95 to-blue-50/50 dark:from-slate-900/90 dark:to-blue-950/30', border: 'border-blue-200/80 dark:border-blue-900/60', tag: 'bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200 border-blue-200/80 dark:border-blue-800/70' },
+      { iconBg: 'from-sky-500 to-cyan-600', cardTint: 'from-white/95 to-sky-50/50 dark:from-slate-900/90 dark:to-sky-950/30', border: 'border-sky-200/80 dark:border-sky-900/60', tag: 'bg-sky-50 dark:bg-sky-950/70 text-sky-800 dark:text-sky-200 border-sky-200/80 dark:border-sky-800/70' },
+      { iconBg: 'from-indigo-500 to-violet-600', cardTint: 'from-white/95 to-indigo-50/50 dark:from-slate-900/90 dark:to-indigo-950/30', border: 'border-indigo-200/80 dark:border-indigo-900/60', tag: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-200 border-indigo-200/80 dark:border-indigo-800/70' },
+      { iconBg: 'from-teal-500 to-emerald-600', cardTint: 'from-white/95 to-teal-50/50 dark:from-slate-900/90 dark:to-teal-950/30', border: 'border-teal-200/80 dark:border-teal-900/60', tag: 'bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200 border-teal-200/80 dark:border-teal-800/70' }
+    ];
+
     document.getElementById('skills-grid').innerHTML = skills
-      .map(
-        (sk) => `
-        <div class="bento-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 shadow-sm space-y-3 print-border">
+      .map((sk, i) => {
+        const p = skillPalettes[i % skillPalettes.length];
+        return `
+        <div class="bento-card overflow-hidden rounded-2xl border ${p.border} bg-gradient-to-br ${p.cardTint} p-5 shadow-sm space-y-3 print-border">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/12 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.iconBg} text-white shadow-sm flex items-center justify-center shrink-0">
               <i data-lucide="${sk.icon}" class="w-5 h-5"></i>
             </div>
             <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${sk.title}</h4>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${sk.desc}</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${sk.desc}</p>
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${sk.tags
               .map(
                 (t) => `
-              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">${t}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${p.tag}">${t}</span>
             `
               )
               .join('')}
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join('');
   }
 
