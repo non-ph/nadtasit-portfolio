@@ -1,0 +1,935 @@
+// ============================================================================
+// Portfolio Web App Controller — นายณัฐสิทธิ์ ศรีรักษ์
+// Bilingual (TH/EN) • Interactive Live Demo (3 Systems) • Lightbox • Theme
+// ============================================================================
+
+(function () {
+  let currentLang = localStorage.getItem('nadtasit-lang') || 'th';
+  let activeCertCategory = 'all';
+  let activeDemoId = 'smart-mra';
+
+  const getData = () => PORTFOLIO_DATA[currentLang] || PORTFOLIO_DATA.th;
+
+  // ---------- Style Maps ----------
+  const badgeStyles = {
+    sky: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25',
+    teal: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25',
+    emerald: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25',
+    amber: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25'
+  };
+
+  const metricStyles = {
+    amber: 'text-amber-600 dark:text-amber-400',
+    sky: 'text-sky-600 dark:text-sky-400',
+    teal: 'text-teal-600 dark:text-teal-400',
+    emerald: 'text-emerald-600 dark:text-emerald-400'
+  };
+
+  // ---------- Helper: Nested Key Lookup ----------
+  function getNested(obj, path) {
+    return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
+  }
+
+  // ---------- Apply Static i18n Labels ----------
+  function applyI18n() {
+    const { ui } = getData();
+    document.documentElement.lang = currentLang;
+    document.getElementById('lang-label').textContent = currentLang.toUpperCase();
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const val = getNested(ui, el.getAttribute('data-i18n'));
+      if (val) el.textContent = val;
+    });
+  }
+
+  // ---------- Smart Image with Auto-Fallback Placeholder ----------
+  function createSmartImageHTML({ src, alt, hint, icon = 'image', aspectClass = 'aspect-[16/10]', darkBg = false }) {
+    const fileName = src.split('/').pop();
+    const labelText = hint || fileName;
+    const textMuted = darkBg ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400';
+    const textMain = darkBg ? 'text-slate-200' : 'text-slate-700 dark:text-slate-200';
+
+    return `
+      <div class="relative w-full ${aspectClass} overflow-hidden placeholder-surface flex items-center justify-center">
+        <img
+          src="${src}"
+          alt="${alt}"
+          loading="lazy"
+          class="w-full h-full object-cover relative z-10"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2">
+          <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-600 dark:text-teal-400">
+            <i data-lucide="${icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs font-semibold ${textMain} line-clamp-2 max-w-[220px]">${alt}</div>
+          <div class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800/80 ${textMuted}">
+            assets/${labelText.replace(/^assets\//, '')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- Render Hero & Profile ----------
+  function renderProfile() {
+    const { profile, highlights, ui } = getData();
+    document.getElementById('hero-license-no').textContent = profile.license.number;
+    document.getElementById('hero-name-th').textContent = profile.nameTh;
+    document.getElementById('hero-name-en').textContent = profile.nameEn;
+    document.getElementById('hero-subtitle').textContent = `${profile.role} • ${profile.subtitle}`;
+    document.getElementById('hero-objective').textContent = profile.careerObjective;
+
+    document.getElementById('profile-photo-container').innerHTML = `
+      <div class="relative w-full h-full placeholder-surface flex items-center justify-center">
+        <img
+          src="${profile.photo}"
+          alt="${profile.nameTh}"
+          class="w-full h-full object-cover object-top relative z-10"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center gap-3">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal-600 to-sky-700 text-white flex items-center justify-center text-2xl font-bold shadow-md">
+            ${profile.initials}
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">${ui.hero.photoPlaceholderTitle}</div>
+            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1 px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">
+              ${profile.photo}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('personal-info-list').innerHTML = profile.personal
+      .map(
+        (item) => `
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="${item.icon}" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+          <div class="min-w-0">
+            <span class="text-slate-500 dark:text-slate-400">${item.label}:</span>
+            <span class="font-medium text-slate-800 dark:text-slate-200 ml-1">${item.value}</span>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    document.getElementById('highlights-grid').innerHTML = highlights
+      .map(
+        (h) => `
+        <div class="bento-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 sm:p-5 shadow-sm print-border">
+          <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${metricStyles[h.accent] || metricStyles.teal}">
+            ${h.value}
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1">${h.label}</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${h.sub}</div>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  // ---------- Render 4 Innovations ----------
+  function renderInnovations() {
+    const { innovations, ui } = getData();
+    document.getElementById('innovations-grid').innerHTML = innovations
+      .map((item) => {
+        const coverImg = item.images[0];
+        return `
+          <article class="bento-card group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+            <div onclick="openInnovationModal('${item.id}')" class="relative border-b border-slate-200/80 dark:border-slate-800 cursor-pointer">
+              ${createSmartImageHTML({
+                src: coverImg.src,
+                alt: coverImg.caption,
+                icon: item.id === 'patent-27248' ? 'file-badge' : 'monitor-smartphone',
+                aspectClass: 'aspect-[16/9]'
+              })}
+              <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+                #${item.number} • ${item.category}
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div onclick="openInnovationModal('${item.id}')" class="space-y-2.5 cursor-pointer">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeStyles[item.badgeColor]}">
+                  ${item.badge}
+                </span>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">${item.subtitle}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800 no-print">
+                <button type="button" onclick="openInnovationModal('${item.id}')"
+                  class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                  <span>${ui.sections.viewDetail} (${item.images.length})</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                ${
+                  item.hasLiveDemo
+                    ? `<button type="button" onclick="openLiveDemo('${item.id}')"
+                        class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                        <span>${ui.sections.tryDemo}</span>
+                      </button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  // ---------- Render Publication & Fieldwork ----------
+  function renderPublication() {
+    const { publication } = getData();
+    document.getElementById('pub-badge').textContent = publication.badge;
+    document.getElementById('pub-title').textContent = `“${publication.title}”`;
+    document.getElementById('pub-journal').textContent = publication.journal;
+    document.getElementById('pub-fieldwork').textContent = publication.fieldworkSummary;
+
+    document.getElementById('fieldwork-photos').innerHTML = publication.fieldPhotos
+      .map(
+        (p) => `
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+          ${createSmartImageHTML({
+            src: p.src,
+            alt: p.caption,
+            icon: 'camera',
+            aspectClass: 'aspect-[16/9]'
+          })}
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  // ---------- Render Experience, Education & Skills ----------
+  function renderCareerAndSkills() {
+    const { experience, education, skills, ui } = getData();
+
+    document.getElementById('experience-list').innerHTML = experience
+      .map(
+        (exp) => `
+        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 shadow-sm space-y-3 print-border">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">${exp.role}</h4>
+              <div class="text-sm font-semibold text-teal-700 dark:text-teal-400">${exp.organization}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${exp.department}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+              exp.current
+                ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+            }">${exp.period}</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            ${exp.duties
+              .map(
+                (d) => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-2"></span>
+                <span>${d}</span>
+              </li>
+            `
+              )
+              .join('')}
+          </ul>
+        </div>
+      `
+      )
+      .join('');
+
+    document.getElementById('education-list').innerHTML = education
+      .map(
+        (edu) => `
+        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 sm:p-5 shadow-sm space-y-1.5 print-border">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold ${edu.current ? 'text-teal-600 dark:text-teal-400' : 'text-slate-500 dark:text-slate-400'}">${edu.period}</span>
+            ${
+              edu.current
+                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/12 text-sky-700 dark:text-sky-300">${ui.sections.studyingBadge}</span>`
+                : ''
+            }
+          </div>
+          <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${edu.degree}</h4>
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${edu.institution}</div>
+          ${edu.detail ? `<div class="text-xs font-medium text-teal-700 dark:text-teal-400 pt-1">${edu.detail}</div>` : ''}
+        </div>
+      `
+      )
+      .join('');
+
+    document.getElementById('skills-grid').innerHTML = skills
+      .map(
+        (sk) => `
+        <div class="bento-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 shadow-sm space-y-3 print-border">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+              <i data-lucide="${sk.icon}" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${sk.title}</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${sk.desc}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${sk.tags
+              .map(
+                (t) => `
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">${t}</span>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  // ---------- Render Certificates ----------
+  function renderCertFilters() {
+    const { certificates, ui } = getData();
+    document.getElementById('cert-filters').innerHTML = ui.certCategories
+      .map((cat) => {
+        const label = cat.id === 'all' ? `${cat.label} (${certificates.length})` : cat.label;
+        return `
+          <button type="button" onclick="filterCertificates('${cat.id}')"
+            class="whitespace-nowrap min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+              activeCertCategory === cat.id
+                ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                : 'bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+            }">${label}</button>
+        `;
+      })
+      .join('');
+  }
+
+  function renderCertificates() {
+    const { certificates, additionalTrainings } = getData();
+    const list =
+      activeCertCategory === 'all'
+        ? certificates
+        : certificates.filter((c) => c.category === activeCertCategory);
+
+    document.getElementById('certificates-grid').innerHTML = list
+      .map(
+        (cert) => `
+        <article onclick="openCertLightbox('${cert.id}')"
+          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+          <div class="relative border-b border-slate-200/80 dark:border-slate-800">
+            ${createSmartImageHTML({
+              src: cert.image,
+              alt: cert.title,
+              icon: 'award',
+              aspectClass: 'aspect-[4/3]'
+            })}
+            <span class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-lg bg-slate-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition no-print">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold text-teal-600 dark:text-teal-400">${cert.categoryLabel}</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 leading-snug line-clamp-2">${cert.title}</h4>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <div class="truncate">${cert.issuer}</div>
+              <div class="font-medium text-slate-700 dark:text-slate-300 mt-0.5">${cert.date}</div>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+
+    document.getElementById('additional-trainings-list').innerHTML = additionalTrainings
+      .map(
+        (t) => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+          <span>${t}</span>
+        </li>
+      `
+      )
+      .join('');
+
+    lucide.createIcons();
+  }
+
+  window.filterCertificates = function (catId) {
+    activeCertCategory = catId;
+    renderCertFilters();
+    renderCertificates();
+  };
+
+  // ---------- Render Contact & QR ----------
+  function renderContact() {
+    const { profile, ui } = getData();
+    document.getElementById('footer-motto').textContent = profile.motto;
+    document.getElementById('contact-phone').textContent = profile.contact.phone;
+    document.getElementById('contact-line').textContent = profile.contact.lineId;
+    document.getElementById('contact-email').textContent = profile.contact.email;
+
+    document.getElementById('copy-phone-btn').onclick = () => copyText(profile.contact.phone, ui.sections.copiedPhone);
+    document.getElementById('copy-line-btn').onclick = () => copyText(profile.contact.lineId, ui.sections.copiedLine);
+    document.getElementById('copy-email-btn').onclick = () => copyText(profile.contact.email, ui.sections.copiedEmail);
+
+    const targetUrl =
+      profile.contact.portfolioUrl ||
+      (window.location.protocol.startsWith('http') ? window.location.href : '');
+    const qrBox = document.getElementById('qr-container');
+
+    if (targetUrl) {
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(targetUrl)}`;
+      qrBox.innerHTML = `<img src="${qrApi}" alt="QR Code" class="w-full h-full object-contain p-1" />`;
+    } else {
+      qrBox.innerHTML = `
+        <div class="flex flex-col items-center justify-center p-3 text-slate-500 gap-1.5">
+          <i data-lucide="qr-code" class="w-10 h-10 text-teal-700"></i>
+          <span class="text-[10px] leading-tight">${ui.sections.qrLocalHint}</span>
+        </div>
+      `;
+    }
+  }
+
+  // ---------- Innovation Detail Modal ----------
+  window.openInnovationModal = function (id) {
+    const { innovations, ui } = getData();
+    const item = innovations.find((i) => i.id === id);
+    if (!item) return;
+
+    const badgeEl = document.getElementById('modal-badge');
+    badgeEl.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1 ${badgeStyles[item.badgeColor]}`;
+    badgeEl.textContent = item.badge;
+    document.getElementById('modal-title').textContent = item.title;
+
+    document.getElementById('modal-body').innerHTML = `
+      <div class="space-y-2">
+        <p class="text-sm font-semibold text-teal-700 dark:text-teal-400">${item.subtitle}</p>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.summary}</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${ui.modal.screenshots}</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${item.images
+            .map(
+              (img) => `
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+              ${createSmartImageHTML({ src: img.src, alt: img.caption, icon: 'image', aspectClass: 'aspect-[16/10]' })}
+              <div class="px-3 py-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70">${img.caption}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${ui.modal.features}</h4>
+        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          ${item.features
+            .map(
+              (f) => `
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+              <span>${f}</span>
+            </li>
+          `
+            )
+            .join('')}
+        </ul>
+      </div>
+
+      <div class="rounded-2xl bg-teal-500/10 border border-teal-500/20 p-4 text-sm text-slate-800 dark:text-slate-200">
+        <span class="font-bold text-teal-700 dark:text-teal-300">${ui.modal.impactLabel}</span>${item.impact}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap gap-1.5">
+          ${item.techStack
+            .map(
+              (tech) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tech}</span>`
+            )
+            .join('')}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${
+            item.hasLiveDemo
+              ? `<button type="button" onclick="closeInnovationModal(); openLiveDemo('${item.id}')"
+                  class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>${ui.modal.launchDemo}</span>
+                </button>`
+              : ''
+          }
+          ${
+            item.demoUrl
+              ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold transition">
+                  <span>${ui.modal.openExternal}</span>
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+
+    const modal = document.getElementById('innovation-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  };
+
+  window.closeInnovationModal = function () {
+    const modal = document.getElementById('innovation-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  // ==========================================================================
+  // INTERACTIVE LIVE DEMO SIMULATORS (3 REAL HEALTH SYSTEMS)
+  // ==========================================================================
+  window.openLiveDemo = function (systemId) {
+    activeDemoId = systemId || 'smart-mra';
+    const modal = document.getElementById('live-demo-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    renderLiveDemo();
+  };
+
+  window.switchLiveDemo = function (systemId) {
+    activeDemoId = systemId;
+    renderLiveDemo();
+  };
+
+  function closeLiveDemo() {
+    const modal = document.getElementById('live-demo-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function renderLiveDemo() {
+    const isEn = currentLang === 'en';
+    document.getElementById('demo-modal-heading').textContent = isEn
+      ? 'Interactive Live Demo — Public Health Digital Systems'
+      : 'Interactive Live Demo — ทดลองใช้งาน 3 ระบบจริง';
+
+    ['smart-mra', 'smart-hici', 'epi-triage'].forEach((id) => {
+      const btn = document.getElementById('demo-tab-' + id);
+      if (id === activeDemoId) {
+        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-teal-600 text-white border-teal-600 shadow-sm';
+      } else {
+        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500';
+      }
+    });
+
+    if (activeDemoId === 'smart-mra') renderSmartMraDemo(isEn);
+    else if (activeDemoId === 'smart-hici') renderSmartHiCiDemo(isEn);
+    else renderEpiTriageDemo(isEn);
+
+    lucide.createIcons();
+  }
+
+  // --- DEMO 1: SMART MRA SIMULATOR ---
+  function renderSmartMraDemo(isEn) {
+    const criteria = [
+      { id: 'c1', weight: 18, label: isEn ? '1. Discharge Summary: Principal Dx & Operation (ICD-10)' : '1. Discharge Summary: การวินิจฉัยหลักและหัตถการ (ICD-10)', checked: true },
+      { id: 'c2', weight: 16, label: isEn ? '2. Informed Consent & Signed Authorization' : '2. Informed Consent & ใบยินยอมรับการรักษาครบถ้วน', checked: true },
+      { id: 'c3', weight: 18, label: isEn ? '3. Physician History & Physical Examination' : '3. การซักประวัติและการตรวจร่างกายโดยแพทย์ (H&P)', checked: true },
+      { id: 'c4', weight: 18, label: isEn ? '4. Progress Notes & Lab Evidence for CC/MCC' : '4. Progress Notes และหลักฐานผล Lab รองรับรหัส CC/MCC', checked: true },
+      { id: 'c5', weight: 16, label: isEn ? '5. Doctor Orders & Medication Reconciliation' : '5. คำสั่งการรักษาแพทย์และการตรวจสอบรายการยา', checked: true },
+      { id: 'c6', weight: 14, label: isEn ? '6. Nurses’ Notes & Vital Signs Continuity' : '6. บันทึกทางการพยาบาลและการติดตามสัญญาณชีพต่อเนื่อง', checked: false }
+    ];
+
+    const body = document.getElementById('live-demo-body');
+    body.innerHTML = `
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-300">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span>Zero-PII Guarantee (PDPA 100%): ${isEn ? 'No patient HN/AN or names stored' : 'ไม่จัดเก็บเลข HN/AN หรือชื่อผู้ป่วยตามคู่มือ สปสช.'}</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold text-xs">ว1.014305</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Obtained Score' : 'คะแนนที่ได้ (Sum Score)'}</div>
+            <div id="mra-score" class="text-2xl font-extrabold text-teal-600 dark:text-teal-400 mt-1">86 / 100</div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Completeness (%)' : 'ความสมบูรณ์ (%)'}</div>
+            <div id="mra-percent" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">86.0%</div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'NHSO Audit Grade' : 'ระดับคุณภาพ (เกณฑ์ผ่าน ≥ 80%)'}</div>
+            <div id="mra-grade" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">ดีเยี่ยม (ผ่านเกณฑ์)</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            ${isEn ? 'Toggle IPD Audit Criteria to Recalculate Score Live:' : 'ทดลองติ๊ก/ยกเลิกเกณฑ์ตรวจประเมิน IPD เพื่อคำนวณคะแนนแบบ Real-time:'}
+          </div>
+          <div id="mra-checklist" class="grid grid-cols-1 gap-2">
+            ${criteria
+              .map(
+                (c) => `
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 cursor-pointer transition min-h-[48px]">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" data-weight="${c.weight}" ${c.checked ? 'checked' : ''}
+                    class="mra-check w-5 h-5 accent-teal-600 rounded cursor-pointer" />
+                  <span class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">${c.label}</span>
+                </div>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">${c.weight} ${isEn ? 'pts' : 'คะแนน'}</span>
+              </label>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    function recalcMra() {
+      let sum = 0;
+      document.querySelectorAll('.mra-check').forEach((cb) => {
+        if (cb.checked) sum += Number(cb.dataset.weight);
+      });
+      document.getElementById('mra-score').textContent = `${sum} / 100`;
+      document.getElementById('mra-percent').textContent = `${sum.toFixed(1)}%`;
+      const gradeEl = document.getElementById('mra-grade');
+      if (sum >= 80) {
+        gradeEl.textContent = isEn ? 'Excellent (Passed ≥ 80%)' : 'ดีเยี่ยม (ผ่านเกณฑ์ สปสช.)';
+        gradeEl.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+      } else {
+        gradeEl.textContent = isEn ? 'Needs Improvement (< 80%)' : 'ต้องปรับปรุง (ต่ำกว่า 80%)';
+        gradeEl.className = 'text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1';
+      }
+    }
+
+    document.querySelectorAll('.mra-check').forEach((cb) => cb.addEventListener('change', recalcMra));
+    recalcMra();
+  }
+
+  // --- DEMO 2: SMART HI CI ALERT DASHBOARD ---
+  function renderSmartHiCiDemo(isEn) {
+    const subdistricts = [
+      { id: 'all', name: isEn ? 'All Non Sila District (46 Villages)' : 'ภาพรวม อ.โนนศิลา (46 หมู่บ้าน)', hi: 3.35, ci: 1.46, risk: 'watch', forecast: [3.15, 3.29, 3.20, 3.12] },
+      { id: 'banhan', name: isEn ? 'Ban Han Sub-district (16 Villages)' : 'ต.บ้านหัน (16 หมู่บ้าน)', hi: 5.40, ci: 2.68, risk: 'high', forecast: [5.60, 5.85, 5.40, 5.10] },
+      { id: 'pueaiyai', name: isEn ? 'Pueai Yai Sub-district (8 Villages)' : 'ต.เปือยใหญ่ (8 หมู่บ้าน)', hi: 3.59, ci: 0.68, risk: 'watch', forecast: [3.50, 3.45, 3.30, 3.10] },
+      { id: 'nondaeng', name: isEn ? 'Non Daeng Sub-district (7 Villages)' : 'ต.โนนแดง (7 หมู่บ้าน)', hi: 3.25, ci: 1.49, risk: 'watch', forecast: [3.20, 3.15, 3.00, 2.85] },
+      { id: 'nongplamo', name: isEn ? 'Nong Pla Mo Sub-district (8 Villages)' : 'ต.หนองปลาหมอ (8 หมู่บ้าน)', hi: 1.34, ci: 0.92, risk: 'normal', forecast: [1.30, 1.25, 1.20, 1.15] },
+      { id: 'nonsila', name: isEn ? 'Non Sila Sub-district (7 Villages)' : 'ต.โนนศิลา (7 หมู่บ้าน)', hi: 0.75, ci: 0.18, risk: 'normal', forecast: [0.80, 0.78, 0.75, 0.70] }
+    ];
+
+    const body = document.getElementById('live-demo-body');
+    body.innerHTML = `
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <label for="hici-select" class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              ${isEn ? 'Select Sub-district (Real Week 45/2026 Data):' : 'เลือกพื้นที่ตำบล (ข้อมูลจริงสัปดาห์ที่ 45/2569 อ.โนนศิลา):'}
+            </label>
+            <select id="hici-select" class="w-full sm:w-80 min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium">
+              ${subdistricts.map((s) => `<option value="${s.id}">${s.name}</option>`).join('')}
+            </select>
+          </div>
+          <span class="self-start sm:self-end px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold">
+            ${isEn ? 'Coverage: 46/46 Villages (100%)' : 'ส่งรายงานครบ 46/46 หมู่บ้าน (100%)'}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">House Index (HI)</div>
+            <div id="hici-hi" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">3.35%</div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Container Index (CI)</div>
+            <div id="hici-ci" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">1.46%</div>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Risk Level' : 'ระดับความเสี่ยง'}</div>
+            <div id="hici-risk" class="text-lg font-extrabold mt-1">เฝ้าระวัง</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            ${isEn ? '4-Week Predictive Risk Forecast (4W Forecast):' : 'พยากรณ์ความเสี่ยงค่า HI ล่วงหน้า 4 สัปดาห์ (4W Forecast):'}
+          </div>
+          <div id="hici-forecast-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            ${isEn ? 'Integrated with LINE Mohpromt Weekly Flex Alert' : 'เชื่อมต่อระบบส่ง Flex Message สรุปสถานการณ์ผ่าน LINE หมอพร้อม'}
+          </span>
+          <button type="button" id="hici-line-btn"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>${isEn ? 'Simulate LINE Mohpromt Alert' : 'จำลองส่งแจ้งเตือน LINE หมอพร้อม'}</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    function updateHiCi() {
+      const selected = subdistricts.find((s) => s.id === document.getElementById('hici-select').value);
+      document.getElementById('hici-hi').textContent = `${selected.hi.toFixed(2)}%`;
+      document.getElementById('hici-ci').textContent = `${selected.ci.toFixed(2)}%`;
+
+      const riskEl = document.getElementById('hici-risk');
+      if (selected.risk === 'high') {
+        riskEl.textContent = isEn ? 'High Risk (Action Needed)' : 'เสี่ยงสูง (เร่งควบคุมลูกน้ำ)';
+        riskEl.className = 'text-lg font-extrabold text-rose-600 dark:text-rose-400 mt-1';
+      } else if (selected.risk === 'watch') {
+        riskEl.textContent = isEn ? 'Watchlist (Monitor)' : 'เฝ้าระวัง (ติดตามต่อเนื่อง)';
+        riskEl.className = 'text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1';
+      } else {
+        riskEl.textContent = isEn ? 'Normal (Safe)' : 'ปกติ (ผ่านเกณฑ์)';
+        riskEl.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+      }
+
+      document.getElementById('hici-forecast-grid').innerHTML = selected.forecast
+        .map(
+          (val, idx) => `
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${isEn ? `Week +${idx + 1}` : `สัปดาห์ที่ +${idx + 1}`}</div>
+            <div class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">${val.toFixed(2)}%</div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-2 overflow-hidden">
+              <div class="h-full rounded-full ${val >= 5 ? 'bg-rose-500' : val >= 2.5 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${Math.min(100, val * 14)}%"></div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.getElementById('hici-select').addEventListener('change', updateHiCi);
+    document.getElementById('hici-line-btn').addEventListener('click', () => {
+      showToast(isEn ? 'Simulated LINE Mohpromt Flex Message dispatched!' : 'จำลองส่งสรุปสถานการณ์ HI/CI เข้า LINE หมอพร้อมเรียบร้อยแล้ว!');
+    });
+    updateHiCi();
+  }
+
+  // --- DEMO 3: EPI-TRIAGE ALERT (AI SCREENER) ---
+  function renderEpiTriageDemo(isEn) {
+    const diseases = [
+      { id: 'dengue', name: isEn ? 'Dengue / Chikungunya' : 'ไข้เลือดออก / ชิคุนกุนยา', code506: '26 / 66', urgency: isEn ? 'Alert within 24 hrs' : 'แจ้งทีม SRRT ภายใน 24 ชม.', severe: true, advice: isEn ? 'Trigger SRRT vector investigation & fogging protocol within 24 hours.' : 'เข้าเกณฑ์สอบสวนโรคเฉพาะราย! ส่งแจ้งทีม SRRT และควบคุมลูกน้ำยุงลายภายใน 24 ชม.' },
+      { id: 'food', name: isEn ? 'Food Poisoning Cluster / Cholera' : 'อาหารเป็นพิษเป็นกลุ่มก้อน / อหิวาตกโรค', code506: '03 / 01', urgency: isEn ? 'Urgent 3–24 hrs' : 'ด่วน 3–24 ชม.', severe: true, advice: isEn ? 'Cluster ≥ 2 cases detected: Collect rectal swab & trace food source immediately.' : 'พบผู้ป่วยเป็นกลุ่มก้อน เข้าเกณฑ์สอบสวนด่วน! เก็บตัวอย่าง Rectal Swab และสอบสวนแหล่งอาหาร' },
+      { id: 'rabies', name: isEn ? 'Rabies / Suspected Animal Exposure' : 'โรคพิษสุนัขบ้า / สัมผัสสัตว์สงสัย', code506: '42', urgency: isEn ? 'Emergency within 3 hrs' : 'ฉุกเฉินภายใน 3 ชม.', severe: true, advice: isEn ? 'Emergency protocol: Coordinate Livestock Office & verify PEP vaccination immediately.' : 'ฉุกเฉินระดับสูงสุด! ประสานปศุสัตว์อำเภอและตรวจสอบประวัติวัคซีน PEP ภายใน 3 ชม.' },
+      { id: 'flu', name: isEn ? 'Influenza (Single Non-Severe Case)' : 'ไข้หวัดใหญ่ (ผู้ป่วยเดี่ยว อาการไม่รุนแรง)', code506: '15', urgency: isEn ? 'Routine Report 506' : 'ลง ร.ง. 506 ตามเกณฑ์ปกติ', severe: false, advice: isEn ? 'Single mild case: Does not trigger urgent SRRT investigation. Log Report 506 code 15.' : 'ผู้ป่วยเดี่ยว 1 ราย อาการไม่รุนแรง ยังไม่เข้าเกณฑ์สอบสวนเร่งด่วน ให้ลง ร.ง. 506 รหัส 15 ตามปกติ' }
+    ];
+
+    const body = document.getElementById('live-demo-body');
+    body.innerHTML = `
+      <div class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="epi-disease" class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              ${isEn ? 'Select Suspected Disease (Sample from 75 Diseases):' : 'เลือกโรค/กลุ่มอาการที่สงสัย (ตัวอย่างจาก 75 โรค):'}
+            </label>
+            <select id="epi-disease" class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium">
+              ${diseases.map((d) => `<option value="${d.id}">${d.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="epi-hn" class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              ${isEn ? 'Sample HN (Auto PDPA Masking):' : 'ทดสอบเลข HN (ระบบปิดบังอัตโนมัติตาม PDPA):'}
+            </label>
+            <input id="epi-hn" type="text" value="590128310" maxlength="12"
+              class="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono" />
+          </div>
+        </div>
+
+        <button type="button" id="epi-run-btn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>${isEn ? 'Run AI Triage & Generate LINE SRRT Card' : 'ให้ AI ประเมินเกณฑ์ & สร้างการ์ดแจ้งเตือน LINE SRRT'}</span>
+        </button>
+
+        <div id="epi-result" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 space-y-3"></div>
+      </div>
+    `;
+
+    function maskHN(raw) {
+      const clean = (raw || '590128310').trim();
+      if (clean.length <= 4) return '****';
+      return clean.slice(0, 3) + '****' + clean.slice(-2);
+    }
+
+    function runEpiTriage() {
+      const d = diseases.find((x) => x.id === document.getElementById('epi-disease').value);
+      const masked = maskHN(document.getElementById('epi-hn').value);
+      const headerClass = d.severe
+        ? 'bg-rose-600 text-white'
+        : 'bg-emerald-600 text-white';
+
+      document.getElementById('epi-result').innerHTML = `
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-w-md mx-auto shadow-sm">
+          <div class="${headerClass} px-4 py-2.5 flex items-center justify-between text-xs font-bold">
+            <span>${d.severe ? (isEn ? '⚠️ AI Triage: Investigation Triggered' : '⚠️ AI ประเมิน: เข้าเกณฑ์สอบสวนโรค!') : (isEn ? '✅ AI Triage: Routine 506 Only' : '✅ AI ประเมิน: ยังไม่เข้าเกณฑ์เร่งด่วน')}</span>
+            <span>${d.urgency}</span>
+          </div>
+          <div class="p-4 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-slate-900 dark:text-white">${d.name}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              HN (PDPA Masked): <span class="text-teal-600 dark:text-teal-400 font-bold">${masked}</span> • ร.ง.506: ${d.code506}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-1 border-t border-slate-100 dark:border-slate-800">
+              ${d.advice}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('epi-run-btn').addEventListener('click', runEpiTriage);
+    document.getElementById('epi-disease').addEventListener('change', runEpiTriage);
+    document.getElementById('epi-hn').addEventListener('input', runEpiTriage);
+    runEpiTriage();
+  }
+
+  // ---------- Certificate Lightbox ----------
+  window.openCertLightbox = function (id) {
+    const { certificates } = getData();
+    const cert = certificates.find((c) => c.id === id);
+    if (!cert) return;
+
+    document.getElementById('lightbox-category').textContent = cert.categoryLabel;
+    document.getElementById('lightbox-title').textContent = cert.title;
+    document.getElementById('lightbox-issuer').textContent = cert.issuer;
+    document.getElementById('lightbox-date').textContent = cert.date;
+
+    document.getElementById('lightbox-image-wrap').innerHTML = createSmartImageHTML({
+      src: cert.image,
+      alt: cert.title,
+      icon: 'award',
+      aspectClass: 'aspect-[4/3]',
+      darkBg: true
+    });
+
+    const box = document.getElementById('cert-lightbox');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  };
+
+  function closeCertLightbox() {
+    const box = document.getElementById('cert-lightbox');
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  // ---------- Utilities: Copy & Toast ----------
+  let toastTimer;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-2');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-2');
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+  }
+
+  // ---------- Render All ----------
+  function renderAll() {
+    applyI18n();
+    renderProfile();
+    renderInnovations();
+    renderPublication();
+    renderCareerAndSkills();
+    renderCertFilters();
+    renderCertificates();
+    renderContact();
+    lucide.createIcons();
+  }
+
+  // ---------- Theme, Language & Events ----------
+  function initTheme() {
+    if (localStorage.getItem('nadtasit-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('nadtasit-theme', isDark ? 'dark' : 'light');
+    });
+  }
+
+  function initEvents() {
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'th' ? 'en' : 'th';
+      localStorage.setItem('nadtasit-lang', currentLang);
+      renderAll();
+      showToast(currentLang === 'en' ? 'Switched to English' : 'สลับเป็นภาษาไทยแล้ว');
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('close-innovation-modal').addEventListener('click', closeInnovationModal);
+    document.getElementById('innovation-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'innovation-modal') closeInnovationModal();
+    });
+
+    document.getElementById('close-cert-lightbox').addEventListener('click', closeCertLightbox);
+    document.getElementById('cert-lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'cert-lightbox') closeCertLightbox();
+    });
+
+    document.getElementById('close-live-demo').addEventListener('click', closeLiveDemo);
+    document.getElementById('live-demo-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'live-demo-modal') closeLiveDemo();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInnovationModal();
+        closeCertLightbox();
+        closeLiveDemo();
+      }
+    });
+  }
+
+  initTheme();
+  initEvents();
+  renderAll();
+})();
