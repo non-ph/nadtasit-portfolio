@@ -462,13 +462,39 @@
 
           <!-- Skills -->
           <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white">ทักษะความสามารถ (4 หมวด)</h4>
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">ทักษะความสามารถ (${d.skills.length} หมวด)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills.push({title:'หมวดทักษะใหม่',icon:'sparkles',tags:['ทักษะ 1','ทักษะ 2'],desc:'คำอธิบายความเชี่ยวชาญ'}); switchCmsTab('career')"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มหมวดทักษะ</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${d.skills
                 .map(
                   (sk, idx) => `
                 <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-blue-700 dark:text-blue-400">หมวดที่ ${idx + 1}</span>
+                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills.splice(${idx},1); switchCmsTab('career')" class="text-xs text-rose-600 font-bold">ลบหมวดนี้</button>
+                  </div>
                   ${fieldInput('ชื่อหมวดทักษะ', sk.title, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].title`)}
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">ไอคอนประจำหมวด</label>
+                    <select onchange="PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].icon = this.value"
+                      class="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                      ${[
+                        ['database', 'ฐานข้อมูล / สถิติ (Database)'],
+                        ['cpu', 'AI / ระบบดิจิทัล (CPU)'],
+                        ['palette', 'กราฟิก / สื่อสาร (Palette)'],
+                        ['heart-pulse', 'การแพทย์ / กู้ชีพ (Heart Pulse)'],
+                        ['shield-check', 'ความปลอดภัย / มาตรฐาน (Shield)'],
+                        ['bar-chart-3', 'วิเคราะห์ข้อมูล (Chart)'],
+                        ['stethoscope', 'สาธารณสุข / คลินิก (Stethoscope)'],
+                        ['sparkles', 'นวัตกรรม / อื่นๆ (Sparkles)']
+                      ]
+                        .map(([v, l]) => `<option value="${v}" ${sk.icon === v ? 'selected' : ''}>${l}</option>`)
+                        .join('')}
+                    </select>
+                  </div>
                   ${fieldTextarea('คำอธิบาย', sk.desc, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].desc`)}
                   <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">แท็กทักษะ (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
