@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Portfolio Web App — นายณัฐสิทธิ์ ศรีรักษ์ (Modern Clinical-Tech Theme)
-   Responsive-First • Safe Area • Glassmorphism • Print-to-PDF A4
+   Portfolio Web App — นายณัฐสิทธิ์ ศรีรักษ์ (Executive Medical Blue Theme)
+   Responsive-First • Safe Area • Glassmorphism • Professional Navy & Blue
    ========================================================================== */
 
 *,
@@ -60,30 +60,35 @@ textarea {
   line-height: 1.25;
 }
 
-/* Background Ambient Mesh */
+/* Executive Blue Ambient Mesh */
 .bg-mesh {
   background-image:
-    radial-gradient(at 10% 10%, rgba(13, 148, 136, 0.12) 0px, transparent 48%),
-    radial-gradient(at 90% 15%, rgba(2, 132, 199, 0.12) 0px, transparent 48%),
-    radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.08) 0px, transparent 55%);
+    radial-gradient(at 8% 8%, rgba(29, 78, 216, 0.11) 0px, transparent 50%),
+    radial-gradient(at 92% 14%, rgba(37, 99, 235, 0.11) 0px, transparent 50%),
+    radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.08) 0px, transparent 55%);
 }
 
 .dark .bg-mesh {
   background-image:
-    radial-gradient(at 10% 10%, rgba(20, 184, 166, 0.16) 0px, transparent 50%),
-    radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
-    radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.10) 0px, transparent 55%);
+    radial-gradient(at 8% 8%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
+    radial-gradient(at 92% 14%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+    radial-gradient(at 50% 92%, rgba(29, 78, 216, 0.14) 0px, transparent 55%);
 }
 
-/* Glassmorphism Surface */
+/* Executive Glass Navbar */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .dark .glass-nav {
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(10, 18, 36, 0.86);
+}
+
+/* Executive Hero Gradient Card */
+.executive-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e40af 100%);
 }
 
 .bento-card {
@@ -94,19 +99,24 @@ textarea {
 
 .bento-card:hover {
   transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px rgba(29, 78, 216, 0.16);
+}
+
+.dark .bento-card:hover {
+  box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.28);
 }
 
 /* Stylish Placeholder Pattern */
 .placeholder-surface {
   background-image:
-    linear-gradient(135deg, rgba(13, 148, 136, 0.08) 0%, rgba(2, 132, 199, 0.08) 100%),
+    linear-gradient(135deg, rgba(29, 78, 216, 0.07) 0%, rgba(14, 165, 233, 0.07) 100%),
     radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
   background-size: 100% 100%, 16px 16px;
 }
 
 .dark .placeholder-surface {
   background-image:
-    linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%),
+    linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%),
     radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
 }
 
@@ -126,7 +136,6 @@ textarea {
   animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scrollbar Hide for Filter Chips on Mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -135,44 +144,6 @@ textarea {
   scrollbar-width: none;
 }
 
-/* Toast Notification */
 #toast {
   transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-/* ==========================================================================
-   Print / Export PDF (A4 Clean Layout)
-   ========================================================================== */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
-
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    font-size: 11pt !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  .bento-card,
-  section,
-  article {
-    break-inside: avoid;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-
-  .print-border {
-    border: 1px solid #cbd5e1 !important;
-  }
-
-  a {
-    text-decoration: none !important;
-    color: inherit !important;
-  }
 }

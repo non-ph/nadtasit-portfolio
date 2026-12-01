@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Portfolio Web App Controller — นายณัฐสิทธิ์ ศรีรักษ์
 // Bilingual (TH/EN) • Interactive Live Demo (3 Systems) • Lightbox • Theme
 // ============================================================================
@@ -13,16 +13,16 @@
   // ---------- Style Maps ----------
   const badgeStyles = {
     sky: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25',
-    teal: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25',
-    emerald: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25',
+    teal: 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25',
+    emerald: 'bg-emerald-500/12 text-blue-800 dark:text-emerald-300 border border-emerald-500/25',
     amber: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25'
   };
 
   const metricStyles = {
     amber: 'text-amber-600 dark:text-amber-400',
     sky: 'text-sky-600 dark:text-sky-400',
-    teal: 'text-teal-600 dark:text-teal-400',
-    emerald: 'text-emerald-600 dark:text-emerald-400'
+    teal: 'text-blue-600 dark:text-blue-400',
+    emerald: 'text-blue-700 dark:text-emerald-400'
   };
 
   // ---------- Helper: Nested Key Lookup ----------
@@ -61,7 +61,7 @@
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-2">
-            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-400">
+            <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400">
               <i data-lucide="${icon}" class="w-5 h-5"></i>
             </div>
             <div class="text-xs font-semibold ${textMain} max-w-[260px]">${alt}</div>
@@ -89,7 +89,7 @@
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
         <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2">
-          <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-600 dark:text-teal-400">
+          <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-600 dark:text-blue-400">
             <i data-lucide="${icon}" class="w-5 h-5"></i>
           </div>
           <div class="text-xs font-semibold ${textMain} line-clamp-2 max-w-[220px]">${alt}</div>
@@ -120,7 +120,7 @@
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
         <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center gap-3">
-          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal-600 to-sky-700 text-white flex items-center justify-center text-2xl font-bold shadow-md">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-sky-700 text-white flex items-center justify-center text-2xl font-bold shadow-md">
             ${profile.initials}
           </div>
           <div>
@@ -137,7 +137,7 @@
       .map(
         (item) => `
         <div class="flex items-start gap-2.5">
-          <i data-lucide="${item.icon}" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+          <i data-lucide="${item.icon}" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"></i>
           <div class="min-w-0">
             <span class="text-slate-500 dark:text-slate-400">${item.label}:</span>
             <span class="font-medium text-slate-800 dark:text-slate-200 ml-1">${item.value}</span>
@@ -169,7 +169,7 @@
       .map((item) => {
         const coverImg = item.images[0];
         return `
-          <article class="bento-card group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+          <article class="bento-card group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
             <div onclick="openInnovationModal('${item.id}')" class="relative border-b border-slate-200/80 dark:border-slate-800 cursor-pointer">
               ${createSmartImageHTML({
                 src: coverImg.src,
@@ -187,7 +187,7 @@
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeStyles[item.badgeColor]}">
                   ${item.badge}
                 </span>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
                   ${item.title}
                 </h3>
                 <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">${item.subtitle}</p>
@@ -203,7 +203,7 @@
                 ${
                   item.hasLiveDemo
                     ? `<button type="button" onclick="openLiveDemo('${item.id}')"
-                        class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition">
+                        class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
                         <i data-lucide="play" class="w-3.5 h-3.5"></i>
                         <span>${ui.sections.tryDemo}</span>
                       </button>`
@@ -252,12 +252,12 @@
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h4 class="font-bold text-slate-900 dark:text-white text-base">${exp.role}</h4>
-              <div class="text-sm font-semibold text-teal-700 dark:text-teal-400">${exp.organization}</div>
+              <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">${exp.organization}</div>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${exp.department}</div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
               exp.current
-                ? 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25'
+                ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }">${exp.period}</span>
           </div>
@@ -266,7 +266,7 @@
               .map(
                 (d) => `
               <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0 mt-2"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-2"></span>
                 <span>${d}</span>
               </li>
             `
@@ -283,7 +283,7 @@
         (edu) => `
         <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 sm:p-5 shadow-sm space-y-1.5 print-border">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold ${edu.current ? 'text-teal-600 dark:text-teal-400' : 'text-slate-500 dark:text-slate-400'}">${edu.period}</span>
+            <span class="text-xs font-bold ${edu.current ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}">${edu.period}</span>
             ${
               edu.current
                 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/12 text-sky-700 dark:text-sky-300">${ui.sections.studyingBadge}</span>`
@@ -292,7 +292,7 @@
           </div>
           <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${edu.degree}</h4>
           <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${edu.institution}</div>
-          ${edu.detail ? `<div class="text-xs font-medium text-teal-700 dark:text-teal-400 pt-1">${edu.detail}</div>` : ''}
+          ${edu.detail ? `<div class="text-xs font-medium text-blue-700 dark:text-blue-400 pt-1">${edu.detail}</div>` : ''}
         </div>
       `
       )
@@ -303,7 +303,7 @@
         (sk) => `
         <div class="bento-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 shadow-sm space-y-3 print-border">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/12 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <i data-lucide="${sk.icon}" class="w-5 h-5"></i>
             </div>
             <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${sk.title}</h4>
@@ -334,8 +334,8 @@
           <button type="button" onclick="filterCertificates('${cat.id}')"
             class="whitespace-nowrap min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-semibold transition border ${
               activeCertCategory === cat.id
-                ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                : 'bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'
+                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                : 'bg-white/90 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-500'
             }">${label}</button>
         `;
       })
@@ -353,7 +353,7 @@
       .map(
         (cert) => `
         <article onclick="openCertLightbox('${cert.id}')"
-          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
           <div class="relative border-b border-slate-200/80 dark:border-slate-800">
             ${createSmartImageHTML({
               src: cert.image,
@@ -367,7 +367,7 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between gap-2">
             <div>
-              <span class="text-[11px] font-semibold text-teal-600 dark:text-teal-400">${cert.categoryLabel}</span>
+              <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">${cert.categoryLabel}</span>
               <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 leading-snug line-clamp-2">${cert.title}</h4>
             </div>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
@@ -384,7 +384,7 @@
       .map(
         (t) => `
         <li class="flex items-start gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"></i>
           <span>${t}</span>
         </li>
       `
@@ -423,7 +423,7 @@
     } else {
       qrBox.innerHTML = `
         <div class="flex flex-col items-center justify-center p-3 text-slate-500 gap-1.5">
-          <i data-lucide="qr-code" class="w-10 h-10 text-teal-700"></i>
+          <i data-lucide="qr-code" class="w-10 h-10 text-blue-700"></i>
           <span class="text-[10px] leading-tight">${ui.sections.qrLocalHint}</span>
         </div>
       `;
@@ -443,7 +443,7 @@
 
     document.getElementById('modal-body').innerHTML = `
       <div class="space-y-2">
-        <p class="text-sm font-semibold text-teal-700 dark:text-teal-400">${item.subtitle}</p>
+        <p class="text-sm font-semibold text-blue-700 dark:text-blue-400">${item.subtitle}</p>
         <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.summary}</p>
       </div>
 
@@ -470,7 +470,7 @@
             .map(
               (f) => `
             <li class="flex items-start gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5"></i>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"></i>
               <span>${f}</span>
             </li>
           `
@@ -479,8 +479,8 @@
         </ul>
       </div>
 
-      <div class="rounded-2xl bg-teal-500/10 border border-teal-500/20 p-4 text-sm text-slate-800 dark:text-slate-200">
-        <span class="font-bold text-teal-700 dark:text-teal-300">${ui.modal.impactLabel}</span>${item.impact}
+      <div class="rounded-2xl bg-blue-500/10 border border-blue-500/20 p-4 text-sm text-slate-800 dark:text-slate-200">
+        <span class="font-bold text-blue-700 dark:text-blue-300">${ui.modal.impactLabel}</span>${item.impact}
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -495,7 +495,7 @@
           ${
             item.hasLiveDemo
               ? `<button type="button" onclick="closeInnovationModal(); openLiveDemo('${item.id}')"
-                  class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition">
+                  class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
                   <i data-lucide="play" class="w-4 h-4"></i>
                   <span>${ui.modal.launchDemo}</span>
                 </button>`
@@ -561,9 +561,9 @@
     ['smart-mra', 'smart-hici', 'epi-triage'].forEach((id) => {
       const btn = document.getElementById('demo-tab-' + id);
       if (id === activeDemoId) {
-        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-teal-600 text-white border-teal-600 shadow-sm';
+        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-blue-600 text-white border-blue-600 shadow-sm';
       } else {
-        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500';
+        btn.className = 'whitespace-nowrap min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-500';
       }
     });
 
@@ -589,7 +589,7 @@
     body.innerHTML = `
       <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs sm:text-sm">
-          <div class="flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-300">
+          <div class="flex items-center gap-2 font-semibold text-blue-800 dark:text-emerald-300">
             <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
             <span>Zero-PII Guarantee (PDPA 100%): ${isEn ? 'No patient HN/AN or names stored' : 'ไม่จัดเก็บเลข HN/AN หรือชื่อผู้ป่วยตามคู่มือ สปสช.'}</span>
           </div>
@@ -599,7 +599,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
             <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Obtained Score' : 'คะแนนที่ได้ (Sum Score)'}</div>
-            <div id="mra-score" class="text-2xl font-extrabold text-teal-600 dark:text-teal-400 mt-1">86 / 100</div>
+            <div id="mra-score" class="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">86 / 100</div>
           </div>
           <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
             <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'Completeness (%)' : 'ความสมบูรณ์ (%)'}</div>
@@ -607,7 +607,7 @@
           </div>
           <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
             <div class="text-xs text-slate-500 dark:text-slate-400">${isEn ? 'NHSO Audit Grade' : 'ระดับคุณภาพ (เกณฑ์ผ่าน ≥ 80%)'}</div>
-            <div id="mra-grade" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">ดีเยี่ยม (ผ่านเกณฑ์)</div>
+            <div id="mra-grade" class="text-lg font-extrabold text-blue-700 dark:text-emerald-400 mt-1">ดีเยี่ยม (ผ่านเกณฑ์)</div>
           </div>
         </div>
 
@@ -619,10 +619,10 @@
             ${criteria
               .map(
                 (c) => `
-              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 cursor-pointer transition min-h-[48px]">
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-500 cursor-pointer transition min-h-[48px]">
                 <div class="flex items-center gap-3">
                   <input type="checkbox" data-weight="${c.weight}" ${c.checked ? 'checked' : ''}
-                    class="mra-check w-5 h-5 accent-teal-600 rounded cursor-pointer" />
+                    class="mra-check w-5 h-5 accent-blue-600 rounded cursor-pointer" />
                   <span class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">${c.label}</span>
                 </div>
                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">${c.weight} ${isEn ? 'pts' : 'คะแนน'}</span>
@@ -645,7 +645,7 @@
       const gradeEl = document.getElementById('mra-grade');
       if (sum >= 80) {
         gradeEl.textContent = isEn ? 'Excellent (Passed ≥ 80%)' : 'ดีเยี่ยม (ผ่านเกณฑ์ สปสช.)';
-        gradeEl.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+        gradeEl.className = 'text-lg font-extrabold text-blue-700 dark:text-emerald-400 mt-1';
       } else {
         gradeEl.textContent = isEn ? 'Needs Improvement (< 80%)' : 'ต้องปรับปรุง (ต่ำกว่า 80%)';
         gradeEl.className = 'text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1';
@@ -679,7 +679,7 @@
               ${subdistricts.map((s) => `<option value="${s.id}">${s.name}</option>`).join('')}
             </select>
           </div>
-          <span class="self-start sm:self-end px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold">
+          <span class="self-start sm:self-end px-3 py-1 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-bold">
             ${isEn ? 'Coverage: 46/46 Villages (100%)' : 'ส่งรายงานครบ 46/46 หมู่บ้าน (100%)'}
           </span>
         </div>
@@ -711,7 +711,7 @@
             ${isEn ? 'Integrated with LINE Mohpromt Weekly Flex Alert' : 'เชื่อมต่อระบบส่ง Flex Message สรุปสถานการณ์ผ่าน LINE หมอพร้อม'}
           </span>
           <button type="button" id="hici-line-btn"
-            class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span>${isEn ? 'Simulate LINE Mohpromt Alert' : 'จำลองส่งแจ้งเตือน LINE หมอพร้อม'}</span>
           </button>
@@ -733,7 +733,7 @@
         riskEl.className = 'text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1';
       } else {
         riskEl.textContent = isEn ? 'Normal (Safe)' : 'ปกติ (ผ่านเกณฑ์)';
-        riskEl.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+        riskEl.className = 'text-lg font-extrabold text-blue-700 dark:text-emerald-400 mt-1';
       }
 
       document.getElementById('hici-forecast-grid').innerHTML = selected.forecast
@@ -789,7 +789,7 @@
         </div>
 
         <button type="button" id="epi-run-btn"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-sm font-semibold shadow-sm transition">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>${isEn ? 'Run AI Triage & Generate LINE SRRT Card' : 'ให้ AI ประเมินเกณฑ์ & สร้างการ์ดแจ้งเตือน LINE SRRT'}</span>
         </button>
@@ -809,7 +809,7 @@
       const masked = maskHN(document.getElementById('epi-hn').value);
       const headerClass = d.severe
         ? 'bg-rose-600 text-white'
-        : 'bg-emerald-600 text-white';
+        : 'bg-blue-700 text-white';
 
       document.getElementById('epi-result').innerHTML = `
         <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-w-md mx-auto shadow-sm">
@@ -820,7 +820,7 @@
           <div class="p-4 space-y-2 text-xs sm:text-sm">
             <div class="font-bold text-slate-900 dark:text-white">${d.name}</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">
-              HN (PDPA Masked): <span class="text-teal-600 dark:text-teal-400 font-bold">${masked}</span> • ร.ง.506: ${d.code506}
+              HN (PDPA Masked): <span class="text-blue-600 dark:text-blue-400 font-bold">${masked}</span> • ร.ง.506: ${d.code506}
             </div>
             <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-1 border-t border-slate-100 dark:border-slate-800">
               ${d.advice}
@@ -905,7 +905,7 @@
       .map(
         (act) => `
         <article onclick="openActivityLightbox('${act.id}')"
-          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
           <div class="relative border-b border-slate-200/80 dark:border-slate-800">
             ${createSmartImageHTML({
               src: act.image,
@@ -918,12 +918,12 @@
             </span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition">
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
               ${act.title}
             </h4>
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <div class="truncate">${act.place}</div>
-              <div class="font-medium text-teal-700 dark:text-teal-400 mt-0.5">${act.date}</div>
+              <div class="font-medium text-blue-700 dark:text-blue-400 mt-0.5">${act.date}</div>
             </div>
           </div>
         </article>
@@ -1021,6 +1021,8 @@
     });
   }
 
+  window.refreshPortfolioUI = renderAll;
+  window.showPortfolioToast = showToast;
   initTheme();
   initEvents();
   renderAll();
