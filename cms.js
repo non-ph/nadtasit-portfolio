@@ -131,13 +131,14 @@
   // ---------- Render Tabs ----------
   function renderCmsTabs() {
     const tabs = [
+      { id: 'layout', label: '0. ส่วนหัว / หัวข้อ / ส่วนล่าง' },
       { id: 'profile', label: '1. ประวัติ & หน้าแรก' },
       { id: 'innovations', label: '2. นวัตกรรม (+/-)' },
       { id: 'publication', label: '3. ตีพิมพ์ & ภาคสนาม' },
       { id: 'career', label: '4. ประสบการณ์ / การศึกษา / ทักษะ' },
       { id: 'activities', label: '5. กิจกรรมเด่น (+/-)' },
       { id: 'certificates', label: '6. เกียรติบัตร (+/-)' },
-      { id: 'github', label: '7. ตั้งค่า GitHub & 2FA' }
+      { id: 'github', label: '7. ตั้งค่า GitHub' }
     ];
 
     document.getElementById('cms-tabs').innerHTML = tabs
@@ -159,7 +160,75 @@
     const d = getLangData();
     const body = document.getElementById('cms-body');
 
-    if (cmsTab === 'profile') {
+    if (cmsTab === 'layout') {
+      const u = d.ui;
+      body.innerHTML = `
+        <div class="space-y-6">
+          <!-- 1. Header / Brand / Navbar -->
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold text-blue-700 dark:text-blue-400">ส่วนหัว (Header &amp; เมนูนำทางด้านบน)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${fieldInput('อักษรย่อโลโก้ (เช่น NS)', u.brandInitials || 'NS', `PORTFOLIO_DATA['${cmsLang}'].ui.brandInitials`)}
+              ${fieldInput('ชื่อแบรนด์หัวเว็บ', u.brandName || 'Nadtasit.PH', `PORTFOLIO_DATA['${cmsLang}'].ui.brandName`)}
+              ${fieldInput('คำบรรยายใต้แบรนด์', u.brandSub, `PORTFOLIO_DATA['${cmsLang}'].ui.brandSub`)}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+              ${fieldInput('เมนู 1 (ประวัติ)', u.nav.about, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.about`)}
+              ${fieldInput('เมนู 2 (นวัตกรรม)', u.nav.innovations, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.innovations`)}
+              ${fieldInput('เมนู 3 (ตีพิมพ์)', u.nav.publication, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.publication`)}
+              ${fieldInput('เมนู 4 (ประสบการณ์)', u.nav.experience, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.experience`)}
+              ${fieldInput('เมนู 5 (กิจกรรม)', u.nav.activities || 'กิจกรรม', `PORTFOLIO_DATA['${cmsLang}'].ui.nav.activities`)}
+              ${fieldInput('เมนู 6 (เกียรติบัตร)', u.nav.certificates, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.certificates`)}
+              ${fieldInput('เมนู 7 (ติดต่อ)', u.nav.contact, `PORTFOLIO_DATA['${cmsLang}'].ui.nav.contact`)}
+            </div>
+          </div>
+
+          <!-- 2. Hero Badges & CTA Buttons -->
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold text-blue-700 dark:text-blue-400">ป้ายข้อความและปุ่มหน้าแรก (Hero Section)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${fieldInput('คำนำหน้าใบประกอบวิชาชีพ', u.hero.licensePrefix, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.licensePrefix`)}
+              ${fieldInput('ป้ายระดับการศึกษา (มุมบน)', u.hero.gradBadge, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.gradBadge`)}
+              ${fieldInput('หัวข้อเป้าหมายทางอาชีพ', u.hero.objectiveLabel, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.objectiveLabel`)}
+              ${fieldInput('ปุ่มที่ 1 (Live Demo)', u.hero.ctaDemo, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaDemo`)}
+              ${fieldInput('ปุ่มที่ 2 (นวัตกรรม)', u.hero.ctaInno, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaInno`)}
+              ${fieldInput('ปุ่มที่ 3 (เกียรติบัตร)', u.hero.ctaCert, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaCert`)}
+            </div>
+          </div>
+
+          <!-- 3. All Section Headings -->
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold text-blue-700 dark:text-blue-400">หัวข้อและคำอธิบายของทุกหมวดหมู่บนหน้าเว็บ</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${fieldInput('หัวข้อหมวดนวัตกรรม', u.sections.innoTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.innoTitle`)}
+              ${fieldInput('คำอธิบายหมวดนวัตกรรม', u.sections.innoDesc, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.innoDesc`)}
+              ${fieldInput('หัวข้อหมวดตีพิมพ์ & SRRT', u.sections.pubTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.pubTitle`)}
+              ${fieldInput('หัวข้อย่อยภาคสนาม SRRT', u.sections.fieldworkLabel, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.fieldworkLabel`)}
+              ${fieldInput('หัวข้อหมวดประสบการณ์/การศึกษา', u.sections.careerTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.careerTitle`)}
+              ${fieldInput('หัวข้อย่อยทักษะความสามารถ', u.sections.skillsTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.skillsTitle`)}
+              ${fieldInput('หัวข้อหมวดกิจกรรมเด่น', u.sections.actTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.actTitle`)}
+              ${fieldInput('คำอธิบายหมวดกิจกรรมเด่น', u.sections.actDesc, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.actDesc`)}
+              ${fieldInput('หัวข้อหมวดเกียรติบัตร', u.sections.certTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.certTitle`)}
+              ${fieldInput('คำอธิบายหมวดเกียรติบัตร', u.sections.certDesc, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.certDesc`)}
+              ${fieldInput('หัวข้อกล่องอบรมเพิ่มเติม', u.sections.addTrainTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.addTrainTitle`)}
+            </div>
+          </div>
+
+          <!-- 4. Contact Card & Footer -->
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold text-blue-700 dark:text-blue-400">ส่วนติดต่อ QR Code และส่วนล่างสุด (Footer)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${fieldInput('ป้ายข้อความบนกล่องติดต่อ', u.sections.contactBadge, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.contactBadge`)}
+              ${fieldInput('ข้อความใต้ QR Code (บรรทัด 1)', u.sections.qrTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.qrTitle`)}
+              ${fieldInput('ข้อความใต้ QR Code (บรรทัด 2)', u.sections.qrSub, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.qrSub`)}
+              ${fieldInput('ชื่อปุ่มเข้าสู่ระบบด้านล่าง', u.privateBtn || 'ส่วนตัว', `PORTFOLIO_DATA['${cmsLang}'].ui.privateBtn`)}
+              ${fieldInput('ข้อความส่วนล่างซ้าย (ลิขสิทธิ์/ชื่อ)', u.sections.footerLeft, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.footerLeft`)}
+              ${fieldInput('ข้อความส่วนล่างรอง (สถานที่ปฏิบัติงาน)', u.sections.footerRight, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.footerRight`)}
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (cmsTab === 'profile') {
       body.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="md:col-span-2 flex flex-wrap items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
@@ -476,6 +545,12 @@
           `
             )
             .join('')}
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">การอบรมและพัฒนาศักยภาพเพิ่มเติม (1 บรรทัด = 1 รายการ)</label>
+          <textarea rows="4" oninput="PORTFOLIO_DATA['${cmsLang}'].additionalTrainings = this.value.split('\\n').filter(Boolean)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">${escapeAttr((d.additionalTrainings || []).join('\n'))}</textarea>
         </div>
       `;
     } else if (cmsTab === 'github') {

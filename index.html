@@ -48,12 +48,12 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <a href="#top" class="flex items-center gap-2.5 min-h-[44px]">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 text-white font-bold flex items-center justify-center shadow-sm text-sm tracking-tight">
+        <div data-i18n="brandInitials" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 text-white font-bold flex items-center justify-center shadow-sm text-sm tracking-tight">
           NS
         </div>
         <div class="leading-tight">
-          <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Nadtasit.PH</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Public Health &amp; Innovation Portfolio</div>
+          <div data-i18n="brandName" class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Nadtasit.PH</div>
+          <div data-i18n="brandSub" class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Public Health &amp; Innovation Portfolio</div>
         </div>
       </a>
 
@@ -91,13 +91,13 @@
 
     <!-- Mobile Drawer Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-4 py-3 space-y-1">
-      <a href="#about" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประวัติและเป้าหมาย</a>
-      <a href="#innovations" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">นวัตกรรมและทรัพย์สินทางปัญญา</a>
-      <a href="#publication" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ผลงานตีพิมพ์ WESR &amp; SRRT</a>
-      <a href="#experience" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประสบการณ์ทำงาน &amp; การศึกษา</a>
-      <a href="#activities" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">กิจกรรมเด่นและภาวะผู้นำ</a>
-      <a href="#certificates" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">คลังเกียรติบัตรและคุณวุฒิ</a>
-      <a href="#contact" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ข้อมูลติดต่อ &amp; QR Code</a>
+      <a href="#about" data-i18n="nav.about" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประวัติและเป้าหมาย</a>
+      <a href="#innovations" data-i18n="nav.innovations" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">นวัตกรรมและทรัพย์สินทางปัญญา</a>
+      <a href="#publication" data-i18n="nav.publication" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ผลงานตีพิมพ์ WESR &amp; SRRT</a>
+      <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประสบการณ์ทำงาน &amp; การศึกษา</a>
+      <a href="#activities" data-i18n="nav.activities" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">กิจกรรมเด่นและภาวะผู้นำ</a>
+      <a href="#certificates" data-i18n="nav.certificates" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">คลังเกียรติบัตรและคุณวุฒิ</a>
+      <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ข้อมูลติดต่อ &amp; QR Code</a>
     </div>
   </header>
 
@@ -354,7 +354,7 @@
       <button id="open-private-cms-btn" type="button" onclick="openPrivateAccess()"
         class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-blue-600 hover:text-blue-700 dark:hover:text-blue-400 text-slate-500 dark:text-slate-400 font-semibold transition">
         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-        <span>ส่วนตัว</span>
+        <span data-i18n="privateBtn">ส่วนตัว</span>
       </button>
     </div>
   </footer>
@@ -510,9 +510,9 @@
   </div>
 
   <!-- Scripts -->
-  <script src="data.js?v=20261201b"></script>
-  <script src="app.js?v=20261201b"></script>
-  <script src="auth2fa.js?v=20261201b"></script>
-  <script src="cms.js?v=20261201b"></script>
+  <script src="data.js?v=20261201c"></script>
+  <script src="app.js?v=20261201c"></script>
+  <script src="auth2fa.js?v=20261201c"></script>
+  <script src="cms.js?v=20261201c"></script>
 </body>
 </html>
