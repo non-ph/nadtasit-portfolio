@@ -509,10 +509,10 @@
     คัดลอกเรียบร้อยแล้ว
   </div>
 
-  <!-- Scripts -->
-  <script src="data.js?v=20261201c"></script>
-  <script src="app.js?v=20261201c"></script>
-  <script src="auth2fa.js?v=20261201c"></script>
-  <script src="cms.js?v=20261201c"></script>
+  <!-- Dynamic Cache-Busting for data.js (Always fetches latest CMS updates) -->
+  <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
+  <script src="app.js?v=20261201d"></script>
+  <script src="auth2fa.js?v=20261201d"></script>
+  <script src="cms.js?v=20261201d"></script>
 </body>
 </html>
