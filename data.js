@@ -126,7 +126,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "ช่วยให้ทีมแพทย์ พยาบาล Coder และ MRA Auditor ตรวจสอบความครบถ้วนของเวชระเบียนได้รวดเร็ว แม่นยำ และลดข้อผิดพลาดในการบันทึกข้อมูล",
         techStack: ["Web Application", "Zero-PII PDPA", "ICD-10 & MRA Rules", "Auto A4 Print"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycbycQMapanDzbaMn09SF0nhk61n4b2DV13oAutYfhmHU9H-921MVLUawvLEtuIpHFLvP/exec",
         images: [
           { src: "assets/smart-mra-1.jpg", caption: "หน้าหลัก & คลังเกณฑ์ ICD-10 (Smart Search)" },
           { src: "assets/smart-mra-2.jpg", caption: "โหมดตรวจประเมิน 12 หมวด & คำนวณคะแนนอัตโนมัติ" },
@@ -152,7 +152,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "ครอบคลุมการรายงาน 46/46 หมู่บ้าน (100%) ใน อ.โนนศิลา จ.ขอนแก่น ช่วยให้เครือข่าย รพ.สต. และ อสม. เข้าควบคุมพื้นที่เสี่ยงได้ทันท่วงที",
         techStack: ["Spatial Dashboard", "4W Risk Forecast", "LINE OA / หมอพร้อม", "DIP Copyright"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycbw3VcM8Dxn9l3P2z1LWlxh-B0WUMXZTp2oQK_YFSZobZtNB7nzbYWDxOa_tGRDoTZBG/exec",
         images: [
           { src: "assets/smart-hici-1.jpg", caption: "แดชบอร์ดแผนที่ความเสี่ยง & พยากรณ์ 4 สัปดาห์" },
           { src: "assets/smart-hici-2.jpg", caption: "สรุปสถานการณ์ HI/CI อัตโนมัติผ่าน LINE หมอพร้อม" },
@@ -178,7 +178,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "ลดระยะเวลาการประสานงานระหว่างหอผู้ป่วย/ER กับทีมระบาดวิทยา และป้องกันการตกหล่นเคสโรคติดต่ออันตราย",
         techStack: ["Generative AI Vision", "LINE Messaging API", "PDPA Masking", "75-Disease Triage"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycby02N_B_Bh7fr7nYDStmRJ_5gk9PLXJmDgQpaZL_k1YuVlW6BFBqlIHc-w0vq7275I9Tg/exec",
         images: [
           { src: "assets/epi-triage-1.jpg", caption: "หน้าเว็บคัดกรอง 75 โรคติดต่อสำคัญ" },
           { src: "assets/epi-triage-2.jpg", caption: "AI วิเคราะห์ผลแล็บและแจ้งเตือนผ่าน LINE SRRT" },
@@ -556,7 +556,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "Empowers physicians, nurses, coders, and MRA auditors to verify clinical documentation faster with zero privacy leakage.",
         techStack: ["Web Application", "Zero-PII PDPA", "ICD-10 & MRA Rules", "Auto A4 Print"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycbycQMapanDzbaMn09SF0nhk61n4b2DV13oAutYfhmHU9H-921MVLUawvLEtuIpHFLvP/exec",
         images: [
           { src: "assets/smart-mra-1.jpg", caption: "Dashboard & ICD-10 Smart Search" },
           { src: "assets/smart-mra-2.jpg", caption: "12-Section Audit Simulator & Automated Scoring" },
@@ -582,7 +582,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "Achieved 100% reporting coverage (46/46 villages) in Non Sila District, enabling rapid targeted larval control.",
         techStack: ["Spatial Dashboard", "4W Risk Forecast", "LINE OA / Mohpromt", "DIP Copyright"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycbw3VcM8Dxn9l3P2z1LWlxh-B0WUMXZTp2oQK_YFSZobZtNB7nzbYWDxOa_tGRDoTZBG/exec",
         images: [
           { src: "assets/smart-hici-1.jpg", caption: "Spatial Risk Map & 4-Week Forecast Dashboard" },
           { src: "assets/smart-hici-2.jpg", caption: "Automated Weekly Summary via LINE Mohpromt" },
@@ -608,7 +608,7 @@ const PORTFOLIO_DATA = {
         ],
         impact: "Significantly reduces ward-to-epidemiology response latency and prevents missed outbreak investigations.",
         techStack: ["Generative AI Vision", "LINE Messaging API", "PDPA Masking", "75-Disease Triage"],
-        demoUrl: "",
+        demoUrl: "https://script.google.com/macros/s/AKfycby02N_B_Bh7fr7nYDStmRJ_5gk9PLXJmDgQpaZL_k1YuVlW6BFBqlIHc-w0vq7275I9Tg/exec",
         images: [
           { src: "assets/epi-triage-1.jpg", caption: "75-Disease Interactive Triage Interface" },
           { src: "assets/epi-triage-2.jpg", caption: "AI Lab Evaluation & LINE SRRT Alert" },
