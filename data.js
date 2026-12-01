@@ -378,6 +378,51 @@ const PORTFOLIO_DATA = {
         category: "research",
         categoryLabel: "วิจัย & ระบาดวิทยา",
         image: "assets/cert-gcp.jpg"
+      },
+      {
+        id: "cert-cyber-pro",
+        title: "หลักสูตรด้านความมั่นคงปลอดภัยไซเบอร์ ระดับผู้เชี่ยวชาญ (Cybersecurity Professional)",
+        issuer: "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)",
+        date: "13 ตุลาคม 2569",
+        category: "mra-digital",
+        categoryLabel: "MRA & ดิจิทัล/ไซเบอร์",
+        image: "assets/cert-cyber-pro.jpg"
+      },
+      {
+        id: "cert-avian-flu",
+        title: "การประชุมเตรียมความพร้อมด้านการเฝ้าระวังและสอบสวนโรคไข้หวัดนก",
+        issuer: "กองระบาดวิทยา กรมควบคุมโรค",
+        date: "9 พฤศจิกายน 2569",
+        category: "research",
+        categoryLabel: "วิจัย & ระบาดวิทยา",
+        image: "assets/extra-3.jpg"
+      },
+      {
+        id: "cert-niems-bites",
+        title: "การปฐมพยาบาลแมง-แมลงกัดต่อย (NIEMS)",
+        issuer: "สถาบันการแพทย์ฉุกเฉินแห่งชาติ (สพฉ.)",
+        date: "24 พ.ย. 2569 – 23 พ.ย. 2571",
+        category: "envocc",
+        categoryLabel: "อาชีวฯ & สิ่งแวดล้อม",
+        image: "assets/extra-2.jpg"
+      },
+      {
+        id: "cert-niems-cpr",
+        title: "การช่วยชีวิตขั้นพื้นฐานในเด็กโต (BLS/CPR)",
+        issuer: "สถาบันการแพทย์ฉุกเฉินแห่งชาติ (สพฉ.)",
+        date: "24 พ.ย. 2569 – 23 พ.ย. 2571",
+        category: "envocc",
+        categoryLabel: "อาชีวฯ & สิ่งแวดล้อม",
+        image: "assets/extra-1.jpg"
+      },
+      {
+        id: "cert-dip-483181",
+        title: "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ (คำขอเลขที่ 483181 — Smart HI CI Alert)",
+        issuer: "กรมทรัพย์สินทางปัญญา (DIP)",
+        date: "16 ตุลาคม 2569",
+        category: "ip",
+        categoryLabel: "ทรัพย์สินทางปัญญา",
+        image: "assets/smart-hici-3.jpg"
       }
     ],
     additionalTrainings: [
@@ -763,6 +808,51 @@ const PORTFOLIO_DATA = {
         category: "research",
         categoryLabel: "Research & Ethics",
         image: "assets/cert-gcp.jpg"
+      },
+      {
+        id: "cert-cyber-pro",
+        title: "Cybersecurity Professional Course",
+        issuer: "National Cyber Security Agency (NCSA Thailand)",
+        date: "13 October 2026",
+        category: "mra-digital",
+        categoryLabel: "MRA & Cyber",
+        image: "assets/cert-cyber-pro.jpg"
+      },
+      {
+        id: "cert-avian-flu",
+        title: "Avian Influenza Surveillance & Investigation Preparedness",
+        issuer: "Division of Epidemiology, Department of Disease Control",
+        date: "9 November 2026",
+        category: "research",
+        categoryLabel: "Research & Ethics",
+        image: "assets/extra-3.jpg"
+      },
+      {
+        id: "cert-niems-bites",
+        title: "First Aid for Venomous Bites & Stings",
+        issuer: "National Institute for Emergency Medicine (NIEMS)",
+        date: "24 Nov 2026 – 23 Nov 2028",
+        category: "envocc",
+        categoryLabel: "EnvOcc & Health",
+        image: "assets/extra-2.jpg"
+      },
+      {
+        id: "cert-niems-cpr",
+        title: "Basic Life Support in Older Children (BLS/CPR)",
+        issuer: "National Institute for Emergency Medicine (NIEMS)",
+        date: "24 Nov 2026 – 23 Nov 2028",
+        category: "envocc",
+        categoryLabel: "EnvOcc & Health",
+        image: "assets/extra-1.jpg"
+      },
+      {
+        id: "cert-dip-483181",
+        title: "Software Copyright Certificate (Ref. 483181 — Smart HI CI Alert)",
+        issuer: "Department of Intellectual Property (DIP)",
+        date: "16 October 2026",
+        category: "ip",
+        categoryLabel: "Intellectual Property",
+        image: "assets/smart-hici-3.jpg"
       }
     ],
     additionalTrainings: [
