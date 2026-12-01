@@ -38,7 +38,7 @@
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const val = getNested(ui, el.getAttribute('data-i18n'));
-      if (val) el.textContent = val;
+      if (val !== null && val !== undefined) el.textContent = val;
     });
   }
 
@@ -76,10 +76,17 @@
     const imgFitClass =
       fit === 'cover'
         ? 'w-full h-full object-cover object-center'
-        : 'w-full h-full object-contain p-1.5';
+        : 'w-full h-full object-contain p-2 drop-shadow-md transition-transform duration-300 group-hover:scale-[1.02]';
 
     return `
       <div class="relative w-full ${aspectClass} overflow-hidden ${containerBg} placeholder-surface flex items-center justify-center">
+        ${
+          fit !== 'cover'
+            ? `<img src="${src}" alt="" aria-hidden="true" loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-35 dark:opacity-25 pointer-events-none select-none"
+                onerror="this.style.display='none'" />`
+            : ''
+        }
         <img
           src="${src}"
           alt="${alt}"
@@ -88,7 +95,7 @@
           onload="this.nextElementSibling.style.display='none'"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
-        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2">
+        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center gap-2 z-20">
           <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-600 dark:text-blue-400">
             <i data-lucide="${icon}" class="w-5 h-5"></i>
           </div>

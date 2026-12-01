@@ -277,15 +277,23 @@
         </div>
 
         <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white">กล่องตัวเลขผลงานเด่น 4 ช่อง</h4>
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">กล่องตัวเลขผลงานเด่น (${d.highlights.length} ช่อง)</h4>
+            <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.push({value:'NEW',label:'หัวข้อใหม่',sub:'คำอธิบายสั้น',accent:'sky'}); switchCmsTab('profile')"
+              class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มกล่องตัวเลข</button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${d.highlights
               .map(
                 (h, idx) => `
               <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
-                <input value="${escapeAttr(h.value)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].value=this.value" placeholder="ตัวเลข/คำย่อ"
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-blue-700 dark:text-blue-400">ช่องที่ ${idx + 1}</span>
+                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.splice(${idx},1); switchCmsTab('profile')" class="text-xs text-rose-600 font-bold">ลบ</button>
+                </div>
+                <input value="${escapeAttr(h.value)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].value=this.value" placeholder="ตัวเลข/คำย่อ (เช่น 27248)"
                   class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold" />
-                <input value="${escapeAttr(h.label)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].label=this.value" placeholder="หัวข้อ"
+                <input value="${escapeAttr(h.label)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].label=this.value" placeholder="หัวข้อ (เช่น อนุสิทธิบัตรสิ่งประดิษฐ์)"
                   class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs" />
                 <input value="${escapeAttr(h.sub)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].sub=this.value" placeholder="คำอธิบายสั้น"
                   class="w-full px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs" />
