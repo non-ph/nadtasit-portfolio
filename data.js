@@ -12,6 +12,7 @@ const PORTFOLIO_DATA = {
         innovations: "นวัตกรรม (4)",
         publication: "ตีพิมพ์ & SRRT",
         experience: "ประสบการณ์",
+        activities: "กิจกรรม",
         certificates: "เกียรติบัตร",
         contact: "ติดต่อ",
         print: "พิมพ์ / PDF",
@@ -45,6 +46,9 @@ const PORTFOLIO_DATA = {
         certEyebrow: "Credentials & Training",
         certTitle: "คลังเกียรติบัตร คุณวุฒิ และอนุสิทธิบัตร",
         certDesc: "เลือกกรองตามหมวดหมู่ หรือคลิกที่ใบเกียรติบัตรเพื่อขยายดูรายละเอียดเต็มจอ",
+        actEyebrow: "Activities & Leadership",
+        actTitle: "กิจกรรมเด่น การฝึกปฏิบัติงาน และภาวะผู้นำ",
+        actDesc: "ประมวลภาพการนำเสนอนวัตกรรม การฝึกปฏิบัติงานในโรงพยาบาล โครงการพัฒนาทักษะ และกิจกรรมจิตอาสา (คลิกที่ภาพเพื่อขยายเต็มจอ)",
         addTrainTitle: "การอบรมและพัฒนาศักยภาพเพิ่มเติม (พร้อมแสดงฉบับจริง)",
         contactBadge: "พร้อมปฏิบัติงานและร่วมพัฒนานวัตกรรมสาธารณสุข",
         copyPhoneLabel: "โทรศัพท์ (คลิกคัดลอก)",
@@ -430,6 +434,56 @@ const PORTFOLIO_DATA = {
       "การเฝ้าระวังโรคไข้หวัดนก (กองระบาดวิทยา กรมควบคุมโรค, ต.ค. 2569)",
       "ชุดหลักสูตร AI Agent และการทำงานยุคดิจิทัล (สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ : สดช., ก.ย. 2569)",
       "การอบรม EMR, CPR & AED (การปฐมพยาบาลและกู้ชีพฉุกเฉิน)"
+    ],
+    activities: [
+      {
+        id: "act-smartbrain",
+        title: "ประกวดนวัตกรรม Smart Brain and Health",
+        category: "วิชาการ & นวัตกรรม",
+        place: "วิทยาลัยเทคโนโลยีทางการแพทย์และสาธารณสุข กาญจนาภิเษก (วทก.)",
+        date: "กุมภาพันธ์ 2568",
+        image: "assets/activity-smartbrain.jpg"
+      },
+      {
+        id: "act-intern",
+        title: "ฝึกปฏิบัติงานภาคสนาม ณ โรงพยาบาลโนนสะอาด",
+        category: "ฝึกปฏิบัติงาน รพ.",
+        place: "โรงพยาบาลโนนสะอาด จังหวัดอุดรธานี",
+        date: "มีนาคม – เมษายน 2567",
+        image: "assets/activity-intern.jpg"
+      },
+      {
+        id: "act-ipe",
+        title: "โครงการเรียนรู้ร่วมกันระหว่างวิชาชีพ (IPE)",
+        category: "สหวิชาชีพ (IPE)",
+        place: "จังหวัดอุบลราชธานี",
+        date: "พฤษภาคม 2566",
+        image: "assets/activity-ipe.jpg"
+      },
+      {
+        id: "act-engcamp",
+        title: "โครงการพัฒนาทักษะภาษาอังกฤษ (English Camp)",
+        category: "พัฒนาศักยภาพ",
+        place: "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดชลบุรี",
+        date: "มีนาคม 2567",
+        image: "assets/activity-engcamp.jpg"
+      },
+      {
+        id: "act-tobe",
+        title: "แกนนำเยาวชน TO BE NUMBER ONE",
+        category: "ภาวะผู้นำ & จิตอาสา",
+        place: "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น",
+        date: "มิถุนายน 2566",
+        image: "assets/activity-tobe.jpg"
+      },
+      {
+        id: "act-openhouse",
+        title: "โครงการเปิดบ้านครอบครัวสาธารณสุข สบช.",
+        category: "กิจกรรมองค์กร",
+        place: "สถาบันพระบรมราชชนก",
+        date: "มกราคม 2567",
+        image: "assets/activity-openhouse.jpg"
+      }
     ]
   },
 
@@ -442,6 +496,7 @@ const PORTFOLIO_DATA = {
         innovations: "Innovations (4)",
         publication: "Publication & SRRT",
         experience: "Experience",
+        activities: "Activities",
         certificates: "Credentials",
         contact: "Contact",
         print: "Print / PDF",
@@ -475,6 +530,9 @@ const PORTFOLIO_DATA = {
         certEyebrow: "Credentials & Training",
         certTitle: "Licenses, Patent & Specialized Certificates",
         certDesc: "Filter by category or click any certificate to inspect it in full-screen lightbox.",
+        actEyebrow: "Activities & Leadership",
+        actTitle: "Extracurricular Activities, Field Practice & Leadership",
+        actDesc: "Highlights from innovation competitions, clinical internships, interprofessional education, and student leadership (click any photo to enlarge).",
         addTrainTitle: "Additional Specialized Trainings (Originals Available)",
         contactBadge: "Ready to Serve & Innovate for Modern Public Health",
         copyPhoneLabel: "Phone (Click to copy)",
@@ -860,6 +918,56 @@ const PORTFOLIO_DATA = {
       "Avian Influenza Surveillance Training (Division of Epidemiology, DDC, Oct 2026)",
       "AI Agent & Digital Workplace Certification Series (ONDE, Sep 2026)",
       "Emergency Medical Responder (EMR), CPR & AED Certified"
+    ],
+    activities: [
+      {
+        id: "act-smartbrain",
+        title: "Smart Brain and Health Innovation Competition",
+        category: "Innovation Showcase",
+        place: "Kanchanabhishek Institute of Medical & Public Health Technology",
+        date: "February 2025",
+        image: "assets/activity-smartbrain.jpg"
+      },
+      {
+        id: "act-intern",
+        title: "Clinical & Public Health Internship",
+        category: "Hospital Internship",
+        place: "Non Sa-at Hospital, Udon Thani",
+        date: "Mar – Apr 2024",
+        image: "assets/activity-intern.jpg"
+      },
+      {
+        id: "act-ipe",
+        title: "Interprofessional Education (IPE) Program",
+        category: "Multidisciplinary",
+        place: "Ubon Ratchathani",
+        date: "May 2023",
+        image: "assets/activity-ipe.jpg"
+      },
+      {
+        id: "act-engcamp",
+        title: "Public Health English Camp",
+        category: "Global Communication",
+        place: "Sirindhorn College of Public Health, Chonburi",
+        date: "March 2024",
+        image: "assets/activity-engcamp.jpg"
+      },
+      {
+        id: "act-tobe",
+        title: "TO BE NUMBER ONE Youth Leader",
+        category: "Leadership & Community",
+        place: "Sirindhorn College of Public Health, Khon Kaen",
+        date: "June 2023",
+        image: "assets/activity-tobe.jpg"
+      },
+      {
+        id: "act-openhouse",
+        title: "PBRI Public Health Family Open House",
+        category: "Academic Outreach",
+        place: "Praboromarajchanok Institute",
+        date: "January 2024",
+        image: "assets/activity-openhouse.jpg"
+      }
     ]
   }
 };

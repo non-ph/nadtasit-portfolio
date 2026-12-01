@@ -866,6 +866,68 @@
     }
   }
 
+  // ---------- Render Activities Gallery ----------
+  function renderActivities() {
+    const { activities } = getData();
+    const grid = document.getElementById('activities-grid');
+    if (!grid || !activities) return;
+
+    grid.innerHTML = activities
+      .map(
+        (act) => `
+        <article onclick="openActivityLightbox('${act.id}')"
+          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-teal-500/60 flex flex-col print-border">
+          <div class="relative border-b border-slate-200/80 dark:border-slate-800">
+            ${createSmartImageHTML({
+              src: act.image,
+              alt: act.title,
+              icon: 'camera',
+              aspectClass: 'aspect-[4/3]'
+            })}
+            <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white backdrop-blur-sm">
+              ${act.category}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition">
+              ${act.title}
+            </h4>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <div class="truncate">${act.place}</div>
+              <div class="font-medium text-teal-700 dark:text-teal-400 mt-0.5">${act.date}</div>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  window.openActivityLightbox = function (id) {
+    const { activities } = getData();
+    const act = activities.find((a) => a.id === id);
+    if (!act) return;
+
+    document.getElementById('lightbox-category').textContent = act.category;
+    document.getElementById('lightbox-title').textContent = act.title;
+    document.getElementById('lightbox-issuer').textContent = act.place;
+    document.getElementById('lightbox-date').textContent = act.date;
+
+    document.getElementById('lightbox-image-wrap').innerHTML = createSmartImageHTML({
+      src: act.image,
+      alt: act.title,
+      icon: 'camera',
+      aspectClass: 'aspect-[4/3]',
+      darkBg: true
+    });
+
+    const box = document.getElementById('cert-lightbox');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  };
+
   // ---------- Render All ----------
   function renderAll() {
     applyI18n();
@@ -873,6 +935,7 @@
     renderInnovations();
     renderPublication();
     renderCareerAndSkills();
+    renderActivities();
     renderCertFilters();
     renderCertificates();
     renderContact();
