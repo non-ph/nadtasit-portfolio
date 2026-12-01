@@ -517,10 +517,6 @@
             <button type="button" onclick="cmsSaveGhConfig()" class="min-h-[42px] px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
               บันทึกการตั้งค่า GitHub
             </button>
-            <button type="button" onclick="if(confirm('ต้องการตั้งรหัสผ่านหลักและผูก Google Authenticator ใหม่หรือไม่?')) { document.getElementById('close-cms-modal').click(); window.resetAdmin2FA(); }"
-              class="min-h-[42px] px-4 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold">
-              เปลี่ยนรหัสผ่าน / ผูก Google Authenticator ใหม่
-            </button>
           </div>
         </div>
       `;
