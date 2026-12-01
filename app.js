@@ -42,20 +42,49 @@
     });
   }
 
-  // ---------- Smart Image with Auto-Fallback Placeholder ----------
-  function createSmartImageHTML({ src, alt, hint, icon = 'image', aspectClass = 'aspect-[16/10]', darkBg = false }) {
+  // ---------- Smart Image with Auto-Fallback Placeholder (Supports All Aspect Ratios) ----------
+  function createSmartImageHTML({ src, alt, hint, icon = 'image', aspectClass = 'aspect-[16/10]', darkBg = false, fit = 'contain', isLightbox = false }) {
     const fileName = src.split('/').pop();
     const labelText = hint || fileName;
     const textMuted = darkBg ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400';
     const textMain = darkBg ? 'text-slate-200' : 'text-slate-700 dark:text-slate-200';
+    const containerBg = darkBg ? 'bg-slate-950' : 'bg-slate-100/90 dark:bg-slate-900/90';
+
+    if (isLightbox) {
+      return `
+        <div class="relative w-full min-h-[260px] flex items-center justify-center p-2 sm:p-3 ${containerBg}">
+          <img
+            src="${src}"
+            alt="${alt}"
+            class="max-h-[72dvh] max-w-full w-auto h-auto object-contain rounded-lg relative z-10 mx-auto"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center gap-2">
+            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-400">
+              <i data-lucide="${icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs font-semibold ${textMain} max-w-[260px]">${alt}</div>
+            <div class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 ${textMuted}">
+              assets/${labelText.replace(/^assets\//, '')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const imgFitClass =
+      fit === 'cover'
+        ? 'w-full h-full object-cover object-center'
+        : 'w-full h-full object-contain p-1.5';
 
     return `
-      <div class="relative w-full ${aspectClass} overflow-hidden placeholder-surface flex items-center justify-center">
+      <div class="relative w-full ${aspectClass} overflow-hidden ${containerBg} placeholder-surface flex items-center justify-center">
         <img
           src="${src}"
           alt="${alt}"
           loading="lazy"
-          class="w-full h-full object-cover relative z-10"
+          class="${imgFitClass} relative z-10"
           onload="this.nextElementSibling.style.display='none'"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
@@ -822,8 +851,8 @@
       src: cert.image,
       alt: cert.title,
       icon: 'award',
-      aspectClass: 'aspect-[4/3]',
-      darkBg: true
+      darkBg: true,
+      isLightbox: true
     });
 
     const box = document.getElementById('cert-lightbox');
@@ -917,8 +946,8 @@
       src: act.image,
       alt: act.title,
       icon: 'camera',
-      aspectClass: 'aspect-[4/3]',
-      darkBg: true
+      darkBg: true,
+      isLightbox: true
     });
 
     const box = document.getElementById('cert-lightbox');
