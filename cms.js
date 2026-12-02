@@ -217,9 +217,25 @@
       // Per-item toggles
       enabledExpIds: d.experience.map((_, i) => i),
       enabledInnoIds: d.innovations.map((x) => x.id),
-      enabledSkillIds: d.skills.map((_, i) => i)
+      enabledSkillIds: d.skills.map((_, i) => i),
+      enabledCertIds: ['cert-license', 'cert-degree', 'cert-patent', 'cert-dip-483181', 'cert-mra', 'cert-envocc-officer', 'cert-gcp', 'cert-cyber'].filter((id) =>
+        d.certificates.some((c) => c.id === id)
+      )
     };
   }
+
+  window.pdfSelectAllCerts = function (mode) {
+    const d = PORTFOLIO_DATA[pdfDraft.lang] || PORTFOLIO_DATA.th;
+    if (mode === 'all') {
+      pdfDraft.enabledCertIds = d.certificates.map((c) => c.id);
+    } else if (mode === 'none') {
+      pdfDraft.enabledCertIds = [];
+    } else {
+      const top8 = ['cert-license', 'cert-degree', 'cert-patent', 'cert-dip-483181', 'cert-mra', 'cert-envocc-officer', 'cert-gcp', 'cert-cyber'];
+      pdfDraft.enabledCertIds = top8.filter((id) => d.certificates.some((c) => c.id === id));
+    }
+    renderCmsBody();
+  };
 
   window.pdfResetFromDataJs = function () {
     initPdfDraftFromData();
@@ -275,15 +291,10 @@
     const innoList = d.innovations.filter((item) => pdfDraft.enabledInnoIds.includes(item.id));
     const skillList = d.skills.filter((_, i) => pdfDraft.enabledSkillIds.includes(i));
 
-    const priorityIds = ['cert-license', 'cert-degree', 'cert-patent', 'cert-dip-483181', 'cert-mra', 'cert-envocc-officer', 'cert-gcp', 'cert-cyber'];
-    const evidenceCerts = [];
-    priorityIds.forEach((pid) => {
-      const f = d.certificates.find((c) => c.id === pid);
-      if (f) evidenceCerts.push(f);
-    });
-    d.certificates.forEach((c) => {
-      if (evidenceCerts.length < 8 && !evidenceCerts.includes(c)) evidenceCerts.push(c);
-    });
+    const selectedCertIds = Array.isArray(pdfDraft.enabledCertIds)
+      ? pdfDraft.enabledCertIds
+      : d.certificates.slice(0, 8).map((c) => c.id);
+    const evidenceCerts = d.certificates.filter((c) => selectedCertIds.includes(c.id));
 
     const licenseDisplay = pdfDraft.privateFullLicense.trim() || d.profile.license.number;
     const contactParts = [
@@ -502,11 +513,11 @@
             }
 
             ${
-              pdfDraft.includeEvidenceImages
+              pdfDraft.includeEvidenceImages && evidenceCerts.length
                 ? `
               <div class="cv-avoid-break" style="margin-bottom: 9px;">
                 <div style="font-size: 9.2pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 7px;">
-                  ${en ? 'Official Licenses, Patent & Key Certificates (8 Selected Documents)' : 'ภาพหลักฐานสำคัญ: ใบประกอบวิชาชีพ ปริญญาบัตร อนุสิทธิบัตร ลิขสิทธิ์ และเกียรติบัตร (8 ฉบับเด่น)'}
+                  ${en ? `Official Licenses, Patent & Key Certificates (${evidenceCerts.length} Selected Documents)` : `ภาพหลักฐานสำคัญ: ใบประกอบวิชาชีพ ปริญญาบัตร อนุสิทธิบัตร ลิขสิทธิ์ และเกียรติบัตร (${evidenceCerts.length} ฉบับ)`}
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;">
                   ${evidenceCerts
@@ -787,6 +798,32 @@
                 `
                   )
                   .join('')}
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-600">เลือกภาพหลักฐานสำคัญ (${(pdfDraft.enabledCertIds || []).length}/${d.certificates.length} ใบ — เลือกมากกว่า 8 ใบได้):</span>
+                  <div class="flex items-center gap-1.5 text-[11px]">
+                    <button type="button" onclick="pdfSelectAllCerts('all')" class="text-blue-600 font-bold hover:underline">เลือกทั้งหมด</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" onclick="pdfSelectAllCerts('top8')" class="text-blue-600 font-semibold hover:underline">8 ใบเด่น</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" onclick="pdfSelectAllCerts('none')" class="text-rose-600 font-semibold hover:underline">ล้าง</button>
+                  </div>
+                </div>
+                <div class="max-h-44 overflow-y-auto pr-1 space-y-1.5 border border-slate-100 rounded-xl p-2 bg-slate-50/70">
+                  ${d.certificates
+                    .map(
+                      (c) => `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" ${(pdfDraft.enabledCertIds || []).includes(c.id) ? 'checked' : ''}
+                        onchange="pdfToggleListItem('enabledCertIds', '${c.id}', this.checked)" class="accent-blue-600 w-4 h-4 shrink-0" />
+                      <span class="truncate">${c.title}</span>
+                    </label>
+                  `
+                    )
+                    .join('')}
+                </div>
               </div>
             </div>
           </div>
