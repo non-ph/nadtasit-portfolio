@@ -1011,7 +1011,7 @@ const PORTFOLIO_DATA = {
             "caption": "12-Section Audit Simulator & Automated Scoring"
           },
           {
-            "src": "assets/smart-mra-3.jpg",
+            "src": "assets/inno-0-mx4rdsnw.jpg",
             "caption": "Print-Ready A4 Landscape NHSO Audit Form"
           }
         ],
@@ -1051,7 +1051,7 @@ const PORTFOLIO_DATA = {
             "caption": "Spatial Risk Map & 4-Week Forecast Dashboard"
           },
           {
-            "src": "assets/smart-hici-2.jpg",
+            "src": "assets/inno-1-mx4re1rr.jpg",
             "caption": "Automated Weekly Summary via LINE Mohpromt"
           },
           {
@@ -1095,11 +1095,11 @@ const PORTFOLIO_DATA = {
             "caption": "75-Disease Interactive Triage Interface"
           },
           {
-            "src": "assets/epi-triage-2.jpg",
+            "src": "assets/inno-2-mx4rex2a.jpg",
             "caption": "AI Lab Evaluation & LINE SRRT Alert"
           },
           {
-            "src": "assets/epi-triage-3.jpg",
+            "src": "assets/inno-2-mx4rfofv.jpg",
             "caption": "Urgent Investigation Dispatch Form"
           }
         ],
@@ -1211,12 +1211,8 @@ const PORTFOLIO_DATA = {
       "fieldworkSummary": "Active SRRT field investigator for mass casualty incidents, Scrub Typhus, and Typhoid Fever; conducts hospital environmental health and waste management audits while driving workplace health promotion with community health volunteer (VHV) networks.",
       "fieldPhotos": [
         {
-          "src": "assets/fieldwork-1.jpg",
+          "src": "assets/field-mx4ril5g.jpg",
           "caption": "SRRT Field Investigation Operations"
-        },
-        {
-          "src": "assets/fieldwork-2.jpg",
-          "caption": "Environmental Health & Community Promotion"
         }
       ]
     },
