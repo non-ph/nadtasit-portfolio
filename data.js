@@ -1,5 +1,4 @@
 // Public Portfolio Data (PDPA-Compliant: No Phone, No LINE ID, Masked License, No Secrets)
-// TODO: ปรับตัวเลขผลลัพธ์จริงใน impactMetrics ของแต่ละระบบได้ผ่าน admin.html หรือไฟล์นี้
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -18,7 +17,7 @@ const PORTFOLIO_DATA = {
         "licensePrefix": "ใบอนุญาตประกอบวิชาชีพการสาธารณสุขชุมชน",
         "gradBadge": "นักศึกษาปริญญาโท สาขาสาธารณสุขศาสตร์ (ส.ม.)",
         "objectiveLabel": "เป้าหมายทางอาชีพ",
-        "ctaInno": "ชม 4 นวัตกรรมเด่น",
+        "ctaInno": "ชมผลงานนวัตกรรมเด่น",
         "ctaDemo": "ทดลองใช้งาน 3 ระบบ",
         "ctaCert": "คลังเกียรติบัตร",
         "ctaContact": "ติดต่อทางอีเมล",
@@ -336,6 +335,66 @@ const PORTFOLIO_DATA = {
             "caption": "ภาพประกาศแสดงความยินดีผลงานอนุสิทธิบัตร"
           }
         ]
+      },
+      {
+        "id": "srrt-ebs",
+        "number": "05",
+        "hasLiveDemo": false,
+        "title": "ระบบ SRRT EBS Command Center",
+        "subtitle": "ระบบเฝ้าระวังเหตุการณ์ผิดปกติและสอบสวนโรคเคลื่อนที่เร็วด้วยปัญญาประดิษฐ์",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.001567 (คำขอ 483285)",
+        "badgeColor": "sky",
+        "category": "AI & Event-Based Surveillance",
+        "summary": "แพลตฟอร์มศูนย์บัญชาการเฝ้าระวังเหตุการณ์ผิดปกติทางระบาดวิทยา (Event-Based Surveillance: EBS) ที่ประยุกต์ใช้ปัญญาประดิษฐ์ช่วยคัดกรอง วิเคราะห์สัญญาณข่าวสารโรคระบาด และสนับสนุนการสั่งการทีมเฝ้าระวังสอบสวนเคลื่อนที่เร็ว (SRRT) ได้อย่างทันท่วงที ลดความล่าช้าในการตรวจจับการระบาดในพื้นที่",
+        "features": [
+          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.001567 (คำขอเลขที่ 483285 ออกให้ 16 ต.ค. 2569)",
+          "บูรณาการ AI วิเคราะห์สัญญาณข่าวและเหตุการณ์ผิดปกติทางสาธารณสุข (EBS) ในพื้นที่รับผิดชอบ",
+          "สนับสนุนการติดตามสถานการณ์และประสานงานทีม SRRT แบบรวมศูนย์ (Command Center)"
+        ],
+        "impact": "ยกระดับการตรวจจับเหตุการณ์โรคระบาดและภัยสุขภาพเชิงรุก ให้ทีม SRRT ตอบโต้ได้รวดเร็วและแม่นยำยิ่งขึ้น",
+        "techStack": [
+          "Event-Based Surveillance",
+          "AI Analytics",
+          "SRRT Command",
+          "DIP Copyright"
+        ],
+        "demoUrl": "",
+        "images": [
+          {
+            "src": "assets/dip-483285.jpg",
+            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001567 (SRRT EBS Command Center)"
+          }
+        ]
+      },
+      {
+        "id": "telemed-delivery",
+        "number": "06",
+        "hasLiveDemo": false,
+        "title": "ระบบบริหารจัดการและติดตามการจัดส่งยาทางไกล (Telemedicine)",
+        "subtitle": "โปรแกรมบริหารจัดการและติดตามการจัดส่งยาทางไกลสำหรับผู้ป่วยโรคเรื้อรัง",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.001562 (คำขอ 483185)",
+        "badgeColor": "teal",
+        "category": "Telemedicine & NCD Care",
+        "summary": "ซอฟต์แวร์สนับสนุนบริการการแพทย์ทางไกล (Telemedicine) สำหรับผู้ป่วยโรคไม่ติดต่อเรื้อรัง (NCDs) แก้ปัญหาความแออัดในโรงพยาบาลและการขาดความต่อเนื่องในการรับยา ช่วยบริหารจัดการคิวจัดส่งยา ติดตามสถานะการจัดส่งถึงบ้านผู้ป่วย และตรวจสอบความต่อเนื่องในการรักษาได้อย่างเป็นระบบ",
+        "features": [
+          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.001562 (คำขอเลขที่ 483185 ออกให้ 16 ต.ค. 2569)",
+          "บริหารจัดการรายการและติดตามสถานะการจัดส่งยาทางไกลสำหรับผู้ป่วยโรคเรื้อรังในชุมชน",
+          "ช่วยลดความแออัดของห้องตรวจผู้ป่วยนอกและเพิ่มการเข้าถึงบริการสุขภาพของผู้ป่วยติดบ้าน/ติดเตียง"
+        ],
+        "impact": "เพิ่มความสะดวกปลอดภัยให้ผู้ป่วยโรคเรื้อรัง ลดภาระการเดินทางมาโรงพยาบาล และยกระดับความต่อเนื่องในการรับยา",
+        "techStack": [
+          "Telemedicine Workflow",
+          "NCD Management",
+          "Medication Tracking",
+          "DIP Copyright"
+        ],
+        "demoUrl": "",
+        "images": [
+          {
+            "src": "assets/dip-483185.jpg",
+            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001562 (Telemedicine จัดส่งยาทางไกล)"
+          }
+        ]
       }
     ],
     "publication": {
@@ -578,6 +637,60 @@ const PORTFOLIO_DATA = {
         "category": "ip",
         "categoryLabel": "ทรัพย์สินทางปัญญา",
         "image": "assets/smart-hici-3.jpg"
+      },
+      {
+        "id": "cert-dip-483285",
+        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001567 — SRRT EBS Command Center",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "16 ตุลาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-483285.jpg"
+      },
+      {
+        "id": "cert-dip-483185",
+        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001562 — ระบบจัดส่งยาทางไกล Telemedicine",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "16 ตุลาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-483185.jpg"
+      },
+      {
+        "id": "cert-mpox",
+        "title": "หลักสูตรการเฝ้าระวังและป้องกันโรคฝีดาษวานร (Mpox)",
+        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
+        "date": "11 ตุลาคม 2569",
+        "category": "research",
+        "categoryLabel": "วิจัย & ระบาดวิทยา",
+        "image": "assets/cert-mpox.jpg"
+      },
+      {
+        "id": "cert-drowning",
+        "title": "หลักสูตรผู้จัดการแผนงานป้องกันการจมน้ำ (Drowning Prevention Program Manager)",
+        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
+        "date": "7 กันยายน 2569",
+        "category": "envocc",
+        "categoryLabel": "อาชีวฯ & สิ่งแวดล้อม",
+        "image": "assets/cert-drowning.jpg"
+      },
+      {
+        "id": "cert-cc",
+        "title": "หลักสูตรประกาศนียบัตรรับรองพื้นฐานด้านความมั่นคงปลอดภัยไซเบอร์ (Certified in Cybersecurity)",
+        "issuer": "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)",
+        "date": "13 ตุลาคม 2569",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
+        "image": "assets/cert-cc.jpg"
+      },
+      {
+        "id": "cert-ai-agent",
+        "title": "หลักสูตร AI Agent การสร้างผู้ช่วยอัจฉริยะเพื่อการทำงาน",
+        "issuer": "สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (สดช.)",
+        "date": "1 กันยายน 2569",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
+        "image": "assets/cert-ai-agent.jpg"
       }
     ],
     "additionalTrainings": [
@@ -634,6 +747,30 @@ const PORTFOLIO_DATA = {
         "place": "สถาบันพระบรมราชชนก",
         "date": "มกราคม 2567",
         "image": "assets/activity-openhouse.jpg"
+      },
+      {
+        "id": "act-meditation",
+        "title": "อบรมหลักสูตรครูสมาธิ / พัฒนาคุณธรรมจริยธรรม",
+        "category": "คุณธรรม & พัฒนาตนเอง",
+        "place": "สถาบันพลังจิตตานุภาพ",
+        "date": "ตุลาคม 2567",
+        "image": "assets/activity-meditation.jpg"
+      },
+      {
+        "id": "act-school-paint",
+        "title": "กิจกรรมจิตอาสาพัฒนาชุมชน (ทาสีโรงเรียน)",
+        "category": "จิตอาสา & ชุมชน",
+        "place": "โรงเรียนในพื้นที่บริการชุมชน",
+        "date": "มีนาคม 2568",
+        "image": "assets/activity-volunteer-school.jpg"
+      },
+      {
+        "id": "act-student-plan",
+        "title": "โครงการจัดทำแผนพัฒนานักศึกษาและภาวะผู้นำ",
+        "category": "ภาวะผู้นำ & บริหารโครงการ",
+        "place": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น",
+        "date": "พฤษภาคม 2566",
+        "image": "assets/activity-student-plan.jpg"
       }
     ]
   },
@@ -654,7 +791,7 @@ const PORTFOLIO_DATA = {
         "licensePrefix": "Licensed Community Public Health Officer",
         "gradBadge": "M.P.H. Candidate in Public Health",
         "objectiveLabel": "Career Objective",
-        "ctaInno": "Explore 4 Innovations",
+        "ctaInno": "Explore Innovations",
         "ctaDemo": "Try 3 Live Demos",
         "ctaCert": "Credentials",
         "ctaContact": "Contact via Email",
@@ -972,6 +1109,66 @@ const PORTFOLIO_DATA = {
             "caption": "Patent Recognition Announcement"
           }
         ]
+      },
+      {
+        "id": "srrt-ebs",
+        "number": "05",
+        "hasLiveDemo": false,
+        "title": "SRRT EBS Command Center",
+        "subtitle": "AI-Assisted Event-Based Surveillance & Rapid Response Command System",
+        "badge": "Copyright No. ว1.001567 (Ref. 483285)",
+        "badgeColor": "sky",
+        "category": "AI & Event-Based Surveillance",
+        "summary": "An Event-Based Surveillance (EBS) command platform integrating AI to detect unusual public health signals, triage outbreak rumors, and coordinate Rapid Response Team (SRRT) deployment—accelerating early outbreak detection and field response.",
+        "features": [
+          "Registered software copyright with DIP Thailand (No. ว1.001567, Ref. 483285, issued 16 Oct 2026)",
+          "AI-assisted signal verification for Event-Based Surveillance (EBS)",
+          "Centralized coordination workflow for district SRRT operations"
+        ],
+        "impact": "Strengthens proactive outbreak detection and accelerates multidisciplinary SRRT response.",
+        "techStack": [
+          "Event-Based Surveillance",
+          "AI Analytics",
+          "SRRT Command",
+          "DIP Copyright"
+        ],
+        "demoUrl": "",
+        "images": [
+          {
+            "src": "assets/dip-483285.jpg",
+            "caption": "DIP Software Copyright Certificate ว1.001567 (SRRT EBS Command Center)"
+          }
+        ]
+      },
+      {
+        "id": "telemed-delivery",
+        "number": "06",
+        "hasLiveDemo": false,
+        "title": "Telemedicine Medication Delivery Tracker",
+        "subtitle": "Remote Medication Management & Delivery System for Chronic Disease Patients",
+        "badge": "Copyright No. ว1.001562 (Ref. 483185)",
+        "badgeColor": "teal",
+        "category": "Telemedicine & NCD Care",
+        "summary": "A telemedicine logistics application designed for chronic non-communicable disease (NCD) patients. Addresses hospital overcrowding and medication adherence gaps by organizing remote dispensing queues and tracking home medication deliveries systematically.",
+        "features": [
+          "Registered software copyright with DIP Thailand (No. ว1.001562, Ref. 483185, issued 16 Oct 2026)",
+          "End-to-end medication dispatch tracking for chronic disease patients",
+          "Reduces OPD congestion and improves continuity of care for homebound patients"
+        ],
+        "impact": "Enhances patient convenience, continuity of chronic care, and hospital outpatient efficiency.",
+        "techStack": [
+          "Telemedicine Workflow",
+          "NCD Management",
+          "Medication Tracking",
+          "DIP Copyright"
+        ],
+        "demoUrl": "",
+        "images": [
+          {
+            "src": "assets/dip-483185.jpg",
+            "caption": "DIP Software Copyright Certificate ว1.001562 (Telemedicine Delivery Tracker)"
+          }
+        ]
       }
     ],
     "publication": {
@@ -1218,6 +1415,60 @@ const PORTFOLIO_DATA = {
         "category": "ip",
         "categoryLabel": "Intellectual Property",
         "image": "assets/smart-hici-3.jpg"
+      },
+      {
+        "id": "cert-dip-483285",
+        "title": "Software Copyright ว1.001567 — SRRT EBS Command Center",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "16 October 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-483285.jpg"
+      },
+      {
+        "id": "cert-dip-483185",
+        "title": "Software Copyright ว1.001562 — Telemedicine Medication Delivery Tracker",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "16 October 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-483185.jpg"
+      },
+      {
+        "id": "cert-mpox",
+        "title": "Mpox Surveillance & Prevention Certification",
+        "issuer": "Department of Disease Control, MOPH",
+        "date": "11 October 2026",
+        "category": "research",
+        "categoryLabel": "Research & Ethics",
+        "image": "assets/cert-mpox.jpg"
+      },
+      {
+        "id": "cert-drowning",
+        "title": "Drowning Prevention Course for Program Manager",
+        "issuer": "Department of Disease Control, MOPH",
+        "date": "7 September 2026",
+        "category": "envocc",
+        "categoryLabel": "EnvOcc & Health",
+        "image": "assets/cert-drowning.jpg"
+      },
+      {
+        "id": "cert-cc",
+        "title": "Certified in Cybersecurity Foundation Program",
+        "issuer": "National Cyber Security Agency (NCSA Thailand)",
+        "date": "13 October 2026",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & Cyber",
+        "image": "assets/cert-cc.jpg"
+      },
+      {
+        "id": "cert-ai-agent",
+        "title": "AI Agent: Building Intelligent Assistants for Work",
+        "issuer": "Office of the National Digital Economy and Society Commission (ONDE)",
+        "date": "1 September 2026",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & Cyber",
+        "image": "assets/cert-ai-agent.jpg"
       }
     ],
     "additionalTrainings": [
@@ -1274,6 +1525,30 @@ const PORTFOLIO_DATA = {
         "place": "Praboromarajchanok Institute",
         "date": "January 2024",
         "image": "assets/activity-openhouse.jpg"
+      },
+      {
+        "id": "act-meditation",
+        "title": "Mindfulness & Ethics Training Program",
+        "category": "Ethics & Self-Development",
+        "place": "Willpower Institute (Thailand)",
+        "date": "October 2024",
+        "image": "assets/activity-meditation.jpg"
+      },
+      {
+        "id": "act-school-paint",
+        "title": "Community Volunteer Project (School Renovation)",
+        "category": "Community Service",
+        "place": "Local Community School",
+        "date": "March 2025",
+        "image": "assets/activity-volunteer-school.jpg"
+      },
+      {
+        "id": "act-student-plan",
+        "title": "Student Strategic Development & Leadership Workshop",
+        "category": "Leadership & Planning",
+        "place": "Sirindhorn College of Public Health, Khon Kaen",
+        "date": "May 2023",
+        "image": "assets/activity-student-plan.jpg"
       }
     ]
   }
