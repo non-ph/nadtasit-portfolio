@@ -842,6 +842,7 @@
       `;
     } else if (cmsTab === 'layout') {
       const u = d.ui;
+      if (!Array.isArray(u.certCategories)) u.certCategories = [];
       body.innerHTML = `
         <div class="space-y-5">
           <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
@@ -865,23 +866,61 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${fieldInput('คำนำหน้าใบประกอบวิชาชีพ', u.hero.licensePrefix, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.licensePrefix`)}
               ${fieldInput('ป้ายระดับการศึกษา', u.hero.gradBadge, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.gradBadge`)}
+              ${fieldInput('หัวข้อเป้าหมายทางอาชีพ', u.hero.objectiveLabel || '', `PORTFOLIO_DATA['${cmsLang}'].ui.hero.objectiveLabel`)}
               ${fieldInput('ปุ่มหลัก (Primary CTA)', u.hero.ctaInno, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaInno`)}
               ${fieldInput('ปุ่มรอง 1 (Live Demo)', u.hero.ctaDemo, `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaDemo`)}
+              ${fieldInput('ปุ่มรอง 2 (ติดต่อ)', u.hero.ctaContact || '', `PORTFOLIO_DATA['${cmsLang}'].ui.hero.ctaContact`)}
               ${fieldInput('หัวข้อหมวดนวัตกรรม', u.sections.innoTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.innoTitle`)}
               ${fieldInput('คำอธิบายหมวดนวัตกรรม', u.sections.innoDesc, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.innoDesc`)}
               ${fieldInput('หัวข้อหมวดตีพิมพ์ & SRRT', u.sections.pubTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.pubTitle`)}
+              ${fieldInput('หัวข้อหมวดประสบการณ์/การศึกษา/ทักษะ', u.sections.careerTitle || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.careerTitle`)}
+              ${fieldInput('หัวข้อย่อย: ประสบการณ์ทำงาน', u.sections.expTitle || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.expTitle`)}
+              ${fieldInput('หัวข้อย่อย: ประวัติการศึกษา', u.sections.eduTitle || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.eduTitle`)}
+              ${fieldInput('หัวข้อย่อย: ทักษะความสามารถ', u.sections.skillsTitle || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.skillsTitle`)}
               ${fieldInput('หัวข้อหมวดกิจกรรมเด่น', u.sections.actTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.actTitle`)}
+              ${fieldInput('คำอธิบายหมวดกิจกรรมเด่น', u.sections.actDesc || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.actDesc`)}
               ${fieldInput('หัวข้อหมวดเกียรติบัตร', u.sections.certTitle, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.certTitle`)}
+              ${fieldInput('คำอธิบายหมวดเกียรติบัตร', u.sections.certDesc || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.certDesc`)}
               ${fieldInput('หมายเหตุท้ายเกียรติบัตร', u.sections.certFootnote || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.certFootnote`)}
               ${fieldInput('ป้ายกล่องติดต่อ', u.sections.contactBadge, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.contactBadge`)}
+              ${fieldInput('ข้อความปุ่มส่งอีเมลโดยตรง', u.sections.sendEmailDirect || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.sendEmailDirect`)}
+              ${fieldInput('หัวข้อ QR Code', u.sections.qrTitle || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.qrTitle`)}
               ${fieldInput('ข้อความใต้ QR Code', u.sections.qrSub, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.qrSub`)}
-              ${fieldInput('ข้อความส่วนล่าง (Footer)', u.sections.footerLeft, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.footerLeft`)}
+              ${fieldInput('ข้อความส่วนล่าง (Footer ซ้าย)', u.sections.footerLeft, `PORTFOLIO_DATA['${cmsLang}'].ui.sections.footerLeft`)}
               ${fieldInput('ข้อความส่วนล่างขวา (เว้นว่างได้)', u.sections.footerRight || '', `PORTFOLIO_DATA['${cmsLang}'].ui.sections.footerRight`)}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-blue-800">หมวดหมู่ปุ่มกรองเกียรติบัตร (${u.certCategories.length} หมวด)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].ui.certCategories.push({id:'cat-'+Date.now().toString(36),label:'หมวดใหม่'}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มหมวดหมู่กรอง</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${u.certCategories
+                .map(
+                  (cat, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center gap-2">
+                  <input value="${escapeAttr(cat.id)}" oninput="PORTFOLIO_DATA['${cmsLang}'].ui.certCategories[${idx}].id=this.value" placeholder="รหัสหมวด (id)"
+                    class="w-32 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
+                  <input value="${escapeAttr(cat.label)}" oninput="PORTFOLIO_DATA['${cmsLang}'].ui.certCategories[${idx}].label=this.value" placeholder="ชื่อปุ่มที่แสดง"
+                    class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                  ${
+                    cat.id === 'all'
+                      ? '<span class="text-[10px] font-bold text-slate-400 px-1.5">หลัก</span>'
+                      : `<button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].ui.certCategories.splice(${idx},1); renderCmsBody()" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">ลบ</button>`
+                  }
+                </div>
+              `
+                )
+                .join('')}
             </div>
           </div>
         </div>
       `;
     } else if (cmsTab === 'profile') {
+      if (!Array.isArray(d.profile.personal)) d.profile.personal = [];
       body.innerHTML = `
         <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-5">
           <div class="flex flex-wrap items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-slate-50">
@@ -905,10 +944,37 @@
             ${fieldTextarea('เป้าหมายทางอาชีพ', d.profile.careerObjective, `PORTFOLIO_DATA['${cmsLang}'].profile.careerObjective`, 'md:col-span-2')}
           </div>
 
+          <!-- Personal Public Info (+/-) -->
           <div class="space-y-3 pt-3 border-t border-slate-200">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-900">ข้อมูลส่วนตัวสาธารณะใต้รูปโปรไฟล์ (${d.profile.personal.length} รายการ)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].profile.personal.push({label:'หัวข้อใหม่',value:'รายละเอียด',icon:'info'}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มข้อมูลส่วนตัว</button>
+            </div>
+            <div class="space-y-2">
+              ${d.profile.personal
+                .map(
+                  (item, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <input value="${escapeAttr(item.label)}" oninput="PORTFOLIO_DATA['${cmsLang}'].profile.personal[${idx}].label=this.value" placeholder="หัวข้อ (เช่น ที่อยู่ปัจจุบัน)"
+                    class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold" />
+                  <input value="${escapeAttr(item.value)}" oninput="PORTFOLIO_DATA['${cmsLang}'].profile.personal[${idx}].value=this.value" placeholder="รายละเอียด"
+                    class="sm:col-span-6 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                  <input value="${escapeAttr(item.icon || 'info')}" oninput="PORTFOLIO_DATA['${cmsLang}'].profile.personal[${idx}].icon=this.value" placeholder="ไอคอน (เช่น map-pin)"
+                    class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
+                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].profile.personal.splice(${idx},1); renderCmsBody()"
+                    class="sm:col-span-1 px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">ลบ</button>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="text-sm font-bold text-slate-900">กล่องตัวเลขผลงานเด่น (${d.highlights.length} ช่อง)</h4>
-              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.push({value:'NEW',label:'หัวข้อใหม่',sub:'คำอธิบายสั้น',accent:'sky'}); switchCmsTab('profile')"
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.push({value:'NEW',label:'หัวข้อใหม่',sub:'คำอธิบายสั้น',accent:'sky'}); renderCmsBody()"
                 class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มกล่องตัวเลข</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -918,7 +984,7 @@
                 <div class="p-3 rounded-xl border border-slate-200 space-y-2">
                   <div class="flex justify-between">
                     <span class="text-[11px] font-bold text-blue-700">ช่องที่ ${idx + 1}</span>
-                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.splice(${idx},1); switchCmsTab('profile')" class="text-xs text-rose-600 font-bold">ลบ</button>
+                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].highlights.splice(${idx},1); renderCmsBody()" class="text-xs text-rose-600 font-bold">ลบ</button>
                   </div>
                   <input value="${escapeAttr(h.value)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].value=this.value" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
                   <input value="${escapeAttr(h.label)}" oninput="PORTFOLIO_DATA['${cmsLang}'].highlights[${idx}].label=this.value" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
@@ -933,130 +999,168 @@
       `;
     } else if (cmsTab === 'innovations') {
       body.innerHTML = `
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="text-sm font-bold text-slate-900">จัดการผลงานนวัตกรรมและ Impact Metrics (${d.innovations.length} รายการ)</h4>
           <button type="button" onclick="cmsAddInnovation()" class="min-h-[40px] px-4 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มผลงานนวัตกรรมใหม่</button>
         </div>
         <div class="space-y-4">
           ${d.innovations
-            .map(
-              (item, idx) => `
-            <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
-              <div class="flex items-center justify-between">
+            .map((item, idx) => {
+              if (!Array.isArray(item.features)) item.features = [];
+              if (!Array.isArray(item.techStack)) item.techStack = [];
+              if (!Array.isArray(item.images)) item.images = [];
+              return `
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-sm font-bold text-blue-800">#${idx + 1} ${escapeAttr(item.title)}</span>
-                <button type="button" onclick="if(confirm('ยืนยันการลบ?')){PORTFOLIO_DATA['${cmsLang}'].innovations.splice(${idx},1); switchCmsTab('innovations');}" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">ลบ</button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="cmsMoveItem('innovations',${idx},-1)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="เลื่อนขึ้น">▲</button>
+                  <button type="button" onclick="cmsMoveItem('innovations',${idx},1)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="เลื่อนลง">▼</button>
+                  <button type="button" onclick="if(confirm('ยืนยันการลบผลงานนี้?')){PORTFOLIO_DATA['${cmsLang}'].innovations.splice(${idx},1); renderCmsBody();}" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">ลบผลงาน</button>
+                </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 ${fieldInput('ชื่อผลงาน', item.title, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].title`)}
-                ${fieldInput('ป้ายกำกับ', item.badge, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].badge`)}
+                ${fieldInput('ป้ายกำกับ (Badge)', item.badge, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].badge`)}
                 ${fieldInput('คำบรรยายรอง', item.subtitle, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].subtitle`)}
+                ${fieldInput('หมวดหมู่ (Category)', item.category || '', `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].category`)}
                 ${fieldInput('ลิงก์ระบบจริง (demoUrl)', item.demoUrl || '', `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].demoUrl`)}
+                <div class="flex items-end pb-1">
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" ${item.hasLiveDemo ? 'checked' : ''} onchange="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].hasLiveDemo=this.checked" class="w-4 h-4 accent-blue-600" />
+                    <span>เปิดปุ่มทดลองใช้งาน (Live Demo)</span>
+                  </label>
+                </div>
                 ${fieldTextarea('คำอธิบายผลงาน', item.summary, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].summary`, 'sm:col-span-2')}
               </div>
+
+              <!-- Impact Metrics (+/-) -->
               ${
                 item.impactMetrics
                   ? `
-                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  ${fieldInput('สถานะ/พื้นที่ใช้งานจริง', item.impactMetrics.status, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.status`)}
-                  ${fieldInput('ปัญหาที่แก้ไข', item.impactMetrics.problem, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.problem`)}
-                  ${fieldInput('ผลลัพธ์เชิงตัวเลข (Impact)', item.impactMetrics.result, `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.result`)}
+                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-blue-800">กล่องผลลัพธ์เชิงตัวเลข (Impact Metrics)</span>
+                    <button type="button" onclick="delete PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics; renderCmsBody()" class="text-xs text-rose-600 font-bold">ลบกล่อง Impact</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    ${fieldInput('สถานะ/พื้นที่ใช้งานจริง', item.impactMetrics.status || '', `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.status`)}
+                    ${fieldInput('ปัญหาที่แก้ไข', item.impactMetrics.problem || '', `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.problem`)}
+                    ${fieldInput('ผลลัพธ์เชิงตัวเลข (Impact)', item.impactMetrics.result || '', `PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics.result`)}
+                  </div>
                 </div>
               `
-                  : ''
+                  : `<button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].impactMetrics={status:'',problem:'',result:''}; renderCmsBody()"
+                      class="px-3 py-1.5 rounded-xl border border-dashed border-blue-400 text-blue-700 bg-blue-50/40 text-xs font-bold">+ เพิ่มกล่อง Impact Metrics</button>`
               }
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                ${item.images
-                  .map(
-                    (img, imgIdx) => `
-                  <div class="p-2.5 rounded-xl border border-slate-200 space-y-2">
+
+              <!-- Features (+/-) -->
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-700">จุดเด่น / ฟีเจอร์หลัก (${item.features.length} ข้อ)</span>
+                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].features.push('จุดเด่นข้อใหม่'); renderCmsBody()"
+                    class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">+ เพิ่มจุดเด่น</button>
+                </div>
+                <div class="space-y-1.5">
+                  ${item.features
+                    .map(
+                      (f, fIdx) => `
                     <div class="flex items-center gap-2">
-                      <img src="${previewSrc(img.src)}" class="w-16 h-12 rounded-lg object-contain bg-slate-100 border" />
-                      <input value="${escapeAttr(img.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].caption=this.value" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                      <input value="${escapeAttr(f)}" oninput="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].features[${fIdx}]=this.value"
+                        class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                      <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].features.splice(${fIdx},1); renderCmsBody()"
+                        class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">ลบ</button>
                     </div>
-                    <input type="file" accept="image/*" data-prefix="inno-${idx}"
-                      onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].src = p; })"
-                      class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
-                  </div>
-                `
-                  )
-                  .join('')}
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- Tech Stack Tags (+/-) -->
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-700">แท็กเทคโนโลยี / เครื่องมือ (${item.techStack.length} แท็ก)</span>
+                  <button type="button" onclick="const v=prompt('ชื่อเทคโนโลยี / เครื่องมือ:'); if(v&&v.trim()){PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].techStack.push(v.trim()); renderCmsBody();}"
+                    class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold border border-sky-200">+ เพิ่มแท็ก</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.techStack
+                    .map(
+                      (tag, tIdx) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+                      <span>${escapeAttr(tag)}</span>
+                      <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].techStack.splice(${tIdx},1); renderCmsBody()" class="text-rose-500 hover:text-rose-700 font-bold">×</button>
+                    </span>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- Images (+/-) -->
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-700">รูปภาพประกอบผลงาน (${item.images.length} รูป)</span>
+                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images.push({src:'assets/placeholder.jpg',caption:'ภาพประกอบใหม่'}); renderCmsBody()"
+                    class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">+ เพิ่มรูปภาพ</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${item.images
+                    .map(
+                      (img, imgIdx) => `
+                    <div class="p-2.5 rounded-xl border border-slate-200 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-500">รูปที่ ${imgIdx + 1}</span>
+                        <button type="button" onclick="if(confirm('ลบรูปภาพนี้?')){PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images.splice(${imgIdx},1); renderCmsBody();}" class="text-[11px] text-rose-600 font-bold">ลบรูป</button>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <img src="${previewSrc(img.src)}" class="w-16 h-12 rounded-lg object-contain bg-slate-100 border shrink-0" />
+                        <input value="${escapeAttr(img.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].caption=this.value" placeholder="คำบรรยายภาพ" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                      </div>
+                      <input type="file" accept="image/*" data-prefix="inno-${idx}"
+                        onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].src = p; })"
+                        class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
               </div>
             </div>
-          `
-            )
+          `;
+            })
             .join('')}
         </div>
       `;
     } else if (cmsTab === 'publication') {
+      if (!Array.isArray(d.publication.fieldPhotos)) d.publication.fieldPhotos = [];
       body.innerHTML = `
         <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
           ${fieldInput('ป้ายกำกับผลงานตีพิมพ์', d.publication.badge, `PORTFOLIO_DATA['${cmsLang}'].publication.badge`)}
           ${fieldTextarea('ชื่อบทความวิชาการ', d.publication.title, `PORTFOLIO_DATA['${cmsLang}'].publication.title`)}
           ${fieldInput('ชื่อวารสาร / หน่วยงาน', d.publication.journal, `PORTFOLIO_DATA['${cmsLang}'].publication.journal`)}
           ${fieldTextarea('สรุปภารกิจ SRRT และภาคสนาม', d.publication.fieldworkSummary, `PORTFOLIO_DATA['${cmsLang}'].publication.fieldworkSummary`)}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            ${d.publication.fieldPhotos
-              .map(
-                (p, idx) => `
-              <div class="p-3 rounded-xl border border-slate-200 space-y-2">
-                <img src="${previewSrc(p.src)}" class="w-full h-28 rounded-lg object-contain bg-slate-100 border" />
-                <input value="${escapeAttr(p.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].caption=this.value" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
-                <input type="file" accept="image/*" data-prefix="field"
-                  onchange="cmsHandleImageUpload(this, (path) => { PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].src = path; })"
-                  class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `;
-    } else if (cmsTab === 'career') {
-      body.innerHTML = `
-        <div class="space-y-6">
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold">ประสบการณ์การทำงาน</h4>
-              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience.unshift({period:'2569',role:'ตำแหน่งใหม่',organization:'หน่วยงาน',department:'กลุ่มงาน',current:false,duties:['รายละเอียดงาน']}); switchCmsTab('career')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มประสบการณ์</button>
-            </div>
-            ${d.experience
-              .map(
-                (exp, idx) => `
-              <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
-                <div class="flex justify-between">
-                  <span class="text-xs font-bold text-blue-700">${escapeAttr(exp.organization)}</span>
-                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience.splice(${idx},1); switchCmsTab('career')" class="text-xs text-rose-600 font-bold">ลบ</button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${fieldInput('ตำแหน่ง', exp.role, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].role`)}
-                  ${fieldInput('ช่วงเวลา', exp.period, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].period`)}
-                  ${fieldInput('หน่วยงาน', exp.organization, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].organization`)}
-                  ${fieldInput('กลุ่มงาน', exp.department, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].department`)}
-                </div>
-                <textarea rows="3" oninput="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].duties = this.value.split('\\n').filter(Boolean)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${escapeAttr(exp.duties.join('\n'))}</textarea>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold">ทักษะความสามารถ (${d.skills.length} หมวด)</h4>
-              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills.push({title:'หมวดทักษะใหม่',icon:'sparkles',tags:['ทักษะ 1'],desc:'คำอธิบาย'}); switchCmsTab('career')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มหมวดทักษะ</button>
+          <div class="pt-3 border-t border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-900">ภาพประกอบการลงพื้นที่ภาคสนาม (${d.publication.fieldPhotos.length} ภาพ)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos.push({src:'assets/placeholder.jpg',caption:'ภาพปฏิบัติงานภาคสนามใหม่'}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มภาพภาคสนาม</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${d.skills
+              ${d.publication.fieldPhotos
                 .map(
-                  (sk, idx) => `
+                  (p, idx) => `
                 <div class="p-3 rounded-xl border border-slate-200 space-y-2">
-                  <div class="flex justify-between">
-                    <span class="text-xs font-bold text-blue-700">หมวดที่ ${idx + 1}</span>
-                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills.splice(${idx},1); switchCmsTab('career')" class="text-xs text-rose-600 font-bold">ลบ</button>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-blue-700">ภาพที่ ${idx + 1}</span>
+                    <button type="button" onclick="if(confirm('ลบภาพนี้?')){PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos.splice(${idx},1); renderCmsBody();}" class="text-xs text-rose-600 font-bold">ลบภาพ</button>
                   </div>
-                  ${fieldInput('ชื่อหมวดทักษะ', sk.title, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].title`)}
-                  ${fieldTextarea('คำอธิบาย', sk.desc, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].desc`)}
-                  <input value="${escapeAttr(sk.tags.join(', '))}" oninput="PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].tags = this.value.split(',').map(s=>s.trim()).filter(Boolean)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <img src="${previewSrc(p.src)}" class="w-full h-28 rounded-lg object-contain bg-slate-100 border" />
+                  <input value="${escapeAttr(p.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].caption=this.value" placeholder="คำบรรยายภาพ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                  <input type="file" accept="image/*" data-prefix="field"
+                    onchange="cmsHandleImageUpload(this, (path) => { PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].src = path; })"
+                    class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
                 </div>
               `
                 )
@@ -1065,26 +1169,203 @@
           </div>
         </div>
       `;
+    } else if (cmsTab === 'career') {
+      if (!Array.isArray(d.education)) d.education = [];
+      body.innerHTML = `
+        <div class="space-y-6">
+          <!-- 1. Work Experience (+/- & Duties +/- & Org Logo) -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-blue-800">ประสบการณ์การทำงาน (${d.experience.length} แห่ง)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience.unshift({period:'2569',role:'ตำแหน่งใหม่',organization:'หน่วยงาน',department:'กลุ่มงาน',current:false,logo:'',duties:['รายละเอียดหน้าที่ความรับผิดชอบ']}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มประสบการณ์</button>
+            </div>
+            ${d.experience
+              .map((exp, idx) => {
+                if (!Array.isArray(exp.duties)) exp.duties = [];
+                return `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-blue-700">#${idx + 1} ${escapeAttr(exp.organization)}</span>
+                  <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                      <input type="checkbox" ${exp.current ? 'checked' : ''} onchange="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].current=this.checked" class="w-4 h-4 accent-emerald-600" />
+                      <span>งานปัจจุบัน</span>
+                    </label>
+                    <button type="button" onclick="if(confirm('ลบประสบการณ์นี้?')){PORTFOLIO_DATA['${cmsLang}'].experience.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">ลบ</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200">
+                  ${exp.logo ? `<img src="${previewSrc(exp.logo)}" class="w-12 h-12 rounded-xl object-contain border p-1 bg-white shrink-0" />` : '<div class="w-12 h-12 rounded-xl bg-slate-100 border flex items-center justify-center text-[10px] text-slate-400 shrink-0">ไม่มีโลโก้</div>'}
+                  <div class="flex-1 min-w-[180px] space-y-1">
+                    <div class="text-[11px] font-bold text-slate-600">โลโก้หน่วยงาน (${escapeAttr(exp.logo || 'ยังไม่ระบุ')})</div>
+                    <input type="file" accept="image/*" data-prefix="logo-org"
+                      onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].logo = p; })"
+                      class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
+                  </div>
+                  ${exp.logo ? `<button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].logo=''; renderCmsBody()" class="text-xs text-rose-600 font-bold">ลบโลโก้</button>` : ''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${fieldInput('ตำแหน่ง', exp.role, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].role`)}
+                  ${fieldInput('ช่วงเวลา', exp.period, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].period`)}
+                  ${fieldInput('หน่วยงาน', exp.organization, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].organization`)}
+                  ${fieldInput('กลุ่มงาน / แผนก', exp.department, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].department`)}
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/70">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">หน้าที่ความรับผิดชอบ (${exp.duties.length} ข้อ)</span>
+                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].duties.push('รายละเอียดหน้าที่ใหม่'); renderCmsBody()"
+                      class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">+ เพิ่มหน้าที่</button>
+                  </div>
+                  ${exp.duties
+                    .map(
+                      (duty, dIdx) => `
+                    <div class="flex items-center gap-2">
+                      <input value="${escapeAttr(duty)}" oninput="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].duties[${dIdx}]=this.value"
+                        class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+                      <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].duties.splice(${dIdx},1); renderCmsBody()"
+                        class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">ลบ</button>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+              })
+              .join('')}
+          </div>
+
+          <!-- 2. Education (+/- & Institution Logos +/-) -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-purple-800">ประวัติการศึกษา (${d.education.length} ระดับ)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].education.unshift({period:'2569',degree:'ระดับการศึกษาใหม่',institution:'ชื่อสถานศึกษา',detail:'',current:false,theme:'blue',logos:[]}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-semibold">+ เพิ่มประวัติการศึกษา</button>
+            </div>
+            ${d.education
+              .map((edu, idx) => {
+                if (!Array.isArray(edu.logos)) edu.logos = [];
+                return `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-purple-700">#${idx + 1} ${escapeAttr(edu.degree)}</span>
+                  <div class="flex items-center gap-2">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                      <input type="checkbox" ${edu.current ? 'checked' : ''} onchange="PORTFOLIO_DATA['${cmsLang}'].education[${idx}].current=this.checked" class="w-4 h-4 accent-blue-600" />
+                      <span>กำลังศึกษา</span>
+                    </label>
+                    <button type="button" onclick="if(confirm('ลบประวัติการศึกษานี้?')){PORTFOLIO_DATA['${cmsLang}'].education.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">ลบ</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${fieldInput('วุฒิการศึกษา / ระดับชั้น', edu.degree, `PORTFOLIO_DATA['${cmsLang}'].education[${idx}].degree`)}
+                  ${fieldInput('ช่วงปีการศึกษา', edu.period, `PORTFOLIO_DATA['${cmsLang}'].education[${idx}].period`)}
+                  ${fieldInput('ชื่อสถานศึกษา', edu.institution, `PORTFOLIO_DATA['${cmsLang}'].education[${idx}].institution`)}
+                  ${fieldInput('รายละเอียดเพิ่มเติม / เกรดเฉลี่ย (GPAX)', edu.detail || '', `PORTFOLIO_DATA['${cmsLang}'].education[${idx}].detail`)}
+                </div>
+                <div class="space-y-2 pt-2 border-t border-slate-200/70">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">โลโก้สถานศึกษา (${edu.logos.length} ตรา)</span>
+                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos.push({src:'',alt:'โลโก้สถานศึกษา'}); renderCmsBody()"
+                      class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold border border-purple-200">+ เพิ่มโลโก้</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${edu.logos
+                      .map(
+                        (lg, lIdx) => `
+                      <div class="p-2.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                        <div class="flex items-center gap-2">
+                          ${lg.src ? `<img src="${previewSrc(lg.src)}" class="w-10 h-10 rounded-lg object-contain border p-0.5 shrink-0" />` : '<div class="w-10 h-10 rounded-lg bg-slate-100 border shrink-0"></div>'}
+                          <input value="${escapeAttr(lg.alt || '')}" oninput="PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos[${lIdx}].alt=this.value" placeholder="ชื่อสถาบัน" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-300 text-xs" />
+                          <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos.splice(${lIdx},1); renderCmsBody()" class="text-xs text-rose-600 font-bold shrink-0">ลบ</button>
+                        </div>
+                        <input type="file" accept="image/*" data-prefix="logo-edu"
+                          onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos[${lIdx}].src = p; })"
+                          class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white" />
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+              })
+              .join('')}
+          </div>
+
+          <!-- 3. Skills (+/- & Sub-Skill Tags +/-) -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-emerald-800">ทักษะความสามารถ (${d.skills.length} หมวด)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills.push({title:'หมวดทักษะใหม่',icon:'sparkles',tags:['ทักษะ 1'],desc:'คำอธิบาย'}); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+ เพิ่มหมวดทักษะ</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${d.skills
+                .map((sk, idx) => {
+                  if (!Array.isArray(sk.tags)) sk.tags = [];
+                  return `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2.5">
+                  <div class="flex justify-between">
+                    <span class="text-xs font-bold text-emerald-700">หมวดที่ ${idx + 1}</span>
+                    <button type="button" onclick="if(confirm('ลบหมวดทักษะนี้?')){PORTFOLIO_DATA['${cmsLang}'].skills.splice(${idx},1); renderCmsBody();}" class="text-xs text-rose-600 font-bold">ลบหมวด</button>
+                  </div>
+                  ${fieldInput('ชื่อหมวดทักษะ', sk.title, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].title`)}
+                  ${fieldTextarea('คำอธิบาย', sk.desc, `PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].desc`)}
+                  <div class="space-y-1.5 pt-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-bold text-slate-600">ทักษะย่อย (${sk.tags.length} แท็ก)</span>
+                      <button type="button" onclick="const v=prompt('ชื่อทักษะย่อยใหม่:'); if(v&&v.trim()){PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].tags.push(v.trim()); renderCmsBody();}"
+                        class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">+ เพิ่มทักษะย่อย</button>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${sk.tags
+                        .map(
+                          (tag, tIdx) => `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+                          <span>${escapeAttr(tag)}</span>
+                          <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].skills[${idx}].tags.splice(${tIdx},1); renderCmsBody()" class="text-rose-500 hover:text-rose-700 font-bold">×</button>
+                        </span>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                </div>
+              `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
     } else if (cmsTab === 'activities') {
       body.innerHTML = `
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="text-sm font-bold">จัดการกิจกรรมเด่น (${d.activities.length} รายการ)</h4>
-          <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].activities.unshift({id:'act-'+Date.now().toString(36),title:'กิจกรรมใหม่',category:'กิจกรรมเด่น',place:'สถานที่',date:'2569',image:'assets/activity-new.jpg'}); switchCmsTab('activities')" class="min-h-[40px] px-4 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มกิจกรรมใหม่</button>
+          <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].activities.unshift({id:'act-'+Date.now().toString(36),title:'กิจกรรมใหม่',category:'กิจกรรมเด่น',place:'สถานที่',date:'2569',image:'assets/activity-new.jpg'}); renderCmsBody()" class="min-h-[40px] px-4 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มกิจกรรมใหม่</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           ${d.activities
             .map(
               (act, idx) => `
             <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-              <div class="flex justify-between">
+              <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-blue-700">#${idx + 1}</span>
-                <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].activities.splice(${idx},1); switchCmsTab('activities')" class="text-xs text-rose-600 font-bold">ลบ</button>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="cmsMoveItem('activities',${idx},-1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนขึ้น">▲</button>
+                  <button type="button" onclick="cmsMoveItem('activities',${idx},1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนลง">▼</button>
+                  <button type="button" onclick="if(confirm('ลบกิจกรรมนี้?')){PORTFOLIO_DATA['${cmsLang}'].activities.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-0.5 rounded bg-rose-50 text-xs text-rose-600 font-bold">ลบ</button>
+                </div>
               </div>
               <img src="${previewSrc(act.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
               <input type="file" accept="image/*" data-prefix="activity"
                 onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].image = p; })"
                 class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
               ${fieldInput('ชื่อกิจกรรม', act.title, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].title`)}
+              ${fieldInput('หมวดหมู่กิจกรรม', act.category || '', `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].category`)}
               ${fieldInput('สถานที่', act.place, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].place`)}
               ${fieldInput('วันที่', act.date, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].date`)}
             </div>
@@ -1094,37 +1375,96 @@
         </div>
       `;
     } else if (cmsTab === 'certificates') {
+      if (!Array.isArray(d.additionalTrainings)) d.additionalTrainings = [];
+      const catOpts = (d.ui && Array.isArray(d.ui.certCategories) ? d.ui.certCategories : []).filter((c) => c.id !== 'all');
       body.innerHTML = `
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-bold">จัดการเกียรติบัตร &amp; คุณวุฒิ (${d.certificates.length} ใบ)</h4>
-          <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].certificates.unshift({id:'cert-'+Date.now().toString(36),title:'เกียรติบัตรใหม่',issuer:'หน่วยงาน',date:'2569',category:'mra-digital',categoryLabel:'MRA & ดิจิทัล/ไซเบอร์',image:'assets/cert-new.jpg'}); switchCmsTab('certificates')" class="min-h-[40px] px-4 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มเกียรติบัตรใหม่</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${d.certificates
-            .map(
-              (c, idx) => `
-            <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-              <div class="flex justify-between">
-                <span class="text-xs font-bold text-blue-700">#${idx + 1}</span>
-                <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].certificates.splice(${idx},1); switchCmsTab('certificates')" class="text-xs text-rose-600 font-bold">ลบ</button>
-              </div>
-              <img src="${previewSrc(c.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
-              <input type="file" accept="image/*" data-prefix="cert"
-                onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].image = p; })"
-                class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
-              ${fieldInput('ชื่อเกียรติบัตร', c.title, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].title`)}
-              ${fieldInput('หน่วยงานผู้ออก', c.issuer, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].issuer`)}
-              ${fieldInput('วันที่ออก', c.date, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].date`)}
+        <div class="space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold">จัดการเกียรติบัตร &amp; คุณวุฒิ (${d.certificates.length} ใบ)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].certificates.unshift({id:'cert-'+Date.now().toString(36),title:'เกียรติบัตรใหม่',issuer:'หน่วยงาน',date:'2569',category:'tech',categoryLabel:'ดิจิทัล / AI / ไซเบอร์',image:'assets/cert-new.jpg'}); renderCmsBody()" class="min-h-[40px] px-4 rounded-xl bg-blue-600 text-white text-xs font-bold">+ เพิ่มเกียรติบัตรใหม่</button>
             </div>
-          `
-            )
-            .join('')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${d.certificates
+                .map(
+                  (c, idx) => `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-blue-700">#${idx + 1}</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="cmsMoveItem('certificates',${idx},-1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนขึ้น">▲</button>
+                      <button type="button" onclick="cmsMoveItem('certificates',${idx},1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนลง">▼</button>
+                      <button type="button" onclick="if(confirm('ลบเกียรติบัตรนี้?')){PORTFOLIO_DATA['${cmsLang}'].certificates.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-0.5 rounded bg-rose-50 text-xs text-rose-600 font-bold">ลบ</button>
+                    </div>
+                  </div>
+                  <img src="${previewSrc(c.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
+                  <input type="file" accept="image/*" data-prefix="cert"
+                    onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].image = p; })"
+                    class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
+                  ${fieldInput('ชื่อเกียรติบัตร', c.title, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].title`)}
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-500 mb-1">หมวดหมู่ (สำหรับกรอง)</label>
+                      <select onchange="PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].category=this.value; const opt=this.options[this.selectedIndex]; if(opt&&opt.dataset.lbl){PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].categoryLabel=opt.dataset.lbl;}"
+                        class="w-full min-h-[42px] px-2.5 rounded-xl border border-slate-300 bg-white text-xs text-slate-900">
+                        ${catOpts
+                          .map((co) => `<option value="${escapeAttr(co.id)}" data-lbl="${escapeAttr(co.label)}" ${c.category === co.id ? 'selected' : ''}>${escapeAttr(co.label)}</option>`)
+                          .join('')}
+                        ${!catOpts.some((co) => co.id === c.category) ? `<option value="${escapeAttr(c.category || '')}" selected>${escapeAttr(c.categoryLabel || c.category || 'อื่นๆ')}</option>` : ''}
+                      </select>
+                    </div>
+                    ${fieldInput('ป้ายหมวดหมู่ที่แสดง', c.categoryLabel || '', `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].categoryLabel`)}
+                  </div>
+                  ${fieldInput('หน่วยงานผู้ออก', c.issuer, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].issuer`)}
+                  ${fieldInput('วันที่ออก', c.date, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].date`)}
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Additional Trainings (+/-) -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-blue-800">การอบรมและพัฒนาศักยภาพเพิ่มเติม (${d.additionalTrainings.length} รายการ)</h4>
+              <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].additionalTrainings.push('หลักสูตรอบรมเพิ่มเติมใหม่ (หน่วยงาน, 2569)'); renderCmsBody()"
+                class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">+ เพิ่มรายการอบรม</button>
+            </div>
+            <div class="space-y-2">
+              ${d.additionalTrainings
+                .map(
+                  (tr, idx) => `
+                <div class="flex items-center gap-2">
+                  <input value="${escapeAttr(tr)}" oninput="PORTFOLIO_DATA['${cmsLang}'].additionalTrainings[${idx}]=this.value"
+                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                  <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].additionalTrainings.splice(${idx},1); renderCmsBody()"
+                    class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">ลบ</button>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
         </div>
       `;
     }
 
     if (window.lucide) lucide.createIcons();
   }
+
+  window.renderCmsBody = renderCmsBody;
+
+  window.cmsMoveItem = function (key, idx, delta) {
+    const arr = getLangData()[key];
+    if (!Array.isArray(arr)) return;
+    const target = idx + delta;
+    if (target < 0 || target >= arr.length) return;
+    const tmp = arr[idx];
+    arr[idx] = arr[target];
+    arr[target] = tmp;
+    renderCmsBody();
+  };
 
   window.cmsAddInnovation = function () {
     const arr = getLangData().innovations;
@@ -1138,6 +1478,7 @@
       badgeColor: 'sky',
       category: 'Digital Health',
       summary: '',
+      impactMetrics: { status: '', problem: '', result: '' },
       features: ['จุดเด่นข้อที่ 1'],
       impact: '',
       techStack: ['Public Health'],
