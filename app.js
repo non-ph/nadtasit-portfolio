@@ -990,6 +990,164 @@
     lucide.createIcons();
   };
 
+  // ---------- Render Compact 1-2 Page A4 Print CV Sheet ----------
+  function renderPrintCV() {
+    const sheet = document.getElementById('print-cv-sheet');
+    if (!sheet) return;
+    const { profile, highlights, innovations, publication, experience, education, skills, certificates } = getData();
+    const en = currentLang === 'en';
+    const targetUrl =
+      profile.contact.portfolioUrl ||
+      (window.location.protocol.startsWith('http') ? window.location.href : 'https://non-ph.github.io/nadtasit-portfolio/');
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=${encodeURIComponent(targetUrl)}`;
+
+    sheet.innerHTML = `
+      <div style="font-family: 'IBM Plex Sans Thai', sans-serif; color: #0f172a;">
+        <!-- Header Banner -->
+        <div class="cv-banner" style="border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <img src="${profile.photo}" alt="${profile.nameTh}" style="width: 68px; height: 82px; object-fit: cover; object-position: top; border-radius: 8px; border: 2px solid rgba(255,255,255,0.85); background: #fff;" />
+            <div>
+              <div style="font-size: 16pt; font-weight: 700; line-height: 1.15;">${profile.nameTh}</div>
+              <div style="font-size: 9pt; font-weight: 600; color: #bae6fd; letter-spacing: 0.04em; margin-top: 2px;">${profile.nameEn}</div>
+              <div style="font-size: 9pt; color: #e0f2fe; margin-top: 3px;">${profile.role} • ${profile.subtitle}</div>
+              <div style="font-size: 8.5pt; color: #dbeafe; margin-top: 3px;">
+                ${en ? 'License:' : 'ใบอนุญาตฯ:'} <b>${profile.license.number}</b> &nbsp;|&nbsp;
+                ${en ? 'Tel:' : 'โทร:'} ${profile.contact.phone} &nbsp;|&nbsp;
+                LINE: ${profile.contact.lineId} &nbsp;|&nbsp;
+                ${profile.contact.email}
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; background: #fff; padding: 5px; border-radius: 8px; flex-shrink: 0;">
+            <img src="${qrSrc}" alt="QR" style="width: 60px; height: 60px; display: block; margin: 0 auto;" />
+            <div style="font-size: 6.5pt; color: #1e3a8a; font-weight: 700; margin-top: 2px;">Online Portfolio</div>
+          </div>
+        </div>
+
+        <!-- Objective -->
+        <div class="cv-avoid-break" style="margin-bottom: 10px; padding: 8px 12px; border-left: 3px solid #1d4ed8; background: #f8fafc; border-radius: 0 8px 8px 0;">
+          <div style="font-size: 8.5pt; font-weight: 700; color: #1d4ed8; text-transform: uppercase; margin-bottom: 2px;">${en ? 'Career Objective' : 'เป้าหมายทางอาชีพ'}</div>
+          <div style="font-size: 8.8pt; color: #1e293b;">${profile.careerObjective}</div>
+        </div>
+
+        <!-- 4 Key Highlights Strip -->
+        <div class="cv-avoid-break" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 11px;">
+          ${highlights
+            .slice(0, 4)
+            .map(
+              (h) => `
+            <div class="cv-chip" style="padding: 6px 8px; border-radius: 8px;">
+              <div style="font-size: 11pt; font-weight: 800; color: #1d4ed8;">${h.value}</div>
+              <div style="font-size: 8pt; font-weight: 700; color: #0f172a;">${h.label}</div>
+              <div style="font-size: 7pt; color: #475569;">${h.sub}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <!-- 2-Column Body: Experience + Education & Skills -->
+        <div style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; margin-bottom: 10px;">
+          <!-- Left: Work Experience -->
+          <div class="cv-avoid-break">
+            <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+              ${en ? 'Work Experience' : 'ประสบการณ์การทำงาน'}
+            </div>
+            ${experience
+              .map(
+                (exp) => `
+              <div style="margin-bottom: 7px;">
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 9pt;">
+                  <span>${exp.role} — ${exp.organization}</span>
+                  <span style="color: #1d4ed8; font-size: 8pt;">${exp.period}</span>
+                </div>
+                <div style="font-size: 8pt; color: #475569; margin-bottom: 2px;">${exp.department}</div>
+                <ul style="margin: 0; padding-left: 14px; font-size: 8.2pt; color: #334155;">
+                  ${exp.duties.map((d) => `<li style="margin-bottom: 1.5px;">${d}</li>`).join('')}
+                </ul>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <!-- Right: Education & Personal -->
+          <div class="cv-avoid-break">
+            <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+              ${en ? 'Education' : 'ประวัติการศึกษา'}
+            </div>
+            ${education
+              .map(
+                (edu) => `
+              <div style="margin-bottom: 6px;">
+                <div style="font-size: 8.5pt; font-weight: 700;">${edu.degree}</div>
+                <div style="font-size: 8pt; color: #334155;">${edu.institution} (${edu.period})</div>
+                ${edu.detail ? `<div style="font-size: 7.5pt; color: #1d4ed8; font-weight: 600;">${edu.detail}</div>` : ''}
+              </div>
+            `
+              )
+              .join('')}
+
+            <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin: 9px 0 5px;">
+              ${en ? 'Core Competencies' : 'ทักษะความสามารถหลัก'}
+            </div>
+            ${skills
+              .map(
+                (sk) => `
+              <div style="margin-bottom: 4.5px; font-size: 8pt;">
+                <b>${sk.title}:</b> <span style="color: #334155;">${sk.tags.join(', ')}</span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Innovations & IP -->
+        <div class="cv-avoid-break" style="margin-bottom: 10px;">
+          <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+            ${en ? 'Innovations, Software Copyrights & Utility Patent' : 'ผลงานนวัตกรรม ลิขสิทธิ์ซอฟต์แวร์ และอนุสิทธิบัตร'}
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            ${innovations
+              .map(
+                (item) => `
+              <div style="padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+                <div style="font-size: 8.8pt; font-weight: 700; color: #0f172a;">${item.title} <span style="color: #1d4ed8; font-size: 7.8pt;">(${item.badge})</span></div>
+                <div style="font-size: 7.8pt; color: #334155; margin-top: 2px;">${item.summary}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- Publication & Key Credentials -->
+        <div class="cv-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <div style="font-size: 9.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 5px;">
+              ${en ? 'National Publication (WESR)' : 'ผลงานตีพิมพ์ทางวิชาการ (WESR)'}
+            </div>
+            <div style="font-size: 8.3pt; font-weight: 700;">“${publication.title}”</div>
+            <div style="font-size: 7.8pt; color: #1d4ed8; margin-top: 2px;">${publication.journal}</div>
+          </div>
+          <div>
+            <div style="font-size: 9.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 5px;">
+              ${en ? 'Key Licenses & Certifications' : 'คุณวุฒิและเกียรติบัตรสำคัญ'}
+            </div>
+            <ul style="margin: 0; padding-left: 14px; font-size: 7.8pt; color: #334155;">
+              ${certificates
+                .slice(0, 6)
+                .map((c) => `<li><b>${c.title}</b> (${c.issuer}, ${c.date})</li>`)
+                .join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   // ---------- Render All ----------
   function renderAll() {
     applyI18n();
@@ -1001,6 +1159,7 @@
     renderCertFilters();
     renderCertificates();
     renderContact();
+    renderPrintCV();
     lucide.createIcons();
   }
 

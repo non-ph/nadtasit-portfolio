@@ -61,14 +61,14 @@ textarea {
   line-height: 1.25;
 }
 
-/* Modern Architectural Dot-Grid + Aurora Mesh */
+/* Bright & Fresh Sky-Ice Dot-Grid + Pastel Aurora Mesh */
 .bg-mesh {
-  background-color: #f1f5fb;
+  background-color: #f8fbff;
   background-image:
-    radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 1px),
-    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.16) 0px, transparent 52%),
-    radial-gradient(at 100% 10%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
-    radial-gradient(at 60% 100%, rgba(99, 102, 241, 0.14) 0px, transparent 55%);
+    radial-gradient(rgba(59, 130, 246, 0.09) 1px, transparent 1px),
+    radial-gradient(at 0% 0%, rgba(147, 197, 253, 0.35) 0px, transparent 52%),
+    radial-gradient(at 100% 8%, rgba(125, 211, 252, 0.35) 0px, transparent 50%),
+    radial-gradient(at 55% 100%, rgba(196, 181, 253, 0.25) 0px, transparent 55%);
   background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
 }
@@ -82,7 +82,7 @@ textarea {
     radial-gradient(at 50% 95%, rgba(79, 70, 229, 0.20) 0px, transparent 55%);
 }
 
-/* Animated Floating Aurora Orbs (Behind Content) */
+/* Animated Floating Aurora Orbs (Bright & Airy) */
 .aurora-bg {
   position: fixed;
   inset: 0;
@@ -94,30 +94,30 @@ textarea {
 .aurora-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.42;
+  filter: blur(85px);
+  opacity: 0.45;
   will-change: transform;
 }
 
 .dark .aurora-orb {
-  opacity: 0.30;
+  opacity: 0.28;
 }
 
 .orb-1 {
-  width: 420px;
-  height: 420px;
+  width: 440px;
+  height: 440px;
   top: -120px;
-  left: -100px;
-  background: radial-gradient(circle, #3b82f6 0%, #1d4ed8 60%, transparent 100%);
+  left: -90px;
+  background: radial-gradient(circle, #93c5fd 0%, #60a5fa 55%, transparent 100%);
   animation: floatOrb1 18s ease-in-out infinite alternate;
 }
 
 .orb-2 {
-  width: 380px;
-  height: 380px;
-  top: 28%;
-  right: -120px;
-  background: radial-gradient(circle, #38bdf8 0%, #0284c7 60%, transparent 100%);
+  width: 400px;
+  height: 400px;
+  top: 24%;
+  right: -110px;
+  background: radial-gradient(circle, #7dd3fc 0%, #38bdf8 55%, transparent 100%);
   animation: floatOrb2 22s ease-in-out infinite alternate;
 }
 
@@ -126,7 +126,7 @@ textarea {
   height: 440px;
   bottom: -140px;
   left: 30%;
-  background: radial-gradient(circle, #818cf8 0%, #4338ca 60%, transparent 100%);
+  background: radial-gradient(circle, #c4b5fd 0%, #818cf8 55%, transparent 100%);
   animation: floatOrb3 25s ease-in-out infinite alternate;
 }
 
@@ -156,9 +156,9 @@ textarea {
   background: rgba(8, 15, 34, 0.80);
 }
 
-/* Executive Hero Animated Gradient Card */
+/* Vibrant Medical Blue Animated Gradient Card */
 .executive-hero {
-  background: linear-gradient(125deg, #0b1633 0%, #172554 45%, #1d4ed8 85%, #0284c7 100%);
+  background: linear-gradient(125deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 78%, #0ea5e9 100%);
   background-size: 200% 200%;
   animation: heroShift 14s ease infinite;
 }
@@ -232,38 +232,61 @@ textarea {
 }
 
 /* ==========================================================================
-   Clean A4 Print / Save CV (PDF) Layout for Review Committees
+   Dedicated 1-2 Page Compact Executive CV Layout for Print / Save PDF (A4)
    ========================================================================== */
+#print-cv-sheet {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 10mm 12mm;
   }
 
+  html,
   body,
   .bg-mesh {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 10.5pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.42 !important;
   }
 
+  header,
+  main,
+  footer,
   .no-print,
-  .aurora-bg {
+  .aurora-bg,
+  #toast {
     display: none !important;
   }
 
-  .executive-hero {
-    background: #172554 !important;
-    color: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  #print-cv-sheet {
+    display: block !important;
+    width: 100% !important;
+    color: #0f172a !important;
   }
 
-  .bento-card,
-  section,
-  article {
+  .cv-banner {
+    background: linear-gradient(120deg, #1e3a8a 0%, #1d4ed8 70%, #0284c7 100%) !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cv-chip {
+    background: #eff6ff !important;
+    color: #1e40af !important;
+    border: 1px solid #bfdbfe !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .cv-avoid-break {
     break-inside: avoid;
-    box-shadow: none !important;
-    transform: none !important;
+    page-break-inside: avoid;
   }
 }
