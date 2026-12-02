@@ -164,23 +164,24 @@
       .join('');
 
     const metricCards = [
-      { bar: 'from-amber-400 to-orange-500', tint: 'from-amber-50/90 to-white/90 dark:from-amber-950/35 dark:to-slate-900/90', border: 'border-amber-200/80 dark:border-amber-800/50', text: 'text-amber-600 dark:text-amber-400' },
-      { bar: 'from-blue-500 to-indigo-600', tint: 'from-blue-50/90 to-white/90 dark:from-blue-950/40 dark:to-slate-900/90', border: 'border-blue-200/80 dark:border-blue-800/50', text: 'text-blue-700 dark:text-blue-400' },
-      { bar: 'from-sky-400 to-cyan-500', tint: 'from-sky-50/90 to-white/90 dark:from-sky-950/40 dark:to-slate-900/90', border: 'border-sky-200/80 dark:border-sky-800/50', text: 'text-sky-600 dark:text-sky-400' },
-      { bar: 'from-emerald-400 to-teal-500', tint: 'from-emerald-50/90 to-white/90 dark:from-emerald-950/35 dark:to-slate-900/90', border: 'border-emerald-200/80 dark:border-emerald-800/50', text: 'text-emerald-600 dark:text-emerald-400' }
+      { bar: 'from-amber-400 to-orange-500', tint: 'from-amber-50/90 to-white/95 dark:from-amber-950/35 dark:to-slate-900/90', border: 'border-amber-200/80 dark:border-amber-800/50', text: 'text-amber-600 dark:text-amber-400', icon: 'award' },
+      { bar: 'from-blue-600 to-indigo-600', tint: 'from-blue-50/90 to-white/95 dark:from-blue-950/40 dark:to-slate-900/90', border: 'border-blue-200/80 dark:border-blue-800/50', text: 'text-blue-700 dark:text-blue-400', icon: 'code-2' },
+      { bar: 'from-sky-400 to-cyan-500', tint: 'from-sky-50/90 to-white/95 dark:from-sky-950/40 dark:to-slate-900/90', border: 'border-sky-200/80 dark:border-sky-800/50', text: 'text-sky-600 dark:text-sky-400', icon: 'book-open' },
+      { bar: 'from-emerald-400 to-teal-500', tint: 'from-emerald-50/90 to-white/95 dark:from-emerald-950/35 dark:to-slate-900/90', border: 'border-emerald-200/80 dark:border-emerald-800/50', text: 'text-emerald-600 dark:text-emerald-400', icon: 'cpu' }
     ];
 
     document.getElementById('highlights-grid').innerHTML = highlights
       .map((h, i) => {
         const st = metricCards[i % metricCards.length];
         return `
-        <div class="bento-card overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-4 sm:p-5 shadow-sm print-border">
+        <div class="bento-card overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-4 shadow-sm flex flex-col justify-between gap-1">
           <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${st.bar}"></div>
-          <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${st.text}">
-            ${h.value}
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${st.text}">${h.value}</div>
+            <i data-lucide="${st.icon}" class="w-4 h-4 ${st.text} opacity-75 shrink-0"></i>
           </div>
-          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1">${h.label}</div>
-          <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">${h.sub}</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${h.label}</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${h.sub}</div>
         </div>
       `;
       })
