@@ -421,7 +421,8 @@ const PORTFOLIO_DATA = {
           "งานอนามัยสิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย: ดูแล ควบคุม และประเมินมาตรฐานอนามัยสิ่งแวดล้อม การจัดการมูลฝอย และอาชีวอนามัยในสถานบริการและพื้นที่รับผิดชอบ",
           "งานระบาดวิทยาและทีม SRRT: ลงพื้นที่สอบสวนและจัดทำรายงานสอบสวนอุบัติเหตุหมู่และโรคติดต่อสำคัญ (อุบัติเหตุหมู่ถนนมิตรภาพ, โรคสครับไทฟัส, ไข้ไทฟอยด์)",
           "งานส่งเสริมสุขภาพวัยทำงานและสุขศึกษา: ดำเนินโครงการส่งเสริมสุขภาพวัยทำงาน ประสานงานทีมสหวิชาชีพ และออกแบบสื่อสร้างความรอบรู้ด้านสุขภาพ (Health Literacy)"
-        ]
+        ],
+        "logo": "assets/logo-nonsila.png"
       },
       {
         "period": "เมษายน 2569 – กรกฎาคม 2569",
@@ -432,7 +433,8 @@ const PORTFOLIO_DATA = {
         "duties": [
           "กลุ่มงานควบคุมโรคติดต่อและคุ้มครองผู้บริโภค: เฝ้าระวัง ป้องกันโรค ประสานงานเครือข่าย รพ.สต., อสม. และ อปท. รวมถึงตรวจสอบความปลอดภัยด้านผลิตภัณฑ์สุขภาพและบริการสาธารณสุข",
           "กลุ่มงานสุขภาพภาคประชาชน: ขับเคลื่อนงานสาธารณสุขมูลฐาน พัฒนาศักยภาพ อสม. และรวบรวมข้อมูลการมีส่วนร่วมของชุมชน"
-        ]
+        ],
+        "logo": "assets/logo-phrasamut.png"
       }
     ],
     "education": [
@@ -817,10 +819,10 @@ const PORTFOLIO_DATA = {
         "contact": "Contact"
       },
       "hero": {
-        "licensePrefix": "Licensed Community Public Health Officer",
-        "gradBadge": "M.P.H. Candidate in Public Health",
+        "licensePrefix": "Community Public Health License",
+        "gradBadge": "Master of Public Health Candidate (M.P.H.)",
         "objectiveLabel": "Career Objective",
-        "ctaInno": "Explore Innovations",
+        "ctaInno": "Explore Featured Innovations",
         "ctaDemo": "Try 3 Live Demos",
         "ctaCert": "Credentials",
         "ctaContact": "Contact via Email",
@@ -903,11 +905,11 @@ const PORTFOLIO_DATA = {
       ]
     },
     "profile": {
-      "nameTh": "Nadtasit Srirak",
-      "nameEn": "นายณัฐสิทธิ์ ศรีรักษ์ • PUBLIC HEALTH OFFICER",
+      "nameTh": "Mr. Nadtasit Srirak",
+      "nameEn": "NADTASIT SRIRAK",
       "initials": "NS",
       "role": "Public Health Technical Officer",
-      "subtitle": "Primary Care & Holistic Services • Non Sila Hospital, Khon Kaen",
+      "subtitle": "นักวิชาการสาธารณสุข • Non Sila Hospital, Khon Kaen",
       "motto": "“True success is not in the learning, but in its application to the benefit of mankind.” — Prince Mahidol",
       "photo": "assets/profile.jpg",
       "careerObjective": "Dedicated Public Health Technical Officer committed to advancing proactive healthcare and service quality by integrating community public health expertise and Rapid Response Team (SRRT) field experience with digital innovation and AI. Aiming to develop practical tools that enhance disease surveillance accuracy, streamline clinical workflows, and deliver sustainable health outcomes for the community.",
@@ -954,9 +956,9 @@ const PORTFOLIO_DATA = {
         "accent": "amber"
       },
       {
-        "value": "2 Apps",
-        "label": "Software Copyrights",
-        "sub": "Smart MRA & Smart HI CI Alert",
+        "value": "4 Systems",
+        "label": "Software Copyrights (DIP)",
+        "sub": "1. Smart MRA • 2. Smart HI CI Alert • 3. SRRT EBS Command Center • 4. Telemedicine Medication Delivery Tracker for Chronic Patients",
         "accent": "sky"
       },
       {
@@ -1228,7 +1230,8 @@ const PORTFOLIO_DATA = {
           "Environmental & Occupational Health (EnvOcc): Oversees hospital sanitation standards, medical/general waste management, and workplace safety.",
           "Epidemiology & SRRT Response: Leads field investigations and formal reporting for mass casualty events and communicable diseases (Scrub Typhus, Typhoid).",
           "Health Promotion & Literacy: Executes working-age health programs and designs multidisciplinary risk-communication media."
-        ]
+        ],
+        "logo": "assets/logo-nonsila.png"
       },
       {
         "period": "Apr 2026 – Jul 2026",
@@ -1239,7 +1242,8 @@ const PORTFOLIO_DATA = {
         "duties": [
           "Disease Control & Consumer Protection: Coordinated surveillance with sub-district hospitals, VHVs, and local authorities; inspected health product safety.",
           "Community Health Empowerment: Strengthened primary healthcare networks and village health volunteer (VHV) capacity."
-        ]
+        ],
+        "logo": "assets/logo-phrasamut.png"
       }
     ],
     "education": [
@@ -1280,7 +1284,7 @@ const PORTFOLIO_DATA = {
         "theme": "purple"
       },
       {
-        "period": "2016 – 2021",
+        "period": "2016 – 2022",
         "degree": "Secondary Education",
         "institution": "Wapi Pathum School, Maha Sarakham",
         "detail": "",

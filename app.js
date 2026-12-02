@@ -188,14 +188,25 @@
       .join('');
   }
 
-  // ---------- Render 4 Innovations ----------
+  // ---------- Render Innovations (Vibrant Color-Coded Cards) ----------
   function renderInnovations() {
     const { innovations, ui } = getData();
+    const innoThemes = [
+      { topBar: 'from-blue-600 via-sky-500 to-cyan-400', tint: 'from-white via-white to-sky-50/60 dark:from-slate-900/90 dark:to-blue-950/25', border: 'border-sky-200/85 dark:border-slate-800 hover:border-sky-400', numBg: 'bg-gradient-to-r from-blue-600 to-sky-500' },
+      { topBar: 'from-emerald-500 via-teal-500 to-cyan-400', tint: 'from-white via-white to-emerald-50/60 dark:from-slate-900/90 dark:to-emerald-950/25', border: 'border-emerald-200/85 dark:border-slate-800 hover:border-emerald-400', numBg: 'bg-gradient-to-r from-emerald-600 to-teal-500' },
+      { topBar: 'from-violet-600 via-purple-500 to-fuchsia-400', tint: 'from-white via-white to-violet-50/60 dark:from-slate-900/90 dark:to-violet-950/25', border: 'border-violet-200/85 dark:border-slate-800 hover:border-violet-400', numBg: 'bg-gradient-to-r from-violet-600 to-fuchsia-500' },
+      { topBar: 'from-amber-500 via-orange-500 to-yellow-400', tint: 'from-white via-white to-amber-50/65 dark:from-slate-900/90 dark:to-amber-950/25', border: 'border-amber-200/85 dark:border-slate-800 hover:border-amber-400', numBg: 'bg-gradient-to-r from-amber-500 to-orange-500' },
+      { topBar: 'from-rose-500 via-pink-500 to-orange-400', tint: 'from-white via-white to-rose-50/55 dark:from-slate-900/90 dark:to-rose-950/25', border: 'border-rose-200/85 dark:border-slate-800 hover:border-rose-400', numBg: 'bg-gradient-to-r from-rose-500 to-pink-500' },
+      { topBar: 'from-indigo-600 via-blue-500 to-teal-400', tint: 'from-white via-white to-indigo-50/60 dark:from-slate-900/90 dark:to-indigo-950/25', border: 'border-indigo-200/85 dark:border-slate-800 hover:border-indigo-400', numBg: 'bg-gradient-to-r from-indigo-600 to-blue-500' }
+    ];
+
     document.getElementById('innovations-grid').innerHTML = innovations
-      .map((item) => {
+      .map((item, idx) => {
         const coverImg = item.images[0];
+        const th = innoThemes[idx % innoThemes.length];
         return `
-          <article class="bento-card group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
+          <article class="bento-card relative group rounded-3xl border ${th.border} bg-gradient-to-br ${th.tint} overflow-hidden shadow-sm hover:shadow-lg flex flex-col print-border">
+            <div class="h-1.5 w-full bg-gradient-to-r ${th.topBar}"></div>
             <div onclick="openInnovationModal('${item.id}')" class="relative border-b border-slate-200/80 dark:border-slate-800 cursor-pointer">
               ${createSmartImageHTML({
                 src: coverImg.src,
@@ -204,13 +215,13 @@
                 aspectClass: 'aspect-[16/9]',
                 watermark: item.id === 'patent-27248'
               })}
-              <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm">
+              <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-[11px] font-bold ${th.numBg} text-white shadow-md">
                 #${item.number} • ${item.category}
               </span>
               <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-sm shadow-sm ${
                 item.hasLiveDemo
-                  ? 'bg-emerald-600/90 text-white'
-                  : 'bg-amber-500/95 text-slate-950'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-amber-400 text-slate-950'
               }">
                 ${item.hasLiveDemo ? (ui.sections.badgeLiveDemo || 'Live Demo') : (ui.sections.badgePatent || 'อนุสิทธิบัตร / นวัตกรรมสิ่งประดิษฐ์')}
               </span>
@@ -221,10 +232,10 @@
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeStyles[item.badgeColor]}">
                   ${item.badge}
                 </span>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
                   ${item.title}
                 </h3>
-                <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">${item.subtitle}</p>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">${item.subtitle}</p>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
               </div>
 
@@ -232,10 +243,10 @@
                 item.impactMetrics
                   ? `
                 <!-- Real-world Impact Metrics Box -->
-                <div class="grid grid-cols-1 gap-1.5 p-3 rounded-2xl bg-blue-50/75 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-900/60 text-[11px] leading-snug">
+                <div class="grid grid-cols-1 gap-1.5 p-3.5 rounded-2xl bg-gradient-to-br from-sky-50/90 to-emerald-50/60 dark:from-blue-950/40 dark:to-emerald-950/25 border border-sky-200/80 dark:border-blue-900/60 text-[11px] leading-snug">
                   <div><span class="font-bold text-blue-800 dark:text-blue-300">${ui.sections.impactStatusLabel || 'สถานะ/พื้นที่ใช้งานจริง'}:</span> <span class="text-slate-700 dark:text-slate-200">${item.impactMetrics.status}</span></div>
-                  <div><span class="font-bold text-blue-800 dark:text-blue-300">${ui.sections.impactProblemLabel || 'ปัญหาที่แก้ไข'}:</span> <span class="text-slate-700 dark:text-slate-200">${item.impactMetrics.problem}</span></div>
-                  <div><span class="font-bold text-emerald-700 dark:text-emerald-300">${ui.sections.impactResultLabel || 'ผลลัพธ์เชิงตัวเลข'}:</span> <span class="font-semibold text-slate-800 dark:text-slate-100">${item.impactMetrics.result}</span></div>
+                  <div><span class="font-bold text-indigo-800 dark:text-indigo-300">${ui.sections.impactProblemLabel || 'ปัญหาที่แก้ไข'}:</span> <span class="text-slate-700 dark:text-slate-200">${item.impactMetrics.problem}</span></div>
+                  <div><span class="font-bold text-emerald-700 dark:text-emerald-300">${ui.sections.impactResultLabel || 'ผลลัพธ์เชิงตัวเลข'}:</span> <span class="font-bold text-slate-900 dark:text-slate-100">${item.impactMetrics.result}</span></div>
                 </div>
               `
                   : ''
@@ -243,14 +254,14 @@
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <button type="button" onclick="openInnovationModal('${item.id}')"
-                  class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                  class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 hover:border-blue-400 hover:text-blue-700 transition">
                   <span>${ui.sections.viewDetail} (${item.images.length})</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
                 ${
                   item.hasLiveDemo
                     ? `<button type="button" onclick="openLiveDemo('${item.id}')"
-                        class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">
+                        class="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-700 hover:to-sky-600 text-white text-xs font-bold shadow-sm transition">
                         <i data-lucide="play" class="w-3.5 h-3.5"></i>
                         <span>${ui.sections.tryDemo}</span>
                       </button>`
@@ -332,14 +343,25 @@
     document.getElementById('experience-list').innerHTML = experience
       .map((exp, idx) => {
         const st = expPalettes[exp.current ? 0 : Math.min(idx, expPalettes.length - 1)];
+        let orgLogo = exp.logo || '';
+        if (!orgLogo) {
+          const txt = `${exp.organization || ''} ${exp.department || ''}`;
+          if (/โนนศิลา|Non Sila/i.test(txt)) orgLogo = 'assets/logo-nonsila.png';
+          else if (/พระสมุทรเจดีย์|Phra Samut/i.test(txt)) orgLogo = 'assets/logo-phrasamut.png';
+        }
+        const badgeVisual = orgLogo
+          ? `<div class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800/95 border border-emerald-200/80 dark:border-slate-700 p-1.5 shadow-sm flex items-center justify-center shrink-0">
+              <img src="${orgLogo}" alt="${exp.organization}" loading="lazy" class="w-full h-full object-contain" />
+            </div>`
+          : `<div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${st.iconBg} text-white shadow-md flex items-center justify-center shrink-0">
+              <i data-lucide="${st.icon}" class="w-5 h-5"></i>
+            </div>`;
         return `
         <div class="bento-card relative overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all space-y-4 print-border">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${st.topBar}"></div>
           <div class="flex flex-wrap items-start justify-between gap-3 pt-1">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${st.iconBg} text-white shadow-md flex items-center justify-center shrink-0">
-                <i data-lucide="${st.icon}" class="w-5 h-5"></i>
-              </div>
+            <div class="flex items-start gap-3.5 min-w-0">
+              ${badgeVisual}
               <div class="min-w-0">
                 <h4 class="font-extrabold text-slate-900 dark:text-white text-base leading-snug">${exp.role}</h4>
                 <div class="text-sm font-bold ${st.orgText} mt-0.5">${exp.organization}</div>
@@ -572,11 +594,21 @@
         ? certificates
         : certificates.filter((c) => c.category === activeCertCategory);
 
+    const certCatThemes = {
+      ip: { bar: 'from-amber-400 via-orange-500 to-yellow-400', badge: 'bg-amber-100/90 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300/70', tint: 'from-white via-white to-amber-50/55 dark:from-slate-900/90 dark:to-amber-950/20', border: 'border-amber-200/80 dark:border-slate-800 hover:border-amber-400' },
+      license: { bar: 'from-blue-600 via-sky-500 to-indigo-500', badge: 'bg-blue-100/90 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-300/70', tint: 'from-white via-white to-blue-50/55 dark:from-slate-900/90 dark:to-blue-950/20', border: 'border-blue-200/80 dark:border-slate-800 hover:border-blue-400' },
+      health: { bar: 'from-emerald-500 via-teal-500 to-cyan-400', badge: 'bg-emerald-100/90 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300/70', tint: 'from-white via-white to-emerald-50/55 dark:from-slate-900/90 dark:to-emerald-950/20', border: 'border-emerald-200/80 dark:border-slate-800 hover:border-emerald-400' },
+      tech: { bar: 'from-violet-600 via-purple-500 to-fuchsia-400', badge: 'bg-violet-100/90 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 border-violet-300/70', tint: 'from-white via-white to-violet-50/55 dark:from-slate-900/90 dark:to-violet-950/20', border: 'border-violet-200/80 dark:border-slate-800 hover:border-violet-400' }
+    };
+    const defaultCertTheme = { bar: 'from-sky-500 via-blue-500 to-indigo-500', badge: 'bg-sky-100/90 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border-sky-300/70', tint: 'from-white via-white to-sky-50/55 dark:from-slate-900/90 dark:to-sky-950/20', border: 'border-sky-200/80 dark:border-slate-800 hover:border-sky-400' };
+
     document.getElementById('certificates-grid').innerHTML = list
-      .map(
-        (cert) => `
+      .map((cert) => {
+        const ct = certCatThemes[cert.category] || defaultCertTheme;
+        return `
         <article onclick="openCertLightbox('${cert.id}')"
-          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
+          class="bento-card cursor-pointer group rounded-2xl border ${ct.border} bg-gradient-to-br ${ct.tint} overflow-hidden shadow-sm hover:shadow-md flex flex-col print-border">
+          <div class="h-1 w-full bg-gradient-to-r ${ct.bar}"></div>
           <div class="relative border-b border-slate-200/80 dark:border-slate-800">
             ${createSmartImageHTML({
               src: cert.image,
@@ -589,26 +621,26 @@
               <i data-lucide="zoom-in" class="w-4 h-4"></i>
             </span>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">${cert.categoryLabel}</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 leading-snug line-clamp-2">${cert.title}</h4>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${ct.badge}">${cert.categoryLabel}</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition">${cert.title}</h4>
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <div class="truncate">${cert.issuer}</div>
-              <div class="font-medium text-slate-700 dark:text-slate-300 mt-0.5">${cert.date}</div>
+              <div class="font-semibold text-slate-700 dark:text-slate-300 mt-0.5">${cert.date}</div>
             </div>
           </div>
         </article>
-      `
-      )
+      `;
+      })
       .join('');
 
     document.getElementById('additional-trainings-list').innerHTML = additionalTrainings
       .map(
         (t) => `
-        <li class="flex items-start gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5"></i>
+        <li class="flex items-start gap-2.5 bg-white/80 dark:bg-slate-800/50 rounded-xl px-3 py-2 border border-sky-100 dark:border-slate-800">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
           <span>${t}</span>
         </li>
       `
@@ -1124,17 +1156,28 @@
     }
   }
 
-  // ---------- Render Activities Gallery ----------
+  // ---------- Render Activities Gallery (Vibrant Pastel Cards) ----------
   function renderActivities() {
     const { activities } = getData();
     const grid = document.getElementById('activities-grid');
     if (!grid || !activities) return;
 
+    const actThemes = [
+      { bar: 'from-sky-500 to-blue-600', pill: 'bg-gradient-to-r from-sky-500 to-blue-600', tint: 'from-white via-white to-sky-50/60 dark:from-slate-900/90 dark:to-sky-950/20', border: 'border-sky-200/80 dark:border-slate-800 hover:border-sky-400', date: 'text-sky-700 dark:text-sky-400' },
+      { bar: 'from-emerald-500 to-teal-600', pill: 'bg-gradient-to-r from-emerald-500 to-teal-600', tint: 'from-white via-white to-emerald-50/60 dark:from-slate-900/90 dark:to-emerald-950/20', border: 'border-emerald-200/80 dark:border-slate-800 hover:border-emerald-400', date: 'text-emerald-700 dark:text-emerald-400' },
+      { bar: 'from-amber-500 to-orange-500', pill: 'bg-gradient-to-r from-amber-500 to-orange-500', tint: 'from-white via-white to-amber-50/60 dark:from-slate-900/90 dark:to-amber-950/20', border: 'border-amber-200/80 dark:border-slate-800 hover:border-amber-400', date: 'text-amber-700 dark:text-amber-400' },
+      { bar: 'from-violet-500 to-purple-600', pill: 'bg-gradient-to-r from-violet-500 to-purple-600', tint: 'from-white via-white to-violet-50/60 dark:from-slate-900/90 dark:to-violet-950/20', border: 'border-violet-200/80 dark:border-slate-800 hover:border-violet-400', date: 'text-violet-700 dark:text-violet-400' },
+      { bar: 'from-rose-500 to-pink-500', pill: 'bg-gradient-to-r from-rose-500 to-pink-500', tint: 'from-white via-white to-rose-50/60 dark:from-slate-900/90 dark:to-rose-950/20', border: 'border-rose-200/80 dark:border-slate-800 hover:border-rose-400', date: 'text-rose-700 dark:text-rose-400' },
+      { bar: 'from-cyan-500 to-indigo-500', pill: 'bg-gradient-to-r from-cyan-500 to-indigo-500', tint: 'from-white via-white to-cyan-50/60 dark:from-slate-900/90 dark:to-cyan-950/20', border: 'border-cyan-200/80 dark:border-slate-800 hover:border-cyan-400', date: 'text-cyan-700 dark:text-cyan-400' }
+    ];
+
     grid.innerHTML = activities
-      .map(
-        (act) => `
+      .map((act, idx) => {
+        const at = actThemes[idx % actThemes.length];
+        return `
         <article onclick="openActivityLightbox('${act.id}')"
-          class="bento-card cursor-pointer group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 overflow-hidden shadow-sm hover:border-blue-500/60 flex flex-col print-border">
+          class="bento-card cursor-pointer group rounded-2xl border ${at.border} bg-gradient-to-br ${at.tint} overflow-hidden shadow-sm hover:shadow-md flex flex-col print-border">
+          <div class="h-1 w-full bg-gradient-to-r ${at.bar}"></div>
           <div class="relative border-b border-slate-200/80 dark:border-slate-800">
             ${createSmartImageHTML({
               src: act.image,
@@ -1142,7 +1185,7 @@
               icon: 'camera',
               aspectClass: 'aspect-[4/3]'
             })}
-            <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white backdrop-blur-sm">
+            <span class="absolute top-2.5 left-2.5 z-20 px-3 py-0.5 rounded-full text-[11px] font-bold ${at.pill} text-white shadow-sm">
               ${act.category}
             </span>
           </div>
@@ -1150,14 +1193,14 @@
             <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
               ${act.title}
             </h4>
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
               <div class="truncate">${act.place}</div>
-              <div class="font-medium text-blue-700 dark:text-blue-400 mt-0.5">${act.date}</div>
+              <div class="font-bold ${at.date} mt-0.5">${act.date}</div>
             </div>
           </div>
         </article>
-      `
-      )
+      `;
+      })
       .join('');
   }
 

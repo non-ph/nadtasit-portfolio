@@ -39,9 +39,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="styles.css?v=20261202d" />
+  <link rel="stylesheet" href="styles.css?v=20261202e" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 bg-mesh antialiased selection:bg-blue-600/20 selection:text-blue-800 dark:selection:text-blue-300">
+<body class="bg-[#f9fcff] text-slate-900 dark:bg-slate-950 dark:text-slate-100 bg-mesh antialiased selection:bg-sky-500/20 selection:text-blue-800 dark:selection:text-blue-300">
 
   <!-- Animated Aurora Floating Orbs Background -->
   <div class="aurora-bg" aria-hidden="true">
@@ -109,27 +109,29 @@
 
     <!-- 1. CENTERED EXECUTIVE HEADER + 2-COLUMN PROFILE & CAREER OBJECTIVE WITH 4 HIGHLIGHTS -->
     <section id="about" class="space-y-6 animate-fade-up">
-      <!-- Top Centered Executive Identity Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 executive-hero text-white px-6 py-8 sm:px-10 sm:py-10 shadow-xl text-center relative overflow-hidden">
+      <!-- Top Centered Executive Identity Banner (Bright & Fresh Sky-Cyan-Mint) -->
+      <div class="rounded-3xl bg-gradient-to-br from-sky-500 via-blue-600 to-teal-500 executive-hero text-white px-6 py-8 sm:px-10 sm:py-10 shadow-xl shadow-sky-500/15 text-center relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 -left-16 w-60 h-60 rounded-full bg-white/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-emerald-300/20 blur-3xl"></div>
         <div class="max-w-3xl mx-auto space-y-3.5 relative z-10">
           <div>
-            <h1 id="hero-name-th" class="hero-title font-extrabold tracking-tight text-white">
+            <h1 id="hero-name-th" class="hero-title font-extrabold tracking-tight text-white drop-shadow-sm">
               นายณัฐสิทธิ์ ศรีรักษ์
             </h1>
-            <p id="hero-name-en" class="text-sm sm:text-base font-bold tracking-[0.18em] text-sky-200 mt-1.5 uppercase">
+            <p id="hero-name-en" class="text-sm sm:text-base font-bold tracking-[0.18em] text-sky-100 mt-1.5 uppercase">
               NADTASIT SRIRAK
             </p>
-            <p id="hero-subtitle" class="text-sm sm:text-base font-medium text-blue-50/95 mt-2">
+            <p id="hero-subtitle" class="text-sm sm:text-base font-medium text-white/95 mt-2">
               นักวิชาการสาธารณสุข • Public Health Technical Officer
             </p>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/25 backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/20 text-white border border-white/35 backdrop-blur-sm shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
               <span data-i18n="hero.licensePrefix">ใบอนุญาตประกอบวิชาชีพการสาธารณสุขชุมชน</span> (<span id="hero-license-no">สธช. 355xx</span>)
             </span>
-            <span data-i18n="hero.gradBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-50 border border-white/20 backdrop-blur-sm">
+            <span data-i18n="hero.gradBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/30 backdrop-blur-sm">
               นักศึกษาปริญญาโท สาขาสาธารณสุขศาสตร์ (ส.ม.)
             </span>
           </div>
@@ -139,18 +141,20 @@
       <!-- Main 2-Column Row: Left Profile Card + Right Career Objective & Integrated 4 Highlights -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Left: Profile Portrait Card + Public Info -->
-        <div class="lg:col-span-4 rounded-3xl border border-blue-200/70 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 shadow-sm flex flex-col justify-between gap-5">
-          <div id="profile-photo-container" class="relative w-full aspect-[4/4.6] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-blue-200/80 dark:border-slate-700 shadow-inner">
+        <div class="relative overflow-hidden lg:col-span-4 rounded-3xl border border-sky-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-white to-sky-50/60 dark:from-slate-900/95 dark:to-slate-900/90 p-6 shadow-md flex flex-col justify-between gap-5">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-400 via-blue-500 to-teal-400"></div>
+          <div id="profile-photo-container" class="relative w-full aspect-[4/4.6] max-w-[260px] mx-auto rounded-2xl overflow-hidden border-2 border-sky-200/80 dark:border-slate-700 shadow-md mt-1">
             <img src="assets/profile.jpg" alt="นายณัฐสิทธิ์ ศรีรักษ์" class="w-full h-full object-cover object-top" />
           </div>
-          <div id="personal-info-list" class="space-y-2.5 text-xs sm:text-sm border-t border-slate-200/80 dark:border-slate-800 pt-4">
+          <div id="personal-info-list" class="space-y-2.5 text-xs sm:text-sm border-t border-sky-100 dark:border-slate-800 pt-4">
             <div><span class="text-slate-500">ที่อยู่ปัจจุบัน:</span> <span class="font-medium">อ.โนนศิลา จ.ขอนแก่น</span></div>
             <div><span class="text-slate-500">ใบอนุญาตประกอบวิชาชีพ:</span> <span class="font-medium">สธช. 355xx (ฉบับจริงพร้อมแสดง)</span></div>
           </div>
         </div>
 
         <!-- Right: Career Objective Card + Integrated 4 Key Highlights + Action CTAs -->
-        <div class="lg:col-span-8 rounded-3xl border border-blue-200/80 dark:border-slate-800 bg-gradient-to-br from-white/95 via-white/95 to-blue-50/70 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-blue-950/35 p-6 sm:p-8 shadow-md flex flex-col justify-between gap-6">
+        <div class="relative overflow-hidden lg:col-span-8 rounded-3xl border border-blue-200/80 dark:border-slate-800 bg-gradient-to-br from-white via-sky-50/35 to-emerald-50/40 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-blue-950/35 p-6 sm:p-8 shadow-md flex flex-col justify-between gap-6">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 via-blue-500 to-emerald-500"></div>
           <div class="space-y-4">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center shadow-sm shrink-0">
@@ -213,8 +217,8 @@
     <!-- 2. INNOVATION & IP SHOWCASE (STATIC SEO FALLBACK + DYNAMIC RENDER) -->
     <section id="innovations" class="space-y-6">
       <div>
-        <span data-i18n="sections.innoEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">Innovation &amp; Intellectual Property</span>
-        <h2 data-i18n="sections.innoTitle" class="section-title font-bold text-slate-900 dark:text-white mt-1">
+        <span data-i18n="sections.innoEyebrow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-400/30">Innovation &amp; Intellectual Property</span>
+        <h2 data-i18n="sections.innoTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
           นวัตกรรมดิจิทัลและทรัพย์สินทางปัญญา
         </h2>
         <p data-i18n="sections.innoDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -375,23 +379,23 @@
     <!-- 5. ACTIVITIES & LEADERSHIP GALLERY -->
     <section id="activities" class="space-y-6">
       <div>
-        <span data-i18n="sections.actEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">Activities &amp; Leadership</span>
-        <h2 data-i18n="sections.actTitle" class="section-title font-bold text-slate-900 dark:text-white mt-1">
+        <span data-i18n="sections.actEyebrow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-400/30">Activities &amp; Leadership</span>
+        <h2 data-i18n="sections.actTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
           กิจกรรมเด่น การฝึกปฏิบัติงาน และภาวะผู้นำ
         </h2>
         <p data-i18n="sections.actDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
           ประมวลภาพการนำเสนอนวัตกรรม การฝึกปฏิบัติงานในโรงพยาบาล โครงการพัฒนาทักษะ และกิจกรรมจิตอาสา
         </p>
       </div>
-      <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- 6. CERTIFICATES & CREDENTIALS GALLERY (WITH WATERMARK PROTECTION) -->
     <section id="certificates" class="space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span data-i18n="sections.certEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">Credentials &amp; Training</span>
-          <h2 data-i18n="sections.certTitle" class="section-title font-bold text-slate-900 dark:text-white mt-1">
+          <span data-i18n="sections.certEyebrow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-violet-500/12 text-violet-700 dark:text-violet-300 border border-violet-400/30">Credentials &amp; Training</span>
+          <h2 data-i18n="sections.certTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
             คลังเกียรติบัตร คุณวุฒิ และอนุสิทธิบัตร
           </h2>
           <p data-i18n="sections.certDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -401,15 +405,18 @@
         <div id="cert-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 p-5 sm:p-6">
-        <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-          <i data-lucide="shield-check" class="w-4 h-4 text-blue-700 dark:text-blue-400"></i>
+      <div class="relative overflow-hidden rounded-3xl border border-sky-200/80 dark:border-slate-800 bg-gradient-to-br from-white via-sky-50/50 to-emerald-50/40 dark:from-slate-900/90 dark:to-slate-900/75 p-5 sm:p-6 shadow-sm">
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400"></div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mb-3.5 pt-1">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </span>
           <span data-i18n="sections.addTrainTitle">การอบรมและพัฒนาศักยภาพเพิ่มเติม</span>
         </h3>
         <ul id="additional-trainings-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
-        <p data-i18n="sections.certFootnote" class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 italic">
+        <p data-i18n="sections.certFootnote" class="mt-4 pt-3 border-t border-sky-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 italic">
           * หมายเหตุ: เลขใบอนุญาตประกอบวิชาชีพฉบับเต็มและเอกสารฉบับจริงพร้อมแสดงประกอบการพิจารณา
         </p>
       </div>
@@ -417,7 +424,9 @@
 
     <!-- 7. CONTACT (EMAIL ONLY — PDPA SAFE) & QR CODE CARD -->
     <section id="contact" class="space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 executive-hero text-white p-6 sm:p-10 shadow-xl overflow-hidden relative">
+      <div class="rounded-3xl bg-gradient-to-br from-sky-500 via-blue-600 to-teal-500 executive-hero text-white p-6 sm:p-10 shadow-xl shadow-sky-500/15 overflow-hidden relative">
+        <div class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-white/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-emerald-300/20 blur-3xl"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-8 space-y-5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold border border-white/25">
@@ -624,7 +633,7 @@
 
   <!-- Public Scripts Only (No Admin CMS or Auth Code on Public Page) -->
   <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="app.js?v=20261202i"></script>
+  <script src="app.js?v=20261202j"></script>
   <script src="demos.js?v=20261202d"></script>
 </body>
 </html>
