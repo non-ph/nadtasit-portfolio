@@ -63,7 +63,8 @@ const PORTFOLIO_DATA = {
         "badgePatent": "อนุสิทธิบัตร / นวัตกรรมสิ่งประดิษฐ์",
         "impactStatusLabel": "สถานะ / พื้นที่ใช้งานจริง",
         "impactProblemLabel": "ปัญหาที่แก้ไข",
-        "impactResultLabel": "ผลลัพธ์เชิงตัวเลข"
+        "impactResultLabel": "ผลลัพธ์เชิงตัวเลข",
+        "sendEmailDirect": "ส่งอีเมลโดยตรง"
       },
       "modal": {
         "screenshots": "ภาพหน้าจอระบบ / เอกสารรับรอง",
@@ -868,7 +869,8 @@ const PORTFOLIO_DATA = {
         "badgePatent": "Utility Patent / Invention",
         "impactStatusLabel": "Deployment Status",
         "impactProblemLabel": "Problem Addressed",
-        "impactResultLabel": "Measurable Impact"
+        "impactResultLabel": "Measurable Impact",
+        "sendEmailDirect": "Send Direct Email"
       },
       "modal": {
         "screenshots": "System Screenshots & Official Documents",
@@ -909,7 +911,7 @@ const PORTFOLIO_DATA = {
       "nameEn": "NADTASIT SRIRAK",
       "initials": "NS",
       "role": "Public Health Technical Officer",
-      "subtitle": "นักวิชาการสาธารณสุข • Non Sila Hospital, Khon Kaen",
+      "subtitle": "Public Health Technical Officer • Non Sila Hospital, Khon Kaen",
       "motto": "“True success is not in the learning, but in its application to the benefit of mankind.” — Prince Mahidol",
       "photo": "assets/profile.jpg",
       "careerObjective": "Dedicated Public Health Technical Officer committed to advancing proactive healthcare and service quality by integrating community public health expertise and Rapid Response Team (SRRT) field experience with digital innovation and AI. Aiming to develop practical tools that enhance disease surveillance accuracy, streamline clinical workflows, and deliver sustainable health outcomes for the community.",
@@ -1256,11 +1258,11 @@ const PORTFOLIO_DATA = {
         "logos": [
           {
             "src": "assets/logo-pbri.png",
-            "alt": "สถาบันพระบรมราชชนก"
+            "alt": "Praboromarajchanok Institute"
           },
           {
             "src": "assets/logo-scphkk.png",
-            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+            "alt": "Sirindhorn College of Public Health, Khon Kaen"
           }
         ],
         "theme": "blue"
@@ -1274,11 +1276,11 @@ const PORTFOLIO_DATA = {
         "logos": [
           {
             "src": "assets/logo-scphkk.png",
-            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+            "alt": "Sirindhorn College of Public Health, Khon Kaen"
           },
           {
             "src": "assets/logo-pbri.png",
-            "alt": "สถาบันพระบรมราชชนก"
+            "alt": "Praboromarajchanok Institute"
           }
         ],
         "theme": "purple"
@@ -1292,7 +1294,7 @@ const PORTFOLIO_DATA = {
         "logos": [
           {
             "src": "assets/logo-wapipathum.png",
-            "alt": "โรงเรียนวาปีปทุม จังหวัดมหาสารคาม"
+            "alt": "Wapi Pathum School, Maha Sarakham"
           }
         ],
         "theme": "green"
