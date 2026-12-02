@@ -343,11 +343,12 @@
     document.getElementById('experience-list').innerHTML = experience
       .map((exp, idx) => {
         const st = expPalettes[exp.current ? 0 : Math.min(idx, expPalettes.length - 1)];
-        let orgLogo = exp.logo || '';
-        if (!orgLogo) {
+        let orgLogo = exp.logo;
+        if (orgLogo === undefined) {
           const txt = `${exp.organization || ''} ${exp.department || ''}`;
           if (/โนนศิลา|Non Sila/i.test(txt)) orgLogo = 'assets/logo-nonsila.png';
           else if (/พระสมุทรเจดีย์|Phra Samut/i.test(txt)) orgLogo = 'assets/logo-phrasamut.png';
+          else orgLogo = '';
         }
         const badgeVisual = orgLogo
           ? `<div class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800/95 border border-emerald-200/80 dark:border-slate-700 p-1.5 shadow-sm flex items-center justify-center shrink-0">
@@ -415,10 +416,10 @@
     };
 
     function resolveEduLogosAndTheme(edu) {
-      let logos = Array.isArray(edu.logos) && edu.logos.length ? edu.logos : null;
+      let logos = Array.isArray(edu.logos) ? edu.logos.filter((lg) => lg && lg.src) : null;
       let themeKey = edu.theme || null;
       const text = `${edu.institution || ''} ${edu.degree || ''}`;
-      if (!logos) {
+      if (logos === null) {
         if (/วาปีปทุม|Wapi Pathum/i.test(text)) {
           logos = [{ src: 'assets/logo-wapipathum.png', alt: 'โรงเรียนวาปีปทุม' }];
           themeKey = themeKey || 'green';

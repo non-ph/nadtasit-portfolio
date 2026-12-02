@@ -122,7 +122,7 @@
   // ==========================================================================
   // 2. IMAGE COMPRESSOR & UPLOAD QUEUE
   // ==========================================================================
-  function compressImageFile(file, maxDim = 1280, quality = 0.86) {
+  function compressImageFile(file, maxDim = 1280, quality = 0.86, keepPng = false) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -143,10 +143,14 @@
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
+          if (!keepPng) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+          }
           ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const dataUrl = keepPng
+            ? canvas.toDataURL('image/png')
+            : canvas.toDataURL('image/jpeg', quality);
           resolve({ dataUrl, base64: dataUrl.split(',')[1] });
         };
         img.onerror = reject;
@@ -157,10 +161,10 @@
     });
   }
 
-  function sanitizeFilename(prefix) {
+  function sanitizeFilename(prefix, ext = 'jpg') {
     const stamp = Date.now().toString(36);
     const clean = (prefix || 'img').toLowerCase().replace(/[^a-z0-9-_]/g, '-').slice(0, 24);
-    return `assets/${clean}-${stamp}.jpg`;
+    return `assets/${clean}-${stamp}.${ext}`;
   }
 
   window.cmsHandleImageUpload = async function (inputEl, targetPathSetter) {
@@ -168,8 +172,11 @@
     if (!file) return;
     try {
       setStatus('กำลังย่อขนาดและเตรียมรูปภาพ...');
-      const { dataUrl, base64 } = await compressImageFile(file);
-      const repoPath = sanitizeFilename(inputEl.dataset.prefix || 'upload');
+      const prefix = inputEl.dataset.prefix || 'upload';
+      const keepPng = file.type === 'image/png' || prefix.startsWith('logo-');
+      const maxDim = prefix.startsWith('logo-') ? 512 : 1280;
+      const { dataUrl, base64 } = await compressImageFile(file, maxDim, 0.86, keepPng);
+      const repoPath = sanitizeFilename(prefix, keepPng ? 'png' : 'jpg');
       pendingUploads[repoPath] = { base64, dataUrl };
       targetPathSetter(repoPath);
       renderCmsBody();
@@ -1591,16 +1598,17 @@
     btn.classList.add('opacity-60');
 
     try {
-      const uploadKeys = Object.keys(pendingUploads);
+      const dataJsSource = generateCleanDataJsSource();
+      const uploadKeys = Object.keys(pendingUploads).filter((p) => dataJsSource.includes(p));
       for (let i = 0; i < uploadKeys.length; i++) {
         const path = uploadKeys[i];
         setStatus(`กำลังอัปโหลดรูปภาพ (${i + 1}/${uploadKeys.length}): ${path}...`);
         await githubUpsertFile(path, pendingUploads[path].base64, `CMS: Upload image ${path}`);
-        delete pendingUploads[path];
       }
+      pendingUploads = {};
 
       setStatus('กำลังบันทึก data.js ขึ้น GitHub Pages...');
-      await githubUpsertFile('data.js', utf8ToBase64(generateCleanDataJsSource()), 'CMS: Update public portfolio data (PDPA-Safe)');
+      await githubUpsertFile('data.js', utf8ToBase64(dataJsSource), 'CMS: Update public portfolio data (PDPA-Safe)');
 
       setStatus('เผยแพร่ขึ้น GitHub สำเร็จแล้ว! หน้าเว็บจริงจะอัปเดตภายใน 30–60 วินาที');
       showToast('บันทึก & เผยแพร่ขึ้น GitHub Pages สำเร็จแล้ว!');
