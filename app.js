@@ -42,20 +42,26 @@
     });
   }
 
-  // ---------- Smart Image with Auto-Fallback Placeholder (Supports All Aspect Ratios) ----------
-  function createSmartImageHTML({ src, alt, hint, icon = 'image', aspectClass = 'aspect-[16/10]', darkBg = false, fit = 'contain', isLightbox = false }) {
+  // ---------- Smart Image with Auto-Fallback Placeholder & Optional Document Watermark ----------
+  function createSmartImageHTML({ src, alt, hint, icon = 'image', aspectClass = 'aspect-[16/10]', darkBg = false, fit = 'contain', isLightbox = false, watermark = false }) {
     const fileName = src.split('/').pop();
     const labelText = hint || fileName;
     const textMuted = darkBg ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400';
     const textMain = darkBg ? 'text-slate-200' : 'text-slate-700 dark:text-slate-200';
     const containerBg = darkBg ? 'bg-slate-950' : 'bg-slate-100/90 dark:bg-slate-900/90';
+    const wmHtml = watermark
+      ? `<div class="doc-watermark" aria-hidden="true"><span>ใช้สำหรับแสดงผลงานเท่านั้น</span><span>ใช้สำหรับแสดงผลงานเท่านั้น</span></div>`
+      : '';
+    const protectClass = watermark ? 'protected-doc' : '';
+    const protectAttr = watermark ? 'oncontextmenu="return false"' : '';
 
     if (isLightbox) {
       return `
-        <div class="relative w-full min-h-[260px] flex items-center justify-center p-2 sm:p-3 ${containerBg}">
+        <div ${protectAttr} class="relative w-full min-h-[260px] flex items-center justify-center p-2 sm:p-3 ${containerBg} ${protectClass}">
           <img
             src="${src}"
             alt="${alt}"
+            draggable="${watermark ? 'false' : 'true'}"
             class="max-h-[72dvh] max-w-full w-auto h-auto object-contain rounded-lg relative z-10 mx-auto"
             onload="this.nextElementSibling.style.display='none'"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -69,6 +75,7 @@
               assets/${labelText.replace(/^assets\//, '')}
             </div>
           </div>
+          ${wmHtml}
         </div>
       `;
     }
@@ -79,7 +86,7 @@
         : 'w-full h-full object-contain p-2 drop-shadow-md transition-transform duration-300 group-hover:scale-[1.02]';
 
     return `
-      <div class="relative w-full ${aspectClass} overflow-hidden ${containerBg} placeholder-surface flex items-center justify-center">
+      <div ${protectAttr} class="relative w-full ${aspectClass} overflow-hidden ${containerBg} placeholder-surface flex items-center justify-center ${protectClass}">
         ${
           fit !== 'cover'
             ? `<img src="${src}" alt="" aria-hidden="true" loading="lazy"
@@ -91,6 +98,7 @@
           src="${src}"
           alt="${alt}"
           loading="lazy"
+          draggable="${watermark ? 'false' : 'true'}"
           class="${imgFitClass} relative z-10"
           onload="this.nextElementSibling.style.display='none'"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -104,6 +112,7 @@
             assets/${labelText.replace(/^assets\//, '')}
           </div>
         </div>
+        ${wmHtml}
       </div>
     `;
   }
@@ -191,7 +200,8 @@
                 src: coverImg.src,
                 alt: coverImg.caption,
                 icon: item.id === 'patent-27248' ? 'file-badge' : 'monitor-smartphone',
-                aspectClass: 'aspect-[16/9]'
+                aspectClass: 'aspect-[16/9]',
+                watermark: item.id === 'patent-27248'
               })}
               <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm">
                 #${item.number} • ${item.category}
@@ -217,7 +227,20 @@
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${item.summary}</p>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800 no-print">
+              ${
+                item.impactMetrics
+                  ? `
+                <!-- Real-world Impact Metrics Box -->
+                <div class="grid grid-cols-1 gap-1.5 p-3 rounded-2xl bg-blue-50/75 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-900/60 text-[11px] leading-snug">
+                  <div><span class="font-bold text-blue-800 dark:text-blue-300">${ui.sections.impactStatusLabel || 'สถานะ/พื้นที่ใช้งานจริง'}:</span> <span class="text-slate-700 dark:text-slate-200">${item.impactMetrics.status}</span></div>
+                  <div><span class="font-bold text-blue-800 dark:text-blue-300">${ui.sections.impactProblemLabel || 'ปัญหาที่แก้ไข'}:</span> <span class="text-slate-700 dark:text-slate-200">${item.impactMetrics.problem}</span></div>
+                  <div><span class="font-bold text-emerald-700 dark:text-emerald-300">${ui.sections.impactResultLabel || 'ผลลัพธ์เชิงตัวเลข'}:</span> <span class="font-semibold text-slate-800 dark:text-slate-100">${item.impactMetrics.result}</span></div>
+                </div>
+              `
+                  : ''
+              }
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
                 <button type="button" onclick="openInnovationModal('${item.id}')"
                   class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                   <span>${ui.sections.viewDetail} (${item.images.length})</span>
@@ -392,7 +415,8 @@
               src: cert.image,
               alt: cert.title,
               icon: 'award',
-              aspectClass: 'aspect-[4/3]'
+              aspectClass: 'aspect-[4/3]',
+              watermark: true
             })}
             <span class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-lg bg-slate-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition no-print">
               <i data-lucide="zoom-in" class="w-4 h-4"></i>
@@ -433,33 +457,37 @@
     renderCertificates();
   };
 
-  // ---------- Render Contact & QR ----------
+  // ---------- Render Contact (Email Only — PDPA Safe) & QR ----------
   function renderContact() {
     const { profile, ui } = getData();
     document.getElementById('footer-motto').textContent = profile.motto;
-    document.getElementById('contact-phone').textContent = profile.contact.phone;
-    document.getElementById('contact-line').textContent = profile.contact.lineId;
-    document.getElementById('contact-email').textContent = profile.contact.email;
+    const emailEl = document.getElementById('contact-email');
+    if (emailEl) emailEl.textContent = profile.contact.email;
 
-    document.getElementById('copy-phone-btn').onclick = () => copyText(profile.contact.phone, ui.sections.copiedPhone);
-    document.getElementById('copy-line-btn').onclick = () => copyText(profile.contact.lineId, ui.sections.copiedLine);
-    document.getElementById('copy-email-btn').onclick = () => copyText(profile.contact.email, ui.sections.copiedEmail);
+    const mailtoLink = document.getElementById('mailto-link');
+    if (mailtoLink) {
+      mailtoLink.href = `mailto:${profile.contact.email}`;
+      mailtoLink.onclick = () => {
+        if (window.trackPortfolioEvent) window.trackPortfolioEvent('click_contact', 'mailto');
+      };
+    }
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.onclick = () => {
+        if (window.trackPortfolioEvent) window.trackPortfolioEvent('click_contact', 'copy_email');
+        copyText(profile.contact.email, ui.sections.copiedEmail);
+      };
+    }
 
     const targetUrl =
       profile.contact.portfolioUrl ||
-      (window.location.protocol.startsWith('http') ? window.location.href : '');
+      (window.location.protocol.startsWith('http') ? window.location.href : 'https://non-ph.github.io/nadtasit-portfolio/');
     const qrBox = document.getElementById('qr-container');
 
-    if (targetUrl) {
+    if (qrBox) {
       const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(targetUrl)}`;
       qrBox.innerHTML = `<img src="${qrApi}" alt="QR Code" class="w-full h-full object-contain p-1" />`;
-    } else {
-      qrBox.innerHTML = `
-        <div class="flex flex-col items-center justify-center p-3 text-slate-500 gap-1.5">
-          <i data-lucide="qr-code" class="w-10 h-10 text-blue-700"></i>
-          <span class="text-[10px] leading-tight">${ui.sections.qrLocalHint}</span>
-        </div>
-      `;
     }
   }
 
@@ -885,7 +913,8 @@
       alt: cert.title,
       icon: 'award',
       darkBg: true,
-      isLightbox: true
+      isLightbox: true,
+      watermark: true
     });
 
     const box = document.getElementById('cert-lightbox');
@@ -1219,7 +1248,6 @@
     renderCertFilters();
     renderCertificates();
     renderContact();
-    renderPrintCV();
     lucide.createIcons();
   }
 

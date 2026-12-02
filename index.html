@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>นายณัฐสิทธิ์ ศรีรักษ์ | แฟ้มสะสมผลงาน นักวิชาการสาธารณสุข</title>
-  <meta name="description" content="แฟ้มสะสมผลงาน นวัตกรรม และผลงานทางวิชาการของ นายณัฐสิทธิ์ ศรีรักษ์ (NADTASIT SRIRAK) นักวิชาการสาธารณสุข" />
+  <meta name="description" content="แฟ้มสะสมผลงาน นวัตกรรมดิจิทัล อนุสิทธิบัตร และผลงานวิชาการของ นายณัฐสิทธิ์ ศรีรักษ์ (NADTASIT SRIRAK) นักวิชาการสาธารณสุข โรงพยาบาลโนนศิลา จังหวัดขอนแก่น" />
 
   <!-- Google Fonts: IBM Plex Sans Thai + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="styles.css?v=20261202c" />
+  <link rel="stylesheet" href="styles.css?v=20261202d" />
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 bg-mesh antialiased selection:bg-blue-600/20 selection:text-blue-800 dark:selection:text-blue-300">
 
@@ -50,8 +50,8 @@
     <div class="aurora-orb orb-3"></div>
   </div>
 
-  <!-- ===================== STICKY NAVBAR ===================== -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 no-print">
+  <!-- ===================== STICKY NAVBAR (5 CONCISE SECTIONS) ===================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <a href="#top" class="flex items-center gap-2.5 min-h-[44px]">
@@ -64,15 +64,13 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-        <a href="#about" data-i18n="nav.about" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ประวัติ</a>
-        <a href="#innovations" data-i18n="nav.innovations" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">นวัตกรรม</a>
-        <a href="#publication" data-i18n="nav.publication" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ตีพิมพ์ &amp; SRRT</a>
-        <a href="#experience" data-i18n="nav.experience" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ประสบการณ์</a>
-        <a href="#activities" data-i18n="nav.activities" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">กิจกรรม</a>
-        <a href="#certificates" data-i18n="nav.certificates" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">เกียรติบัตร</a>
-        <a href="#contact" data-i18n="nav.contact" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ติดต่อ</a>
+      <!-- Desktop Navigation (5 Items) -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="เมนูหลัก">
+        <a href="#about" data-i18n="nav.about" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ประวัติ</a>
+        <a href="#innovations" data-i18n="nav.innovations" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">นวัตกรรม &amp; ผลงาน</a>
+        <a href="#experience" data-i18n="nav.experience" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ประสบการณ์</a>
+        <a href="#certificates" data-i18n="nav.certificates" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">เกียรติบัตร</a>
+        <a href="#contact" data-i18n="nav.contact" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:bg-blue-50/80 dark:hover:bg-slate-800/70 transition">ติดต่อ</a>
       </nav>
 
       <!-- Action Buttons -->
@@ -96,40 +94,43 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
+    <!-- Mobile Drawer Menu (5 Matching Items) -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-4 py-3 space-y-1">
-      <a href="#about" data-i18n="nav.about" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประวัติและเป้าหมาย</a>
-      <a href="#innovations" data-i18n="nav.innovations" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">นวัตกรรมและทรัพย์สินทางปัญญา</a>
-      <a href="#publication" data-i18n="nav.publication" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ผลงานตีพิมพ์ WESR &amp; SRRT</a>
-      <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประสบการณ์ทำงาน &amp; การศึกษา</a>
-      <a href="#activities" data-i18n="nav.activities" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">กิจกรรมเด่นและภาวะผู้นำ</a>
-      <a href="#certificates" data-i18n="nav.certificates" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">คลังเกียรติบัตรและคุณวุฒิ</a>
-      <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ข้อมูลติดต่อ &amp; QR Code</a>
+      <a href="#about" data-i18n="nav.about" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประวัติ</a>
+      <a href="#innovations" data-i18n="nav.innovations" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">นวัตกรรม &amp; ผลงาน</a>
+      <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ประสบการณ์</a>
+      <a href="#certificates" data-i18n="nav.certificates" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">เกียรติบัตร</a>
+      <a href="#contact" data-i18n="nav.contact" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium hover:bg-blue-50 dark:hover:bg-slate-800">ติดต่อ</a>
     </div>
   </header>
 
-  <!-- ===================== MAIN CONTENT ===================== -->
+  <!-- ===================== MAIN CONTENT (WITH STATIC HTML SEO FALLBACK) ===================== -->
   <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-20">
 
     <!-- 1. EXECUTIVE HERO SECTION + BENTO HIGHLIGHTS -->
     <section id="about" class="space-y-6 animate-fade-up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Left: Profile Portrait Card + Quick Info -->
+        <!-- Left: Profile Portrait Card + Public Info (No Phone / No LINE ID) -->
         <div class="lg:col-span-4 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 shadow-sm flex flex-col justify-between gap-5">
-          <div id="profile-photo-container" class="relative w-full aspect-[4/4.6] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-blue-200/80 dark:border-slate-700 shadow-inner"></div>
-          <div id="personal-info-list" class="space-y-2.5 text-xs sm:text-sm border-t border-slate-200/80 dark:border-slate-800 pt-4"></div>
+          <div id="profile-photo-container" class="relative w-full aspect-[4/4.6] max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-blue-200/80 dark:border-slate-700 shadow-inner">
+            <img src="assets/profile.jpg" alt="นายณัฐสิทธิ์ ศรีรักษ์" class="w-full h-full object-cover object-top" />
+          </div>
+          <div id="personal-info-list" class="space-y-2.5 text-xs sm:text-sm border-t border-slate-200/80 dark:border-slate-800 pt-4">
+            <div><span class="text-slate-500">ที่อยู่ปัจจุบัน:</span> <span class="font-medium">อ.โนนศิลา จ.ขอนแก่น</span></div>
+            <div><span class="text-slate-500">ใบอนุญาตประกอบวิชาชีพ:</span> <span class="font-medium">สธช. 355xx (ฉบับจริงพร้อมแสดง)</span></div>
+          </div>
         </div>
 
-        <!-- Right: Executive Blue Hero Card -->
-        <div class="lg:col-span-8 rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-800 executive-hero text-white p-6 sm:p-9 shadow-xl flex flex-col justify-between gap-6 relative overflow-hidden">
+        <!-- Right: Executive Blue Hero Card (1 Clear Primary CTA + Secondary Outline/Ghost) -->
+        <div class="lg:col-span-8 rounded-3xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 executive-hero text-white p-6 sm:p-9 shadow-xl flex flex-col justify-between gap-6 relative overflow-hidden">
           <div class="space-y-4 relative z-10">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-100 border border-blue-400/30">
-                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-                <span data-i18n="hero.licensePrefix">ใบอนุญาตประกอบวิชาชีพ</span> <span id="hero-license-no">สธช. 35502</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white border border-white/25">
+                <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+                <span data-i18n="hero.licensePrefix">ใบอนุญาตประกอบวิชาชีพการสาธารณสุขชุมชน</span> (<span id="hero-license-no">สธช. 355xx</span>)
               </span>
-              <span data-i18n="hero.gradBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 border border-white/20">
-                กำลังศึกษา ป.โท (ส.ม.)
+              <span data-i18n="hero.gradBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-50 border border-white/20">
+                นักศึกษาปริญญาโท สาขาสาธารณสุขศาสตร์ (ส.ม.)
               </span>
             </div>
 
@@ -137,57 +138,97 @@
               <h1 id="hero-name-th" class="hero-title font-bold tracking-tight text-white">
                 นายณัฐสิทธิ์ ศรีรักษ์
               </h1>
-              <p id="hero-name-en" class="text-sm sm:text-base font-semibold tracking-wider text-sky-300 mt-1">
+              <p id="hero-name-en" class="text-sm sm:text-base font-semibold tracking-wider text-sky-200 mt-1">
                 NADTASIT SRIRAK
               </p>
-              <p id="hero-subtitle" class="text-sm sm:text-base text-blue-100/90 mt-2">
-                นักวิชาการสาธารณสุข • โรงพยาบาลโนนศิลา จังหวัดขอนแก่น
+              <p id="hero-subtitle" class="text-sm sm:text-base text-blue-50/95 mt-2">
+                นักวิชาการสาธารณสุข • กลุ่มงานบริการด้านปฐมภูมิและองค์รวม • โรงพยาบาลโนนศิลา จังหวัดขอนแก่น
               </p>
             </div>
 
-            <div class="pt-3 border-t border-white/15">
-              <div data-i18n="hero.objectiveLabel" class="text-xs font-semibold uppercase tracking-wider text-sky-300 mb-1.5">เป้าหมายทางอาชีพ</div>
-              <p id="hero-objective" class="text-sm sm:text-[15px] leading-relaxed text-blue-50/90"></p>
+            <div class="pt-3 border-t border-white/20">
+              <div data-i18n="hero.objectiveLabel" class="text-xs font-semibold uppercase tracking-wider text-sky-200 mb-1.5">เป้าหมายทางอาชีพ</div>
+              <p id="hero-objective" class="text-sm sm:text-[15px] leading-relaxed text-white/95">
+                มุ่งมั่นพัฒนางานสาธารณสุขเชิงรุกและยกระดับคุณภาพระบบบริการสุขภาพ ด้วยการบูรณาการองค์ความรู้ทางวิชาชีพสาธารณสุขชุมชน ประสบการณ์ปฏิบัติงานภาคสนามในหน่วยสอบสวนโรคเคลื่อนที่เร็ว (SRRT) เข้ากับเทคโนโลยีดิจิทัลและปัญญาประดิษฐ์ (AI) เพื่อสร้างสรรค์นวัตกรรมที่ช่วยเพิ่มความแม่นยำในการเฝ้าระวังโรค ลดภาระงานบุคลากร และส่งมอบการดูแลสุขภาพที่ยั่งยืนแก่ประชาชน
+              </p>
             </div>
           </div>
 
-          <!-- CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-2 relative z-10 no-print">
-            <button onclick="openLiveDemo('smart-mra')" type="button"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-sm font-semibold shadow-md transition">
-              <i data-lucide="play-circle" class="w-4 h-4"></i>
-              <span data-i18n="hero.ctaDemo">ทดลองใช้งาน (3 ระบบดิจิทัล)</span>
-            </button>
+          <!-- CTA Buttons: 1 Primary CTA + 2 Secondary Outline/Ghost -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 relative z-10">
             <a href="#innovations"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-medium transition">
-              <i data-lucide="sparkles" class="w-4 h-4 text-sky-300"></i>
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 rounded-xl bg-white text-blue-900 hover:bg-blue-50 text-sm font-bold shadow-lg transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
               <span data-i18n="hero.ctaInno">ชม 4 นวัตกรรมเด่น</span>
             </a>
-            <button onclick="window.print()" type="button"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-blue-100 text-sm font-medium transition">
-              <i data-lucide="file-down" class="w-4 h-4 text-sky-300"></i>
-              <span data-i18n="hero.ctaCv">ดาวน์โหลดประวัติย่อ (PDF)</span>
+            <button onclick="openLiveDemo('smart-mra')" type="button"
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white text-sm font-semibold transition">
+              <i data-lucide="play-circle" class="w-4 h-4 text-sky-200"></i>
+              <span data-i18n="hero.ctaDemo">ทดลองใช้งาน 3 ระบบ</span>
             </button>
+            <a href="#contact"
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-blue-100 hover:bg-white/10 text-sm font-medium transition">
+              <i data-lucide="mail" class="w-4 h-4 text-sky-200"></i>
+              <span data-i18n="hero.ctaContact">ติดต่อทางอีเมล</span>
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Bento Key Metrics -->
-      <div id="highlights-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      <!-- Bento Key Metrics (Static Fallback + Dynamic Render) -->
+      <div id="highlights-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bento-card rounded-2xl border border-amber-200/80 bg-white/90 p-4 sm:p-5 shadow-sm">
+          <div class="text-xl sm:text-2xl font-extrabold text-amber-600">27248</div>
+          <div class="text-xs sm:text-sm font-bold mt-1">อนุสิทธิบัตรสิ่งประดิษฐ์</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-0.5">อุปกรณ์ดามกระดูกแบบชั่วคราว</div>
+        </div>
+        <div class="bento-card rounded-2xl border border-blue-200/80 bg-white/90 p-4 sm:p-5 shadow-sm">
+          <div class="text-xl sm:text-2xl font-extrabold text-blue-700">2 ระบบ</div>
+          <div class="text-xs sm:text-sm font-bold mt-1">ลิขสิทธิ์ซอฟต์แวร์ (DIP)</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-0.5">Smart MRA &amp; Smart HI CI Alert</div>
+        </div>
+        <div class="bento-card rounded-2xl border border-sky-200/80 bg-white/90 p-4 sm:p-5 shadow-sm">
+          <div class="text-xl sm:text-2xl font-extrabold text-sky-600">WESR</div>
+          <div class="text-xs sm:text-sm font-bold mt-1">ผลงานตีพิมพ์ระดับชาติ</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-0.5">กองระบาดวิทยา กรมควบคุมโรค (พ.ย. 69)</div>
+        </div>
+        <div class="bento-card rounded-2xl border border-emerald-200/80 bg-white/90 p-4 sm:p-5 shadow-sm">
+          <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">75 โรค</div>
+          <div class="text-xs sm:text-sm font-bold mt-1">นวัตกรรม AI คัดกรองโรค</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 mt-0.5">Epi-Triage Alert (Web + LINE + AI)</div>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. INNOVATION & IP SHOWCASE -->
+    <!-- 2. INNOVATION & IP SHOWCASE (STATIC SEO FALLBACK + DYNAMIC RENDER) -->
     <section id="innovations" class="space-y-6">
       <div>
         <span data-i18n="sections.innoEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">Innovation &amp; Intellectual Property</span>
         <h2 data-i18n="sections.innoTitle" class="section-title font-bold text-slate-900 dark:text-white mt-1">
-          ผลงานนวัตกรรมเด่นและทรัพย์สินทางปัญญา
+          นวัตกรรมดิจิทัลและทรัพย์สินทางปัญญา
         </h2>
         <p data-i18n="sections.innoDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          คลิกที่แต่ละผลงานเพื่อดูรายละเอียดเชิงลึก หรือกดปุ่ม Live Demo เพื่อทดลองใช้งานระบบจริง
+          บูรณาการองค์ความรู้สาธารณสุขเข้ากับเทคโนโลยีดิจิทัลและ AI เพื่อยกระดับคุณภาพบริการและเฝ้าระวังโรคเชิงรุก
         </p>
       </div>
-      <div id="innovations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="innovations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 space-y-2">
+          <h3 class="text-lg font-bold">โปรแกรม Smart MRA (ลิขสิทธิ์เลขที่ ว1.014305)</h3>
+          <p class="text-sm text-slate-600">ระบบจำลองและตรวจสอบคุณภาพการบันทึกเวชระเบียนตามคู่มือ สปสช. แบบ Zero-PII PDPA 100%</p>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 space-y-2">
+          <h3 class="text-lg font-bold">โปรแกรม Smart HI CI Alert (ลิขสิทธิ์เลขที่ ว1.014001)</h3>
+          <p class="text-sm text-slate-600">ระบบเฝ้าระวังดัชนีลูกน้ำยุงลาย พยากรณ์ความเสี่ยงล่วงหน้า 4 สัปดาห์ และแจ้งเตือนผ่าน LINE หมอพร้อม ครอบคลุม 46 หมู่บ้าน</p>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 space-y-2">
+          <h3 class="text-lg font-bold">ระบบ Epi-Triage Alert (AI)</h3>
+          <p class="text-sm text-slate-600">ระบบคัดกรองและประเมินเกณฑ์สอบสวนโรค 75 โรคติดต่อสำคัญด้วย AI พร้อมปิดบัง HN ตาม PDPA และแจ้งเตือนทีม SRRT</p>
+        </article>
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 space-y-2">
+          <h3 class="text-lg font-bold">อุปกรณ์ดามกระดูกแบบชั่วคราว (อนุสิทธิบัตร เลขที่ 27248)</h3>
+          <p class="text-sm text-slate-600">นวัตกรรมสิ่งประดิษฐ์ทางการแพทย์ฉุกเฉิน เลขที่คำขอ 2403001771 ยื่นจด 14 มิ.ย. 2567 ออกให้ 27 ม.ค. 2569</p>
+        </article>
+      </div>
     </section>
 
     <!-- 3. PUBLICATION (WESR) & SRRT FIELDWORK -->
@@ -195,19 +236,25 @@
       <div>
         <span data-i18n="sections.pubEyebrow" class="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">Academic &amp; Field Operations</span>
         <h2 data-i18n="sections.pubTitle" class="section-title font-bold text-slate-900 dark:text-white mt-1">
-          ผลงานตีพิมพ์ทางวิชาการและภารกิจเชิงรุกในพื้นที่
+          ผลงานวิชาการ (WESR) และปฏิบัติการสอบสวนโรคเคลื่อนที่เร็ว (SRRT)
         </h2>
       </div>
 
       <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/85 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 space-y-4">
-            <span id="pub-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-600/20"></span>
-            <h3 id="pub-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
-            <p id="pub-journal" class="text-sm font-medium text-blue-700 dark:text-blue-400"></p>
+            <span id="pub-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-600/10 text-blue-700 dark:text-blue-300 border border-blue-600/20">ตอบรับตีพิมพ์ระดับชาติ • WESR (พ.ย. 2569)</span>
+            <h3 id="pub-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+              “การสอบสวนอุบัติเหตุหมู่: กรณีรถตู้โดยสารชนท้ายรถบรรทุกพ่วง ถนนมิตรภาพ อำเภอโนนศิลา จังหวัดขอนแก่น วันที่ 12 กันยายน 2569”
+            </h3>
+            <p id="pub-journal" class="text-sm font-medium text-blue-700 dark:text-blue-400">
+              รายงานการเฝ้าระวังทางระบาดวิทยาประจำสัปดาห์ (WESR) — กองระบาดวิทยา กรมควบคุมโรค
+            </p>
             <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800">
               <div data-i18n="sections.fieldworkLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">ปฏิบัติการทีม SRRT &amp; อนามัยสิ่งแวดล้อม</div>
-              <p id="pub-fieldwork" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+              <p id="pub-fieldwork" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                ปฏิบัติภารกิจทีมเฝ้าระวังสอบสวนเคลื่อนที่เร็ว (SRRT) ลงพื้นที่สอบสวนอุบัติเหตุหมู่ โรคสครับไทฟัส ไข้ไทฟอยด์ รวมถึงประเมินมาตรฐานอนามัยสิ่งแวดล้อม การจัดการมูลฝอยในสถานบริการ และขับเคลื่อนงานส่งเสริมสุขภาพวัยทำงานร่วมกับเครือข่าย อสม.
+              </p>
             </div>
           </div>
           <div id="fieldwork-photos" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
@@ -230,7 +277,16 @@
             <i data-lucide="briefcase" class="w-5 h-5 text-blue-700 dark:text-blue-400"></i>
             <span data-i18n="sections.expTitle">ประสบการณ์การทำงาน</span>
           </h3>
-          <div id="experience-list" class="space-y-4"></div>
+          <div id="experience-list" class="space-y-4">
+            <div class="rounded-2xl border border-blue-200 bg-white p-5">
+              <h4 class="font-bold">นักวิชาการสาธารณสุข — โรงพยาบาลโนนศิลา จังหวัดขอนแก่น (สิงหาคม 2569 – ปัจจุบัน)</h4>
+              <p class="text-sm text-slate-600 mt-1">กลุ่มงานบริการด้านปฐมภูมิและองค์รวม: งานสารสนเทศ HOSxP, อนามัยสิ่งแวดล้อม/อาชีวอนามัย, ทีมระบาดวิทยา SRRT และส่งเสริมสุขภาพ</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h4 class="font-bold">นักวิชาการสาธารณสุข — สำนักงานสาธารณสุขอำเภอพระสมุทรเจดีย์ จังหวัดสมุทรปราการ (เมษายน – กรกฎาคม 2569)</h4>
+              <p class="text-sm text-slate-600 mt-1">กลุ่มงานควบคุมโรคติดต่อ คุ้มครองผู้บริโภค และสุขภาพภาคประชาชน</p>
+            </div>
+          </div>
         </div>
 
         <div class="lg:col-span-5 space-y-4">
@@ -238,7 +294,16 @@
             <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-600 dark:text-sky-400"></i>
             <span data-i18n="sections.eduTitle">ประวัติการศึกษา</span>
           </h3>
-          <div id="education-list" class="space-y-3"></div>
+          <div id="education-list" class="space-y-3">
+            <div class="rounded-2xl border border-sky-200 bg-white p-4">
+              <h4 class="font-bold text-sm">ปริญญาโท (กำลังศึกษา) — สาธารณสุขศาสตรมหาบัณฑิต (ส.ม.)</h4>
+              <p class="text-xs text-slate-600">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น (2569 – ปัจจุบัน)</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <h4 class="font-bold text-sm">ปริญญาตรี — สาธารณสุขศาสตรบัณฑิต (ส.บ.) สาธารณสุขชุมชน</h4>
+              <p class="text-xs text-slate-600">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น (GPAX 3.17)</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -247,7 +312,10 @@
           <i data-lucide="layers" class="w-5 h-5 text-blue-700 dark:text-blue-400"></i>
           <span data-i18n="sections.skillsTitle">ทักษะและความสามารถพิเศษ</span>
         </h3>
-        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-blue-200 bg-white p-4 text-sm"><b>สารสนเทศ รพ. เวชระเบียน &amp; สถิติสุขภาพ:</b> HOSxP, JHCIS, MyPCU, ร.ง. 506, MRA (สปสช.), Stata, Looker Studio</div>
+          <div class="rounded-2xl border border-sky-200 bg-white p-4 text-sm"><b>AI &amp; การพัฒนาระบบดิจิทัลสาธารณสุข:</b> AI Web App, Dashboard, LINE OA Automation, PDPA Zero-PII, Cybersecurity (สกมช.)</div>
+        </div>
       </div>
     </section>
 
@@ -259,13 +327,13 @@
           กิจกรรมเด่น การฝึกปฏิบัติงาน และภาวะผู้นำ
         </h2>
         <p data-i18n="sections.actDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-          ประมวลภาพการนำเสนอนวัตกรรม การฝึกปฏิบัติงานในโรงพยาบาล โครงการพัฒนาทักษะ และกิจกรรมจิตอาสา (คลิกที่ภาพเพื่อขยายเต็มจอ)
+          ประมวลภาพการนำเสนอนวัตกรรม การฝึกปฏิบัติงานในโรงพยาบาล โครงการพัฒนาทักษะ และกิจกรรมจิตอาสา
         </p>
       </div>
       <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- 6. CERTIFICATES & CREDENTIALS GALLERY -->
+    <!-- 6. CERTIFICATES & CREDENTIALS GALLERY (WITH WATERMARK PROTECTION) -->
     <section id="certificates" class="space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -274,7 +342,7 @@
             คลังเกียรติบัตร คุณวุฒิ และอนุสิทธิบัตร
           </h2>
           <p data-i18n="sections.certDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            เลือกกรองตามหมวดหมู่ หรือคลิกที่ใบเกียรติบัตรเพื่อขยายดูรายละเอียดเต็มจอ
+            รวบรวมใบอนุญาตประกอบวิชาชีพ คุณวุฒิ อนุสิทธิบัตร และประกาศนียบัตรการอบรมเฉพาะทาง
           </p>
         </div>
         <div id="cert-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -289,64 +357,50 @@
         </h3>
         <ul id="additional-trainings-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
         <p data-i18n="sections.certFootnote" class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 italic">
-          * หมายเหตุ: เอกสาร ใบอนุญาต และเกียรติบัตรฉบับจริงพร้อมแสดงประกอบการพิจารณา
+          * หมายเหตุ: เลขใบอนุญาตประกอบวิชาชีพฉบับเต็มและเอกสารฉบับจริงพร้อมแสดงประกอบการพิจารณา
         </p>
       </div>
     </section>
 
-    <!-- 7. CONTACT & QR CODE CARD -->
+    <!-- 7. CONTACT (EMAIL ONLY — PDPA SAFE) & QR CODE CARD -->
     <section id="contact" class="space-y-6">
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-800 executive-hero text-white p-6 sm:p-10 shadow-xl overflow-hidden relative">
+      <div class="rounded-3xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-600 executive-hero text-white p-6 sm:p-10 shadow-xl overflow-hidden relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           <div class="lg:col-span-8 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-sky-200 text-xs font-semibold border border-blue-400/30">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold border border-white/25">
               <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
-              <span data-i18n="sections.contactBadge">พร้อมปฏิบัติงานและร่วมพัฒนานวัตกรรมสาธารณสุข</span>
+              <span data-i18n="sections.contactBadge">มุ่งมั่นพัฒนาระบบบริการสุขภาพและงานสาธารณสุขเชิงรุกอย่างยั่งยืน</span>
             </div>
 
-            <blockquote id="footer-motto" class="text-lg sm:text-2xl font-bold leading-snug text-white"></blockquote>
+            <blockquote id="footer-motto" class="text-lg sm:text-2xl font-bold leading-snug text-white">
+              “ประโยชน์ของเพื่อนมนุษย์เป็นกิจที่หนึ่ง” — พระราชปณิธานสมเด็จพระบรมราชชนก
+            </blockquote>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <button id="copy-phone-btn" type="button"
-                class="flex items-center gap-3 min-h-[56px] p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition">
-                <div class="w-9 h-9 rounded-xl bg-blue-500/30 flex items-center justify-center shrink-0">
-                  <i data-lucide="phone" class="w-4 h-4 text-sky-300"></i>
-                </div>
-                <div class="min-w-0">
-                  <div data-i18n="sections.copyPhoneLabel" class="text-[11px] text-blue-200">โทรศัพท์ (คลิกคัดลอก)</div>
-                  <div id="contact-phone" class="text-sm font-semibold truncate">094-961-8452</div>
-                </div>
-              </button>
-
-              <button id="copy-line-btn" type="button"
-                class="flex items-center gap-3 min-h-[56px] p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/30 flex items-center justify-center shrink-0">
-                  <i data-lucide="message-circle" class="w-4 h-4 text-sky-200"></i>
-                </div>
-                <div class="min-w-0">
-                  <div data-i18n="sections.copyLineLabel" class="text-[11px] text-blue-200">LINE ID (คลิกคัดลอก)</div>
-                  <div id="contact-line" class="text-sm font-semibold truncate">nadtasit2546</div>
-                </div>
-              </button>
-
+            <div class="flex flex-wrap items-center gap-3 pt-2">
               <button id="copy-email-btn" type="button"
-                class="flex items-center gap-3 min-h-[56px] p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-left transition">
-                <div class="w-9 h-9 rounded-xl bg-indigo-500/30 flex items-center justify-center shrink-0">
-                  <i data-lucide="mail" class="w-4 h-4 text-indigo-200"></i>
+                class="flex items-center gap-3 min-h-[56px] px-5 py-3 rounded-2xl bg-white text-blue-950 hover:bg-blue-50 shadow-md text-left transition">
+                <div class="w-9 h-9 rounded-xl bg-blue-600/15 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4 text-blue-700"></i>
                 </div>
                 <div class="min-w-0">
-                  <div data-i18n="sections.copyEmailLabel" class="text-[11px] text-blue-200">อีเมล (คลิกคัดลอก)</div>
-                  <div id="contact-email" class="text-sm font-semibold truncate">mr.nadtasit01@gmail.com</div>
+                  <div data-i18n="sections.copyEmailLabel" class="text-[11px] text-slate-500 font-semibold">ติดต่อทางอีเมล (คลิกคัดลอก)</div>
+                  <div id="contact-email" class="text-sm font-bold truncate">mr.nadtasit01@gmail.com</div>
                 </div>
               </button>
+
+              <a id="mailto-link" href="mailto:mr.nadtasit01@gmail.com"
+                class="inline-flex items-center gap-2 min-h-[56px] px-5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>ส่งอีเมลโดยตรง</span>
+              </a>
             </div>
           </div>
 
           <div class="lg:col-span-4 flex flex-col items-center justify-center">
             <div class="bg-white text-slate-900 rounded-2xl p-4 shadow-md w-full max-w-[210px] text-center space-y-2.5">
               <div id="qr-container" class="w-36 h-36 mx-auto rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden"></div>
-              <div data-i18n="sections.qrTitle" class="text-xs font-semibold text-slate-800">สแกนดูแฟ้มผลงานออนไลน์</div>
-              <div data-i18n="sections.qrSub" class="text-[11px] text-slate-500">อัปเดตลิงก์อัตโนมัติเมื่อขึ้น GitHub Pages</div>
+              <div data-i18n="sections.qrTitle" class="text-xs font-semibold text-slate-800">แฟ้มสะสมผลงานออนไลน์</div>
+              <div data-i18n="sections.qrSub" class="text-[11px] text-slate-500">สแกนเพื่อเปิดแฟ้มผลงานบนมือถือ</div>
             </div>
           </div>
         </div>
@@ -354,16 +408,10 @@
     </section>
   </main>
 
-  <!-- ===================== FOOTER WITH DISCREET LOCK ICON ===================== -->
+  <!-- ===================== CLEAN PUBLIC FOOTER ===================== -->
   <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-xs text-slate-500 dark:text-slate-400">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2">
-      <div class="flex items-center gap-2 text-center sm:text-left">
-        <span data-i18n="sections.footerLeft" class="font-medium">© 2569 นายณัฐสิทธิ์ ศรีรักษ์ (NADTASIT SRIRAK) — นักวิชาการสาธารณสุข</span>
-        <button id="open-private-cms-btn" type="button" onclick="openPrivateAccess()" aria-label="ผู้ดูแลระบบ" title="ผู้ดูแลระบบ"
-          class="no-print inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400/60 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div data-i18n="sections.footerLeft" class="font-medium">© 2569 นายณัฐสิทธิ์ ศรีรักษ์ (NADTASIT SRIRAK) — นักวิชาการสาธารณสุข</div>
       <div data-i18n="sections.footerRight" class="empty:hidden"></div>
     </div>
   </footer>
@@ -385,7 +433,7 @@
     </div>
   </div>
 
-  <!-- ===================== LIGHTBOX MODAL ===================== -->
+  <!-- ===================== LIGHTBOX MODAL (WITH WATERMARK FOR DOCUMENTS) ===================== -->
   <div id="cert-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true">
     <div class="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-3xl border border-slate-700 bg-slate-900 text-white shadow-2xl">
       <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800">
@@ -416,7 +464,7 @@
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse shrink-0"></span>
             <h3 id="demo-modal-heading" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
-              Interactive Live Demo — ทดลองใช้งานระบบจริง
+              Interactive Live Demo — ทดลองใช้งาน 3 ระบบจริง
             </h3>
           </div>
           <button id="close-live-demo" type="button" aria-label="ปิดหน้าต่าง Live Demo"
@@ -445,87 +493,86 @@
     </div>
   </div>
 
-  <!-- ===================== 2FA AUTH MODAL (GOOGLE AUTHENTICATOR) ===================== -->
-  <div id="auth-modal" style="display:none" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
-    <div class="relative w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl">
-      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-900 to-blue-900 text-white">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
-          <h3 id="auth-modal-title" class="text-base font-bold">ยืนยันตัวตน 2 ชั้น (ส่วนตัว)</h3>
-        </div>
-        <button id="close-auth-modal" type="button" aria-label="ปิดหน้าต่าง"
-          class="min-w-[40px] min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="auth-modal-body" class="p-6"></div>
-    </div>
-  </div>
-
-  <!-- ===================== ADMIN CMS MODAL ===================== -->
-  <div id="cms-modal" style="display:none" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
-    <div class="relative w-full max-w-5xl max-h-[94dvh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
-      <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-sky-300"></i>
-          <div>
-            <h3 class="text-base sm:text-lg font-bold leading-tight">ระบบจัดการข้อมูลส่วนตัว (Admin CMS)</h3>
-            <p class="text-[11px] text-blue-200">แก้ไขข้อความ เปลี่ยน/เพิ่มรูปภาพ เพิ่ม/ลบรายการ และเผยแพร่ขึ้น GitHub Pages ทันที</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="cms-lang-btn" type="button" onclick="toggleCmsLang()"
-            class="min-h-[40px] px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white border border-white/20 transition">
-            กำลังแก้: ภาษาไทย (TH)
-          </button>
-          <button id="close-cms-modal" type="button" aria-label="ปิด Admin CMS"
-            class="min-w-[40px] min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- CMS Navigation Tabs -->
-      <div id="cms-tabs" class="px-4 sm:px-6 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0"></div>
-
-      <!-- CMS Scrollable Form Body -->
-      <div id="cms-body" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5"></div>
-
-      <!-- CMS Footer Actions -->
-      <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div id="cms-status-text" class="text-xs text-slate-500 dark:text-slate-400">พร้อมบันทึกการเปลี่ยนแปลง</div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="cmsApplyPreview()"
-            class="min-h-[42px] px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-600 transition">
-            บันทึกดูตัวอย่าง
-          </button>
-          <button type="button" onclick="cmsExportDataJs()"
-            class="min-h-[42px] px-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/60 text-xs sm:text-sm font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition">
-            ดาวน์โหลด data.js
-          </button>
-          <button id="cms-publish-btn" type="button" onclick="cmsPublishToGitHub()"
-            class="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-            <span>บันทึก &amp; เผยแพร่ขึ้น GitHub</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== DEDICATED 1-2 PAGE A4 CV PRINT SHEET ===================== -->
-  <div id="print-cv-sheet" aria-hidden="true"></div>
-
   <!-- ===================== TOAST NOTIFICATION ===================== -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 pointer-events-none translate-y-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg">
     คัดลอกเรียบร้อยแล้ว
   </div>
 
-  <!-- Dynamic Cache-Busting for data.js (Always fetches latest CMS updates) -->
+  <!-- ===================== VISITOR ACCESS LOG (PDPA-SAFE, NON-BLOCKING) ===================== -->
+  <script>
+    (function () {
+      // <!-- TODO: วาง Web App URL จาก Google Apps Script (log-backend/Code.gs) -->
+      const LOG_ENDPOINT_URL = '';
+
+      function isLocalOrAdmin() {
+        const host = window.location.hostname || '';
+        const path = window.location.pathname || '';
+        return (
+          window.location.protocol === 'file:' ||
+          host === 'localhost' ||
+          host === '127.0.0.1' ||
+          path.toLowerCase().includes('admin.html')
+        );
+      }
+
+      function detectClientSummary() {
+        const ua = navigator.userAgent || '';
+        const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
+        let os = 'Other';
+        if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iOS/i.test(ua)) os = 'iOS';
+        else if (/Mac OS/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        let browser = 'Browser';
+        if (/Edg/i.test(ua)) browser = 'Edge';
+        else if (/Chrome/i.test(ua)) browser = 'Chrome';
+        else if (/Safari/i.test(ua)) browser = 'Safari';
+        else if (/Firefox/i.test(ua)) browser = 'Firefox';
+
+        return {
+          deviceType: isMobile ? 'Mobile' : 'Desktop',
+          osBrowser: os + ' / ' + browser,
+          screenSize: window.screen.width + 'x' + window.screen.height
+        };
+      }
+
+      window.trackPortfolioEvent = function (eventType, detail) {
+        if (!LOG_ENDPOINT_URL || isLocalOrAdmin()) return;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const sourceTag = params.get('ref') || params.get('utm_source') || 'direct';
+          const info = detectClientSummary();
+          const payload = {
+            eventType: detail ? eventType + ':' + detail : eventType,
+            sourceTag: sourceTag,
+            referrer: document.referrer || 'direct',
+            deviceType: info.deviceType,
+            osBrowser: info.osBrowser,
+            screenSize: info.screenSize,
+            pagePath: window.location.pathname
+          };
+          fetch(LOG_ENDPOINT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {});
+        } catch (_) {}
+      };
+
+      // Log first page_view once per browser session
+      if (!sessionStorage.getItem('nadtasit_pv_logged')) {
+        sessionStorage.setItem('nadtasit_pv_logged', '1');
+        window.trackPortfolioEvent('page_view');
+      }
+    })();
+  </script>
+
+  <!-- Public Scripts Only (No Admin CMS or Auth Code on Public Page) -->
   <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="app.js?v=20261202c"></script>
-  <script src="demos.js?v=20261202a"></script>
-  <script src="auth2fa.js?v=20261202a"></script>
-  <script src="cms.js?v=20261202a"></script>
+  <script src="app.js?v=20261202d"></script>
+  <script src="demos.js?v=20261202d"></script>
 </body>
 </html>

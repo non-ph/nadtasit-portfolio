@@ -20,8 +20,22 @@
     if (window.showPortfolioToast) window.showPortfolioToast(msg);
   }
 
+  function pdpaNoticeBanner(en) {
+    return `
+      <div class="mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-700/70 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2 leading-relaxed">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+        <span><strong>${en ? 'Simulation Notice:' : 'คำเตือน PDPA:'}</strong> ${
+          en
+            ? 'Client-side demonstration only. Do not enter real patient names, national IDs, or personal health data (PDPA).'
+            : 'ระบบจำลองเพื่อการสาธิตเท่านั้น ห้ามกรอกชื่อ-สกุล เลขบัตรประชาชน หรือข้อมูลจริงของผู้ป่วย (PDPA)'
+        }</span>
+      </div>
+    `;
+  }
+
   window.openLiveDemo = function (systemId) {
     activeSystem = systemId || 'smart-mra';
+    if (window.trackPortfolioEvent) window.trackPortfolioEvent('open_demo', activeSystem);
     const modal = document.getElementById('live-demo-modal');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -31,6 +45,7 @@
 
   window.switchLiveDemo = function (systemId) {
     activeSystem = systemId;
+    if (window.trackPortfolioEvent) window.trackPortfolioEvent('open_demo', activeSystem);
     renderActiveDemo();
   };
 
@@ -109,7 +124,7 @@
       const pct = full ? (sum / full) * 100 : 0;
       const passed = pct >= 80;
 
-      body.innerHTML = `
+      body.innerHTML = pdpaNoticeBanner(en) + `
         <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 shadow-inner">
           <!-- Simulated Smart MRA Header -->
           <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-blue-800 text-white px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -321,7 +336,7 @@
           ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-bold text-[11px]">เฝ้าระวัง</span>'
           : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-bold text-[11px]">เสี่ยงต่ำ / ปกติ</span>';
 
-      body.innerHTML = `
+      body.innerHTML = pdpaNoticeBanner(en) + `
         <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 shadow-inner">
           <!-- Real Smart HI CI Blue Top Bar -->
           <div class="bg-gradient-to-r from-blue-900 via-blue-700 to-blue-600 text-white px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
@@ -493,7 +508,7 @@
       const g = groups.find((x) => x.id === selectedId) || groups[0];
       const masked = maskHN(hnValue);
 
-      body.innerHTML = `
+      body.innerHTML = pdpaNoticeBanner(en) + `
         <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 shadow-inner">
           <!-- Exact Deep Teal Header of Epi-Triage Alert -->
           <div class="bg-[#0f5c54] text-white px-4 py-3.5 space-y-2.5">

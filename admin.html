@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin CMS &amp; PDF Builder — Nadtasit.PH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #f1f5fb;
+      color: #0f172a;
+      min-height: 100dvh;
+    }
+    input, select, textarea { font-size: 16px !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* A4 Live Preview Sheet */
+    .a4-preview-paper {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.15);
+    }
+
+    /* Vector Text A4 Print Layout */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.42 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #admin-app-shell {
+        display: block !important;
+      }
+      #pdf-print-root {
+        display: block !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .cv-banner {
+        background: linear-gradient(120deg, #1e3a8a 0%, #1d4ed8 70%, #0284c7 100%) !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .cv-chip {
+        background: #eff6ff !important;
+        color: #1e40af !important;
+        border: 1px solid #bfdbfe !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .cv-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .cv-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ===================== 1. GITHUB FINE-GRAINED PAT LOGIN GATE ===================== -->
+  <section id="pat-login-screen" class="no-print min-h-[100dvh] flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-800 to-sky-600 text-white font-bold flex items-center justify-center shadow">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Admin CMS &amp; PDF Builder</h1>
+          <p class="text-xs text-slate-500">ยืนยันตัวตนด้วย GitHub Fine-Grained PAT โดยตรง</p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed space-y-1">
+        <div><b>ความปลอดภัย:</b> ไม่มีการฝังรหัสผ่านหรือ Token ในโค้ด</div>
+        <div>Token จะถูกเก็บเฉพาะใน <b>sessionStorage / RAM</b> ของแท็บนี้เท่านั้น และล้างออกทันทีเมื่อกดออกจากระบบหรือปิดเบราว์เซอร์</div>
+      </div>
+
+      <form id="pat-login-form" class="space-y-4">
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Owner</label>
+            <input id="login-gh-owner" value="non-ph" required class="w-full min-h-[42px] px-2.5 rounded-xl border border-slate-300 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Repository</label>
+            <input id="login-gh-repo" value="nadtasit-portfolio" required class="w-full min-h-[42px] px-2.5 rounded-xl border border-slate-300 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Branch</label>
+            <input id="login-gh-branch" value="main" required class="w-full min-h-[42px] px-2.5 rounded-xl border border-slate-300 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label for="login-gh-token" class="block text-xs font-bold text-slate-700 mb-1">GitHub Fine-Grained Personal Access Token</label>
+          <input id="login-gh-token" type="password" required autocomplete="off" placeholder="github_pat_..."
+            class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 font-mono text-sm" />
+          <p class="text-[11px] text-slate-500 mt-1">
+            สิทธิ์ที่ต้องการ: Repository <code>nadtasit-portfolio</code> → <code>Contents: Read and write</code>
+          </p>
+        </div>
+
+        <div id="pat-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+
+        <button id="pat-login-btn" type="submit"
+          class="w-full min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>ตรวจสอบสิทธิ์กับ GitHub และเข้าสู่ระบบ</span>
+        </button>
+
+        <div class="text-center pt-1">
+          <a href="index.html" class="text-xs font-semibold text-slate-500 hover:text-blue-700">← กลับหน้าแฟ้มสะสมผลงานสาธารณะ</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 2. ADMIN WORKSPACE (SHOWN AFTER PAT VERIFICATION) ===================== -->
+  <div id="admin-app-shell" class="hidden min-h-[100dvh] flex flex-col">
+    <!-- Top Admin Toolbar -->
+    <header class="no-print sticky top-0 z-30 bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900 text-white px-4 sm:px-6 py-3.5 shadow-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-sm">NS</div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold leading-tight">Admin CMS &amp; Private PDF Builder</h1>
+            <div id="admin-repo-badge" class="text-[11px] text-sky-300 font-mono">Connected: non-ph/nadtasit-portfolio (main)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Shortcut to Google Sheet Access Log -->
+          <div class="inline-flex items-center rounded-xl bg-white/10 border border-white/20 overflow-hidden">
+            <a id="log-sheet-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-semibold text-white hover:bg-white/15 transition">
+              <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-emerald-300"></i>
+              <span>สถิติการเข้าชม (Sheet)</span>
+            </a>
+            <button type="button" onclick="cmsEditLogSheetUrl()" title="ตั้งค่าลิงก์ Google Sheet"
+              class="min-h-[40px] px-2.5 border-l border-white/20 text-sky-200 hover:bg-white/15 transition">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <button id="cms-lang-btn" type="button" onclick="toggleCmsLang()"
+            class="min-h-[40px] px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white border border-white/20 transition">
+            กำลังแก้: ภาษาไทย (TH)
+          </button>
+
+          <a href="index.html" target="_blank"
+            class="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/20 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>ดูหน้าเว็บจริง</span>
+          </a>
+
+          <button type="button" onclick="adminLogout()"
+            class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-sm transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>ออกจากระบบ / ล้าง Token</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <div id="cms-tabs" class="no-print sticky top-[64px] z-20 px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-white/95 backdrop-blur flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+    <!-- Main Workspace Body -->
+    <main id="cms-body" class="max-w-7xl w-full mx-auto p-4 sm:p-6 flex-1 space-y-5"></main>
+
+    <!-- Sticky Bottom Action Bar (Hidden in PDF Print Mode) -->
+    <footer id="cms-publish-bar" class="no-print sticky bottom-0 z-20 px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-white/95 backdrop-blur">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div id="cms-status-text" class="text-xs font-medium text-slate-600">พร้อมจัดการข้อมูล</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="cmsExportDataJs()"
+            class="min-h-[42px] px-4 rounded-xl border border-blue-200 bg-blue-50 text-xs sm:text-sm font-semibold text-blue-700 hover:bg-blue-100 transition">
+            ดาวน์โหลด data.js
+          </button>
+          <button id="cms-publish-btn" type="button" onclick="cmsPublishToGitHub()"
+            class="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>บันทึก &amp; เผยแพร่ขึ้น GitHub</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] opacity-0 pointer-events-none translate-y-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg transition-all"></div>
+
+  <!-- Load live data.js (fresh) + Admin CMS & PDF Builder Controller -->
+  <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
+  <script src="cms.js?v=20261202d"></script>
+</body>
+</html>

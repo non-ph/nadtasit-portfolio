@@ -232,66 +232,44 @@ textarea {
 }
 
 /* ==========================================================================
-   Dedicated 1-2 Page Compact Executive CV Layout for Print / Save PDF (A4)
+   Document Watermark Overlay & Basic Image Protection (PDPA / Anti-Misuse)
    ========================================================================== */
-#print-cv-sheet {
-  display: none;
+.protected-doc {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 10mm 12mm;
-  }
+.protected-doc img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
 
-  html,
-  body,
-  .bg-mesh {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: 9.5pt !important;
-    line-height: 1.42 !important;
-  }
+.doc-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
 
-  header,
-  main,
-  footer,
-  .no-print,
-  .aurora-bg,
-  #toast {
-    display: none !important;
-  }
+.doc-watermark span {
+  transform: rotate(-24deg);
+  font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(15, 23, 42, 0.16);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
 
-  #print-cv-sheet {
-    display: block !important;
-    width: 100% !important;
-    color: #0f172a !important;
-  }
-
-  .cv-banner {
-    background: linear-gradient(120deg, #1e3a8a 0%, #1d4ed8 70%, #0284c7 100%) !important;
-    color: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .cv-chip {
-    background: #eff6ff !important;
-    color: #1e40af !important;
-    border: 1px solid #bfdbfe !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .cv-avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .cv-page-break {
-    break-before: page;
-    page-break-before: always;
-  }
+.dark .doc-watermark span {
+  color: rgba(255, 255, 255, 0.20);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
