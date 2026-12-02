@@ -93,8 +93,8 @@
   };
 
   function updateLogSheetShortcut() {
-    // <!-- TODO: วางลิงก์ Google Sheet เก็บสถิติการเข้าชม หรือกดไอคอนฟันเฟืองเพื่อตั้งค่า -->
-    const saved = sessionStorage.getItem(LOG_SHEET_KEY) || '';
+    const defaultSheetUrl = 'https://docs.google.com/spreadsheets/d/1yCO6dCURk8_z6lfB2awETWoyPeqCiTMfqXSTggHFyLY/edit';
+    const saved = sessionStorage.getItem(LOG_SHEET_KEY) || defaultSheetUrl;
     const link = document.getElementById('log-sheet-link');
     if (!link) return;
     if (saved) {
