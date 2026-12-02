@@ -1605,7 +1605,7 @@
         setStatus(`กำลังอัปโหลดรูปภาพ (${i + 1}/${uploadKeys.length}): ${path}...`);
         await githubUpsertFile(path, pendingUploads[path].base64, `CMS: Upload image ${path}`);
       }
-      pendingUploads = {};
+      Object.keys(pendingUploads).forEach((k) => delete pendingUploads[k]);
 
       setStatus('กำลังบันทึก data.js ขึ้น GitHub Pages...');
       await githubUpsertFile('data.js', utf8ToBase64(dataJsSource), 'CMS: Update public portfolio data (PDPA-Safe)');
