@@ -102,6 +102,7 @@
     const m = document.getElementById('cms-modal');
     m.classList.remove('hidden');
     m.classList.add('flex');
+    m.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     renderCmsTabs();
     renderCmsBody();
@@ -112,6 +113,7 @@
     const m = document.getElementById('cms-modal');
     m.classList.add('hidden');
     m.classList.remove('flex');
+    m.style.display = 'none';
     document.body.style.overflow = '';
   }
 

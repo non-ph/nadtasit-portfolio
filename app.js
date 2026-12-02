@@ -196,6 +196,13 @@
               <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm">
                 #${item.number} • ${item.category}
               </span>
+              <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-sm shadow-sm ${
+                item.hasLiveDemo
+                  ? 'bg-emerald-600/90 text-white'
+                  : 'bg-amber-500/95 text-slate-950'
+              }">
+                ${item.hasLiveDemo ? (ui.sections.badgeLiveDemo || 'Live Demo') : (ui.sections.badgePatent || 'อนุสิทธิบัตร / นวัตกรรมสิ่งประดิษฐ์')}
+              </span>
             </div>
 
             <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">

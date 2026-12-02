@@ -113,6 +113,7 @@
     const m = document.getElementById('auth-modal');
     m.classList.add('hidden');
     m.classList.remove('flex');
+    m.style.display = 'none';
     document.body.style.overflow = '';
   }
 
@@ -122,6 +123,7 @@
     const m = document.getElementById('auth-modal');
     m.classList.remove('hidden');
     m.classList.add('flex');
+    m.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     if (window.lucide) lucide.createIcons();
   }

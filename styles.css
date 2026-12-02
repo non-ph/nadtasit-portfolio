@@ -230,3 +230,40 @@ textarea {
 #toast {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
+
+/* ==========================================================================
+   Clean A4 Print / Save CV (PDF) Layout for Review Committees
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body,
+  .bg-mesh {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+  }
+
+  .no-print,
+  .aurora-bg {
+    display: none !important;
+  }
+
+  .executive-hero {
+    background: #172554 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bento-card,
+  section,
+  article {
+    break-inside: avoid;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
