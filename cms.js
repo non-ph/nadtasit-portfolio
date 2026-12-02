@@ -173,10 +173,31 @@
       pendingUploads[repoPath] = { base64, dataUrl };
       targetPathSetter(repoPath);
       renderCmsBody();
-      setStatus(`เตรียมรูปภาพใหม่เรียบร้อย (${repoPath}) — กด "บันทึก & เผยแพร่ขึ้น GitHub" เพื่ออัปขึ้นเว็บจริง`);
+      setStatus(`เตรียมรูปภาพใหม่และซิงก์ทั้ง TH/EN เรียบร้อย (${repoPath}) — กด "บันทึก & เผยแพร่ขึ้น GitHub" เพื่ออัปขึ้นเว็บจริง`);
     } catch (err) {
       setStatus('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้: ' + err.message, true);
     }
+  };
+
+  // Auto-sync uploaded image/logo path to both TH and EN
+  window.cmsSetSyncedMedia = function (type, idx, subIdx, path) {
+    ['th', 'en'].forEach((l) => {
+      const ld = PORTFOLIO_DATA[l];
+      if (!ld) return;
+      if (type === 'inno' && ld.innovations?.[idx]?.images?.[subIdx]) {
+        ld.innovations[idx].images[subIdx].src = path;
+      } else if (type === 'field' && ld.publication?.fieldPhotos?.[idx]) {
+        ld.publication.fieldPhotos[idx].src = path;
+      } else if (type === 'expLogo' && ld.experience?.[idx]) {
+        ld.experience[idx].logo = path;
+      } else if (type === 'eduLogo' && ld.education?.[idx]?.logos?.[subIdx]) {
+        ld.education[idx].logos[subIdx].src = path;
+      } else if (type === 'activity' && ld.activities?.[idx]) {
+        ld.activities[idx].image = path;
+      } else if (type === 'cert' && ld.certificates?.[idx]) {
+        ld.certificates[idx].image = path;
+      }
+    });
   };
 
   function previewSrc(path) {
@@ -1119,7 +1140,7 @@
                         <input value="${escapeAttr(img.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].caption=this.value" placeholder="คำบรรยายภาพ" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
                       </div>
                       <input type="file" accept="image/*" data-prefix="inno-${idx}"
-                        onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].innovations[${idx}].images[${imgIdx}].src = p; })"
+                        onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('inno', ${idx}, ${imgIdx}, p))"
                         class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
                     </div>
                   `
@@ -1159,7 +1180,7 @@
                   <img src="${previewSrc(p.src)}" class="w-full h-28 rounded-lg object-contain bg-slate-100 border" />
                   <input value="${escapeAttr(p.caption)}" oninput="PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].caption=this.value" placeholder="คำบรรยายภาพ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
                   <input type="file" accept="image/*" data-prefix="field"
-                    onchange="cmsHandleImageUpload(this, (path) => { PORTFOLIO_DATA['${cmsLang}'].publication.fieldPhotos[${idx}].src = path; })"
+                    onchange="cmsHandleImageUpload(this, (path) => cmsSetSyncedMedia('field', ${idx}, 0, path))"
                     class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
                 </div>
               `
@@ -1200,10 +1221,10 @@
                   <div class="flex-1 min-w-[180px] space-y-1">
                     <div class="text-[11px] font-bold text-slate-600">โลโก้หน่วยงาน (${escapeAttr(exp.logo || 'ยังไม่ระบุ')})</div>
                     <input type="file" accept="image/*" data-prefix="logo-org"
-                      onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].logo = p; })"
+                      onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('expLogo', ${idx}, 0, p))"
                       class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
                   </div>
-                  ${exp.logo ? `<button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].logo=''; renderCmsBody()" class="text-xs text-rose-600 font-bold">ลบโลโก้</button>` : ''}
+                  ${exp.logo ? `<button type="button" onclick="cmsSetSyncedMedia('expLogo', ${idx}, 0, ''); renderCmsBody()" class="text-xs text-rose-600 font-bold">ลบโลโก้</button>` : ''}
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   ${fieldInput('ตำแหน่ง', exp.role, `PORTFOLIO_DATA['${cmsLang}'].experience[${idx}].role`)}
@@ -1281,7 +1302,7 @@
                           <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos.splice(${lIdx},1); renderCmsBody()" class="text-xs text-rose-600 font-bold shrink-0">ลบ</button>
                         </div>
                         <input type="file" accept="image/*" data-prefix="logo-edu"
-                          onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].education[${idx}].logos[${lIdx}].src = p; })"
+                          onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('eduLogo', ${idx}, ${lIdx}, p))"
                           class="text-[11px] w-full file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white" />
                       </div>
                     `
@@ -1362,7 +1383,7 @@
               </div>
               <img src="${previewSrc(act.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
               <input type="file" accept="image/*" data-prefix="activity"
-                onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].image = p; })"
+                onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('activity', ${idx}, 0, p))"
                 class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
               ${fieldInput('ชื่อกิจกรรม', act.title, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].title`)}
               ${fieldInput('หมวดหมู่กิจกรรม', act.category || '', `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].category`)}
@@ -1399,7 +1420,7 @@
                   </div>
                   <img src="${previewSrc(c.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
                   <input type="file" accept="image/*" data-prefix="cert"
-                    onchange="cmsHandleImageUpload(this, (p) => { PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].image = p; })"
+                    onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('cert', ${idx}, 0, p))"
                     class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
                   ${fieldInput('ชื่อเกียรติบัตร', c.title, `PORTFOLIO_DATA['${cmsLang}'].certificates[${idx}].title`)}
                   <div class="grid grid-cols-2 gap-2">
