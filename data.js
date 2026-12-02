@@ -441,21 +441,50 @@ const PORTFOLIO_DATA = {
         "degree": "ปริญญาโท (กำลังศึกษา) — สาธารณสุขศาสตรมหาบัณฑิต (ส.ม.)",
         "institution": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น",
         "detail": "มุ่งเน้นการวิจัยและพัฒนาระบบสาธารณสุขสมัยใหม่",
-        "current": true
+        "current": true,
+        "logos": [
+          {
+            "src": "assets/logo-pbri.png",
+            "alt": "สถาบันพระบรมราชชนก"
+          },
+          {
+            "src": "assets/logo-scphkk.png",
+            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+          }
+        ],
+        "theme": "blue"
       },
       {
         "period": "2565 – 2569",
         "degree": "ปริญญาตรี — สาธารณสุขศาสตรบัณฑิต (ส.บ.) สาขาวิชาสาธารณสุขชุมชน",
         "institution": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น (สถาบันพระบรมราชชนก)",
         "detail": "เกรดเฉลี่ยสะสม (GPAX): 3.17 • สำเร็จการศึกษา 24 กุมภาพันธ์ 2569",
-        "current": false
+        "current": false,
+        "logos": [
+          {
+            "src": "assets/logo-scphkk.png",
+            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+          },
+          {
+            "src": "assets/logo-pbri.png",
+            "alt": "สถาบันพระบรมราชชนก"
+          }
+        ],
+        "theme": "purple"
       },
       {
         "period": "2559 – 2565",
         "degree": "มัธยมศึกษาตอนต้น – ปลาย",
         "institution": "โรงเรียนวาปีปทุม จังหวัดมหาสารคาม",
         "detail": "",
-        "current": false
+        "current": false,
+        "logos": [
+          {
+            "src": "assets/logo-wapipathum.png",
+            "alt": "โรงเรียนวาปีปทุม จังหวัดมหาสารคาม"
+          }
+        ],
+        "theme": "green"
       }
     ],
     "skills": [
@@ -1219,21 +1248,50 @@ const PORTFOLIO_DATA = {
         "degree": "Master of Public Health (M.P.H.) — Candidate",
         "institution": "Sirindhorn College of Public Health, Khon Kaen",
         "detail": "Focusing on modern public health research and digital health systems",
-        "current": true
+        "current": true,
+        "logos": [
+          {
+            "src": "assets/logo-pbri.png",
+            "alt": "สถาบันพระบรมราชชนก"
+          },
+          {
+            "src": "assets/logo-scphkk.png",
+            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+          }
+        ],
+        "theme": "blue"
       },
       {
         "period": "2022 – 2026",
         "degree": "Bachelor of Public Health (B.P.H.) in Community Public Health",
         "institution": "Sirindhorn College of Public Health, Khon Kaen (PBRI)",
         "detail": "GPAX: 3.17 • Graduated 24 February 2026",
-        "current": false
+        "current": false,
+        "logos": [
+          {
+            "src": "assets/logo-scphkk.png",
+            "alt": "วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น"
+          },
+          {
+            "src": "assets/logo-pbri.png",
+            "alt": "สถาบันพระบรมราชชนก"
+          }
+        ],
+        "theme": "purple"
       },
       {
         "period": "2016 – 2021",
         "degree": "Secondary Education",
         "institution": "Wapi Pathum School, Maha Sarakham",
         "detail": "",
-        "current": false
+        "current": false,
+        "logos": [
+          {
+            "src": "assets/logo-wapipathum.png",
+            "alt": "โรงเรียนวาปีปทุม จังหวัดมหาสารคาม"
+          }
+        ],
+        "theme": "green"
       }
     ],
     "skills": [

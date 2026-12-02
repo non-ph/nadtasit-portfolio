@@ -274,14 +274,28 @@
 
     document.getElementById('fieldwork-photos').innerHTML = publication.fieldPhotos
       .map(
-        (p) => `
-        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
-          ${createSmartImageHTML({
-            src: p.src,
-            alt: p.caption,
-            icon: 'camera',
-            aspectClass: 'aspect-[16/9]'
-          })}
+        (p, idx) => `
+        <div class="group relative rounded-2xl overflow-hidden border border-blue-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-md hover:shadow-lg transition-all duration-300">
+          <div class="overflow-hidden">
+            ${createSmartImageHTML({
+              src: p.src,
+              alt: p.caption,
+              icon: 'camera',
+              aspectClass: 'aspect-[16/9]'
+            })}
+          </div>
+          ${
+            p.caption
+              ? `<div class="px-3.5 py-2.5 bg-gradient-to-r ${
+                  idx === 0
+                    ? 'from-blue-600/95 to-sky-600/95'
+                    : 'from-emerald-600/95 to-teal-600/95'
+                } text-white text-xs font-medium flex items-center gap-2">
+                  <i data-lucide="${idx === 0 ? 'file-text' : 'map-pin'}" class="w-3.5 h-3.5 shrink-0 opacity-90"></i>
+                  <span class="line-clamp-1">${p.caption}</span>
+                </div>`
+              : ''
+          }
         </div>
       `
       )
@@ -292,29 +306,57 @@
   function renderCareerAndSkills() {
     const { experience, education, skills, ui } = getData();
 
+    const expPalettes = [
+      {
+        topBar: 'from-blue-600 via-sky-500 to-indigo-600',
+        tint: 'from-blue-50/85 via-white to-sky-50/60 dark:from-blue-950/40 dark:via-slate-900/90 dark:to-sky-950/25',
+        border: 'border-blue-200/85 dark:border-blue-800/60',
+        iconBg: 'from-blue-600 to-indigo-600',
+        icon: 'hospital',
+        orgText: 'text-blue-700 dark:text-sky-400',
+        badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/40',
+        checkColor: 'text-blue-600 dark:text-sky-400'
+      },
+      {
+        topBar: 'from-teal-500 via-emerald-500 to-cyan-500',
+        tint: 'from-teal-50/80 via-white to-emerald-50/50 dark:from-teal-950/35 dark:via-slate-900/90 dark:to-emerald-950/20',
+        border: 'border-teal-200/85 dark:border-teal-800/60',
+        iconBg: 'from-teal-500 to-emerald-600',
+        icon: 'building-2',
+        orgText: 'text-teal-700 dark:text-teal-400',
+        badge: 'bg-teal-500/12 text-teal-800 dark:text-teal-300 border border-teal-400/35',
+        checkColor: 'text-teal-600 dark:text-teal-400'
+      }
+    ];
+
     document.getElementById('experience-list').innerHTML = experience
-      .map(
-        (exp) => `
-        <div class="bento-card overflow-hidden rounded-2xl border border-blue-200/70 dark:border-slate-800 bg-gradient-to-br from-white/95 to-blue-50/40 dark:from-slate-900/90 dark:to-blue-950/25 p-5 pl-6 shadow-sm space-y-3 print-border">
-          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${exp.current ? 'from-blue-600 via-sky-500 to-indigo-600' : 'from-slate-400 to-slate-500'}"></div>
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h4 class="font-bold text-slate-900 dark:text-white text-base">${exp.role}</h4>
-              <div class="text-sm font-semibold text-blue-700 dark:text-blue-400">${exp.organization}</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${exp.department}</div>
+      .map((exp, idx) => {
+        const st = expPalettes[exp.current ? 0 : Math.min(idx, expPalettes.length - 1)];
+        return `
+        <div class="bento-card relative overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all space-y-4 print-border">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${st.topBar}"></div>
+          <div class="flex flex-wrap items-start justify-between gap-3 pt-1">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${st.iconBg} text-white shadow-md flex items-center justify-center shrink-0">
+                <i data-lucide="${st.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <h4 class="font-extrabold text-slate-900 dark:text-white text-base leading-snug">${exp.role}</h4>
+                <div class="text-sm font-bold ${st.orgText} mt-0.5">${exp.organization}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${exp.department}</div>
+              </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
-              exp.current
-                ? 'bg-blue-600/12 text-blue-700 dark:text-blue-300 border border-blue-500/30'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-            }">${exp.period}</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shrink-0 ${st.badge}">
+              ${exp.current ? '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>' : '<i data-lucide="calendar" class="w-3 h-3"></i>'}
+              <span>${exp.period}</span>
+            </span>
           </div>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-2 border-t border-slate-200/70 dark:border-slate-800/80">
             ${exp.duties
               .map(
                 (d) => `
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-2"></span>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 ${st.checkColor} shrink-0 mt-0.5"></i>
                 <span>${d}</span>
               </li>
             `
@@ -322,55 +364,179 @@
               .join('')}
           </ul>
         </div>
-      `
-      )
+      `;
+      })
       .join('');
 
+    const eduThemes = {
+      blue: {
+        bar: 'from-sky-500 via-blue-600 to-amber-400',
+        tint: 'from-sky-50/90 via-white to-blue-50/70 dark:from-sky-950/40 dark:via-slate-900/90 dark:to-blue-950/30',
+        border: 'border-sky-200/90 dark:border-sky-800/60',
+        periodBadge: 'bg-blue-600/12 text-blue-700 dark:text-sky-300 border border-blue-400/30',
+        detailBg: 'bg-blue-50/90 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200 border-blue-200/80 dark:border-blue-800/60'
+      },
+      purple: {
+        bar: 'from-purple-600 via-violet-500 to-amber-400',
+        tint: 'from-purple-50/90 via-white to-amber-50/50 dark:from-purple-950/40 dark:via-slate-900/90 dark:to-amber-950/20',
+        border: 'border-purple-200/90 dark:border-purple-800/60',
+        periodBadge: 'bg-purple-600/12 text-purple-800 dark:text-purple-300 border border-purple-400/30',
+        detailBg: 'bg-gradient-to-r from-purple-50 to-amber-50 dark:from-purple-950/60 dark:to-amber-950/40 text-purple-900 dark:text-amber-200 border-purple-200/80 dark:border-purple-800/60'
+      },
+      green: {
+        bar: 'from-emerald-500 via-green-500 to-yellow-400',
+        tint: 'from-emerald-50/90 via-white to-yellow-50/50 dark:from-emerald-950/35 dark:via-slate-900/90 dark:to-yellow-950/20',
+        border: 'border-emerald-200/90 dark:border-emerald-800/60',
+        periodBadge: 'bg-emerald-600/12 text-emerald-800 dark:text-emerald-300 border border-emerald-400/30',
+        detailBg: 'bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border-emerald-200/80 dark:border-emerald-800/60'
+      }
+    };
+
+    function resolveEduLogosAndTheme(edu) {
+      let logos = Array.isArray(edu.logos) && edu.logos.length ? edu.logos : null;
+      let themeKey = edu.theme || null;
+      const text = `${edu.institution || ''} ${edu.degree || ''}`;
+      if (!logos) {
+        if (/วาปีปทุม|Wapi Pathum/i.test(text)) {
+          logos = [{ src: 'assets/logo-wapipathum.png', alt: 'โรงเรียนวาปีปทุม' }];
+          themeKey = themeKey || 'green';
+        } else if (/ปริญญาโท|Master/i.test(text)) {
+          logos = [
+            { src: 'assets/logo-pbri.png', alt: 'สถาบันพระบรมราชชนก' },
+            { src: 'assets/logo-scphkk.png', alt: 'วสส.ขอนแก่น' }
+          ];
+          themeKey = themeKey || 'blue';
+        } else if (/สิรินธร|Sirindhorn/i.test(text)) {
+          logos = [
+            { src: 'assets/logo-scphkk.png', alt: 'วสส.ขอนแก่น' },
+            { src: 'assets/logo-pbri.png', alt: 'สถาบันพระบรมราชชนก' }
+          ];
+          themeKey = themeKey || 'purple';
+        }
+      }
+      return { logos: logos || [], theme: eduThemes[themeKey || (edu.current ? 'blue' : 'purple')] };
+    }
+
     document.getElementById('education-list').innerHTML = education
-      .map(
-        (edu) => `
-        <div class="bento-card overflow-hidden rounded-2xl border border-sky-200/70 dark:border-slate-800 bg-gradient-to-br from-white/95 to-sky-50/40 dark:from-slate-900/90 dark:to-sky-950/20 p-4 sm:p-5 pl-6 shadow-sm space-y-1.5 print-border">
-          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${edu.current ? 'from-sky-500 to-blue-600' : 'from-indigo-400 to-blue-500'}"></div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold ${edu.current ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}">${edu.period}</span>
-            ${
-              edu.current
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30">${ui.sections.studyingBadge}</span>`
-                : ''
-            }
+      .map((edu) => {
+        const { logos, theme } = resolveEduLogosAndTheme(edu);
+        const logoHtml = logos.length
+          ? `<div class="flex items-center gap-1.5 shrink-0">
+              ${logos
+                .map(
+                  (lg) => `
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white dark:bg-slate-800/95 border border-slate-200/80 dark:border-slate-700 p-1.5 shadow-sm flex items-center justify-center shrink-0">
+                  <img src="${lg.src}" alt="${lg.alt || edu.institution}" loading="lazy" class="w-full h-full object-contain" />
+                </div>
+              `
+                )
+                .join('')}
+            </div>`
+          : '';
+
+        return `
+        <div class="bento-card relative overflow-hidden rounded-2xl border ${theme.border} bg-gradient-to-br ${theme.tint} p-4 sm:p-5 shadow-sm hover:shadow-md transition-all print-border">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${theme.bar}"></div>
+          <div class="flex items-start gap-3.5 pt-1">
+            ${logoHtml}
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${theme.periodBadge}">${edu.period}</span>
+                ${
+                  edu.current
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                        <span>${ui.sections.studyingBadge}</span>
+                      </span>`
+                    : ''
+                }
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-[15px] text-slate-900 dark:text-white leading-snug">${edu.degree}</h4>
+              <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">${edu.institution}</div>
+              ${
+                edu.detail
+                  ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border ${theme.detailBg} mt-1">
+                      <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>${edu.detail}</span>
+                    </div>`
+                  : ''
+              }
+            </div>
           </div>
-          <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${edu.degree}</h4>
-          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${edu.institution}</div>
-          ${edu.detail ? `<div class="text-xs font-semibold text-blue-700 dark:text-blue-400 pt-1">${edu.detail}</div>` : ''}
         </div>
-      `
-      )
+      `;
+      })
       .join('');
 
     const skillPalettes = [
-      { iconBg: 'from-blue-600 to-indigo-600', cardTint: 'from-white/95 to-blue-50/50 dark:from-slate-900/90 dark:to-blue-950/30', border: 'border-blue-200/80 dark:border-blue-900/60', tag: 'bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200 border-blue-200/80 dark:border-blue-800/70' },
-      { iconBg: 'from-sky-500 to-cyan-600', cardTint: 'from-white/95 to-sky-50/50 dark:from-slate-900/90 dark:to-sky-950/30', border: 'border-sky-200/80 dark:border-sky-900/60', tag: 'bg-sky-50 dark:bg-sky-950/70 text-sky-800 dark:text-sky-200 border-sky-200/80 dark:border-sky-800/70' },
-      { iconBg: 'from-indigo-500 to-violet-600', cardTint: 'from-white/95 to-indigo-50/50 dark:from-slate-900/90 dark:to-indigo-950/30', border: 'border-indigo-200/80 dark:border-indigo-900/60', tag: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-200 border-indigo-200/80 dark:border-indigo-800/70' },
-      { iconBg: 'from-teal-500 to-emerald-600', cardTint: 'from-white/95 to-teal-50/50 dark:from-slate-900/90 dark:to-teal-950/30', border: 'border-teal-200/80 dark:border-teal-900/60', tag: 'bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-200 border-teal-200/80 dark:border-teal-800/70' }
+      {
+        topBar: 'from-blue-600 via-sky-500 to-indigo-600',
+        glow: 'bg-blue-400/15',
+        iconBg: 'from-blue-600 to-indigo-600',
+        cardTint: 'from-blue-50/85 via-white to-indigo-50/60 dark:from-blue-950/40 dark:via-slate-900/90 dark:to-indigo-950/30',
+        border: 'border-blue-200/90 dark:border-blue-800/60',
+        numText: 'text-blue-600/20 dark:text-blue-400/20',
+        dot: 'bg-blue-500',
+        tag: 'bg-white/95 dark:bg-blue-950/75 text-blue-800 dark:text-blue-200 border-blue-200/90 dark:border-blue-800/70 hover:bg-blue-600 hover:text-white hover:border-blue-600'
+      },
+      {
+        topBar: 'from-violet-600 via-purple-500 to-fuchsia-500',
+        glow: 'bg-violet-400/15',
+        iconBg: 'from-violet-600 to-fuchsia-600',
+        cardTint: 'from-violet-50/85 via-white to-fuchsia-50/55 dark:from-violet-950/40 dark:via-slate-900/90 dark:to-fuchsia-950/25',
+        border: 'border-violet-200/90 dark:border-violet-800/60',
+        numText: 'text-violet-600/20 dark:text-violet-400/20',
+        dot: 'bg-violet-500',
+        tag: 'bg-white/95 dark:bg-violet-950/75 text-violet-800 dark:text-violet-200 border-violet-200/90 dark:border-violet-800/70 hover:bg-violet-600 hover:text-white hover:border-violet-600'
+      },
+      {
+        topBar: 'from-emerald-500 via-teal-500 to-cyan-500',
+        glow: 'bg-emerald-400/15',
+        iconBg: 'from-emerald-500 to-teal-600',
+        cardTint: 'from-emerald-50/85 via-white to-teal-50/60 dark:from-emerald-950/40 dark:via-slate-900/90 dark:to-teal-950/25',
+        border: 'border-emerald-200/90 dark:border-emerald-800/60',
+        numText: 'text-emerald-600/20 dark:text-emerald-400/20',
+        dot: 'bg-emerald-500',
+        tag: 'bg-white/95 dark:bg-emerald-950/75 text-emerald-800 dark:text-emerald-200 border-emerald-200/90 dark:border-emerald-800/70 hover:bg-emerald-600 hover:text-white hover:border-emerald-600'
+      },
+      {
+        topBar: 'from-amber-500 via-orange-500 to-rose-500',
+        glow: 'bg-amber-400/15',
+        iconBg: 'from-amber-500 to-orange-500',
+        cardTint: 'from-amber-50/85 via-white to-orange-50/60 dark:from-amber-950/35 dark:via-slate-900/90 dark:to-orange-950/25',
+        border: 'border-amber-200/90 dark:border-amber-800/60',
+        numText: 'text-amber-600/20 dark:text-amber-400/20',
+        dot: 'bg-amber-500',
+        tag: 'bg-white/95 dark:bg-amber-950/75 text-amber-900 dark:text-amber-200 border-amber-200/90 dark:border-amber-800/70 hover:bg-amber-500 hover:text-white hover:border-amber-500'
+      }
     ];
 
     document.getElementById('skills-grid').innerHTML = skills
       .map((sk, i) => {
         const p = skillPalettes[i % skillPalettes.length];
+        const num = String(i + 1).padStart(2, '0');
         return `
-        <div class="bento-card overflow-hidden rounded-2xl border ${p.border} bg-gradient-to-br ${p.cardTint} p-5 shadow-sm space-y-3 print-border">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.iconBg} text-white shadow-sm flex items-center justify-center shrink-0">
-              <i data-lucide="${sk.icon}" class="w-5 h-5"></i>
+        <div class="bento-card relative overflow-hidden rounded-2xl border ${p.border} bg-gradient-to-br ${p.cardTint} p-5 sm:p-6 shadow-sm hover:shadow-md transition-all space-y-3.5 print-border">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${p.topBar}"></div>
+          <div class="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full ${p.glow} blur-2xl"></div>
+          <div class="relative flex items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${p.iconBg} text-white shadow-md flex items-center justify-center shrink-0">
+                <i data-lucide="${sk.icon}" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${sk.title}</h4>
             </div>
-            <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${sk.title}</h4>
+            <span class="text-2xl font-black tracking-tight ${p.numText} select-none shrink-0">${num}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${sk.desc}</p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
+          <p class="relative text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${sk.desc}</p>
+          <div class="relative flex flex-wrap gap-2 pt-1">
             ${sk.tags
               .map(
                 (t) => `
-              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${p.tag}">${t}</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border shadow-2xs transition-colors duration-200 ${p.tag}">
+                <span class="w-1.5 h-1.5 rounded-full ${p.dot} shrink-0"></span>
+                <span>${t}</span>
+              </span>
             `
               )
               .join('')}
