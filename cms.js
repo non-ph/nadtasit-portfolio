@@ -207,9 +207,13 @@
       includeExperience: true,
       includeEducation: true,
       includeSkills: true,
+      includeTrainings: true,
       includePage2: true,
+      includeImpactInInno: true,
       includePublication: true,
       includeEvidenceImages: true,
+      includeActivitiesStrip: true,
+      includeClosingFooter: true,
       // Per-item toggles
       enabledExpIds: d.experience.map((_, i) => i),
       enabledInnoIds: d.innovations.map((x) => x.id),
@@ -397,17 +401,43 @@
           ${
             pdfDraft.includeSkills && skillList.length
               ? `
-            <div class="cv-avoid-break">
-              <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+            <div class="cv-avoid-break" style="margin-bottom: 10px;">
+              <div style="font-size: 9.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
                 ${en ? 'Core Skills & Digital Capabilities' : 'ทักษะและความสามารถพิเศษ'}
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px;">
                 ${skillList
                   .map(
                     (sk) => `
-                  <div style="padding: 6px 9px; border: 1px solid #dbeafe; border-radius: 8px; background: #f8fbff;">
-                    <div style="font-size: 8.4pt; font-weight: 700; color: #1e3a8a;">${sk.title}</div>
-                    <div style="font-size: 7.6pt; color: #334155; margin-top: 2px;">${sk.tags.join(' • ')}</div>
+                  <div style="padding: 5.5px 8px; border: 1px solid #dbeafe; border-radius: 8px; background: #f8fbff;">
+                    <div style="font-size: 8.3pt; font-weight: 700; color: #1e3a8a;">${sk.title}</div>
+                    <div style="font-size: 7.5pt; color: #334155; margin-top: 1.5px;">${sk.tags.join(' • ')}</div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            pdfDraft.includeTrainings
+              ? `
+            <div class="cv-avoid-break">
+              <div style="font-size: 9.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+                ${en ? 'Key Specialized Trainings & Certifications' : 'การอบรมเฉพาะทางและการพัฒนาศักยภาพสำคัญ'}
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 7.7pt; color: #1e293b;">
+                ${d.certificates
+                  .filter((c) => !['cert-license', 'cert-degree', 'cert-patent'].includes(c.id))
+                  .slice(0, 6)
+                  .map(
+                    (c) => `
+                  <div style="display: flex; align-items: flex-start; gap: 4px;">
+                    <span style="color: #1d4ed8; font-weight: 700;">•</span>
+                    <span><b>${c.title}</b> <span style="color: #475569;">(${c.issuer}, ${c.date})</span></span>
                   </div>
                 `
                   )
@@ -424,26 +454,31 @@
             ? `
           <!-- PAGE 2 -->
           <div class="cv-page-break" style="margin-top: 18px; padding-top: 10px; border-top: 1px dashed #cbd5e1;">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; margin-bottom: 10px;">
-              <div style="font-size: 11pt; font-weight: 700; color: #1e3a8a;">
-                ${en ? 'Innovations, Publication & Official Evidence' : 'ภาคผนวก: ผลงานนวัตกรรม ผลงานตีพิมพ์ และภาพหลักฐานสำคัญ'}
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; margin-bottom: 9px;">
+              <div style="font-size: 10.8pt; font-weight: 700; color: #1e3a8a;">
+                ${en ? 'Innovations, Impact, Evidence & Activities' : 'ภาคผนวก: ผลงานนวัตกรรม ผลลัพธ์เชิงประจักษ์ หลักฐานสำคัญ และกิจกรรมเด่น'}
               </div>
-              <div style="font-size: 8.5pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
+              <div style="font-size: 8.4pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
             </div>
 
             ${
               innoList.length
                 ? `
-              <div class="cv-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+              <div class="cv-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px;">
                 ${innoList
                   .map(
                     (item) => `
-                  <div style="display: flex; gap: 8px; padding: 7px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; align-items: flex-start;">
-                    <img src="${previewSrc(item.images[0].src)}" alt="${item.title}" style="width: 76px; height: 54px; object-fit: contain; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; flex-shrink: 0;" />
+                  <div style="display: flex; gap: 8px; padding: 6.5px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; align-items: flex-start;">
+                    <img src="${previewSrc(item.images[0].src)}" alt="${item.title}" style="width: 72px; height: 52px; object-fit: contain; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; flex-shrink: 0;" />
                     <div style="min-width: 0;">
-                      <div style="font-size: 8.4pt; font-weight: 700; color: #0f172a; line-height: 1.2;">${item.title}</div>
-                      <div style="font-size: 7.2pt; font-weight: 700; color: #1d4ed8; margin: 1px 0 2px;">${item.badge}</div>
-                      <div style="font-size: 7.1pt; color: #334155; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${item.summary}</div>
+                      <div style="font-size: 8.3pt; font-weight: 700; color: #0f172a; line-height: 1.2;">${item.title}</div>
+                      <div style="font-size: 7.1pt; font-weight: 700; color: #1d4ed8; margin: 1px 0 2px;">${item.badge}</div>
+                      <div style="font-size: 7pt; color: #334155; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.summary}</div>
+                      ${
+                        pdfDraft.includeImpactInInno && item.impactMetrics
+                          ? `<div style="margin-top: 3px; padding: 2px 5px; border-radius: 4px; background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 6.8pt; color: #065f46; font-weight: 600;">✓ ${item.impactMetrics.result}</div>`
+                          : ''
+                      }
                     </div>
                   </div>
                 `
@@ -457,10 +492,10 @@
             ${
               pdfDraft.includePublication
                 ? `
-              <div class="cv-avoid-break" style="padding: 7px 10px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; margin-bottom: 10px;">
-                <div style="font-size: 8.2pt; font-weight: 700; color: #1e40af;">${en ? 'National Publication (WESR) & SRRT:' : 'ผลงานตีพิมพ์ระดับชาติ (WESR) และทีมสอบสวนโรค (SRRT):'}</div>
-                <div style="font-size: 8.1pt; font-weight: 700; color: #0f172a; margin-top: 1px;">“${d.publication.title}”</div>
-                <div style="font-size: 7.4pt; color: #334155;">${d.publication.journal}</div>
+              <div class="cv-avoid-break" style="padding: 6px 10px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; margin-bottom: 9px;">
+                <div style="font-size: 8pt; font-weight: 700; color: #1e40af;">${en ? 'National Publication (WESR) & SRRT:' : 'ผลงานตีพิมพ์ระดับชาติ (WESR) และทีมสอบสวนโรค (SRRT):'}</div>
+                <div style="font-size: 8pt; font-weight: 700; color: #0f172a; margin-top: 1px;">“${d.publication.title}”</div>
+                <div style="font-size: 7.3pt; color: #334155;">${d.publication.journal}</div>
               </div>
             `
                 : ''
@@ -469,19 +504,19 @@
             ${
               pdfDraft.includeEvidenceImages
                 ? `
-              <div class="cv-avoid-break">
-                <div style="font-size: 9.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 8px;">
+              <div class="cv-avoid-break" style="margin-bottom: 9px;">
+                <div style="font-size: 9.2pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 7px;">
                   ${en ? 'Official Licenses, Patent & Key Certificates (8 Selected Documents)' : 'ภาพหลักฐานสำคัญ: ใบประกอบวิชาชีพ ปริญญาบัตร อนุสิทธิบัตร ลิขสิทธิ์ และเกียรติบัตร (8 ฉบับเด่น)'}
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;">
                   ${evidenceCerts
                     .map(
                       (c) => `
-                    <div style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column;">
-                      <div style="height: 110px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 3px; border-bottom: 1px solid #e2e8f0;">
+                    <div style="border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden; background: #fff; display: flex; flex-direction: column;">
+                      <div style="height: 92px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 3px; border-bottom: 1px solid #e2e8f0;">
                         <img src="${previewSrc(c.image)}" alt="${c.title}" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
                       </div>
-                      <div style="padding: 4px 5px; font-size: 6.7pt; line-height: 1.25;">
+                      <div style="padding: 3.5px 5px; font-size: 6.5pt; line-height: 1.2;">
                         <div style="font-weight: 700; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${c.title}</div>
                         <div style="color: #1d4ed8; margin-top: 1px;">${c.date}</div>
                       </div>
@@ -489,6 +524,53 @@
                   `
                     )
                     .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              pdfDraft.includeActivitiesStrip && d.activities && d.activities.length
+                ? `
+              <div class="cv-avoid-break" style="margin-bottom: 9px;">
+                <div style="font-size: 9.2pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 7px;">
+                  ${en ? 'Fieldwork, Innovation Showcases & Leadership Highlights' : 'ประมวลภาพกิจกรรมเด่น การนำเสนอนวัตกรรม และภาคสนาม'}
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;">
+                  ${d.activities
+                    .slice(0, 4)
+                    .map(
+                      (act) => `
+                    <div style="border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden; background: #fff;">
+                      <div style="height: 68px; background: #f8fafc; overflow: hidden;">
+                        <img src="${previewSrc(act.image)}" alt="${act.title}" style="width: 100%; height: 100%; object-fit: cover;" />
+                      </div>
+                      <div style="padding: 3.5px 5px; font-size: 6.4pt; line-height: 1.2;">
+                        <div style="font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.title}</div>
+                        <div style="color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.place}</div>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              pdfDraft.includeClosingFooter
+                ? `
+              <div class="cv-avoid-break" style="padding: 7px 12px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 7.4pt;">
+                <div>
+                  <div style="font-weight: 700; color: #1e3a8a;">${d.profile.motto}</div>
+                  <div style="color: #475569; margin-top: 1px;">${
+                    en
+                      ? 'Availability: Ready to start immediately • Military Service Exempted • Valid Driver’s License • Original documents available for verification'
+                      : 'ความพร้อมปฏิบัติงาน: พร้อมเริ่มปฏิบัติงานได้ทันที • ผ่านการเกณฑ์ทหารแล้ว • มีใบอนุญาตขับรถยนต์ส่วนบุคคล • เอกสารฉบับจริงพร้อมแสดง'
+                  }</div>
                 </div>
               </div>
             `
@@ -673,9 +755,13 @@
                   ['includeExperience', 'ประสบการณ์ทำงาน'],
                   ['includeEducation', 'ประวัติการศึกษา'],
                   ['includeSkills', 'ทักษะความสามารถ'],
+                  ['includeTrainings', 'การอบรมเฉพาะทาง (หน้า 1)'],
                   ['includePage2', 'เปิดหน้า 2 (ภาคผนวก)'],
+                  ['includeImpactInInno', 'ผลลัพธ์จริง (Impact Metrics)'],
                   ['includePublication', 'ผลงานตีพิมพ์ WESR'],
-                  ['includeEvidenceImages', 'ภาพหลักฐานสำคัญ 8 ใบ']
+                  ['includeEvidenceImages', 'ภาพหลักฐานสำคัญ 8 ใบ'],
+                  ['includeActivitiesStrip', 'ภาพกิจกรรมเด่น 4 ภาพ'],
+                  ['includeClosingFooter', 'ความพร้อม + คติประจำใจ']
                 ]
                   .map(
                     ([k, lbl]) => `
