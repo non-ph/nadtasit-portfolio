@@ -80,6 +80,17 @@
     renderCmsTabs();
     renderCmsBody();
     if (window.lucide) lucide.createIcons();
+    if (cmsTab === 'pdf') {
+      requestAnimationFrame(() => {
+        autoFitA4Sheets();
+        const root = document.getElementById('pdf-print-root');
+        if (root) {
+          root.querySelectorAll('img').forEach((img) => {
+            if (!img.complete) img.addEventListener('load', autoFitA4Sheets, { once: true });
+          });
+        }
+      });
+    }
   }
 
   window.adminLogout = function () {
@@ -246,8 +257,9 @@
       includeEvidenceImages: true,
       includeActivitiesStrip: true,
       includeClosingFooter: true,
-      // A4 Fit Density: 'normal' | 'compact' | 'ultra'
+      // A4 Fit Density: 'normal' | 'compact' | 'ultra' + Auto-Fit
       density: 'compact',
+      autoFit: true,
       // Per-item toggles
       enabledExpIds: d.experience.map((_, i) => i),
       enabledPillarIds: (d.primaryCarePillars || []).map((p) => p.id),
@@ -444,8 +456,9 @@
 
     // ===== SHEET 1 (FRONT OF A4): PROFILE + 4 HIGHLIGHTS + 4 SHPH PILLARS + EXP & EDU =====
     sheets.push(`
-      <div>
-        <div class="cv-banner" style="background: linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%); color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px;">
+      <div class="a4-sheet-inner">
+        <div class="a4-sheet-main">
+        <div class="cv-banner" style="background: linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%); color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
           <div style="display: flex; align-items: center; gap: 11px;">
             <img src="${previewSrc(d.profile.photo)}" alt="${escapeAttr(pdfDraft.nameTh)}" style="width: 60px; height: 74px; object-fit: cover; object-position: top; border-radius: 7px; border: 2px solid rgba(255,255,255,0.85); background: #fff;" />
             <div>
@@ -547,15 +560,17 @@
               : ''
           }
         </div>
+        </div>
+        ${!pdfDraft.includePage2 ? closingFooterHtml : ''}
       </div>
-      ${!pdfDraft.includePage2 ? closingFooterHtml : ''}
     `);
 
     // ===== SHEET 2 (BACK OF A4 — STRICT MAX 2 PAGES FOR DUPLEX PRINTING) =====
     if (pdfDraft.includePage2) {
       sheets.push(`
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 3.5px; margin-bottom: 7px;">
+        <div class="a4-sheet-inner">
+          <div class="a4-sheet-main">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 3.5px;">
             <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a;">
               ${en ? 'Innovations, Skills, WESR Publication & Key Evidence (Back Page)' : 'ด้านหลัง: นวัตกรรมดิจิทัล ทักษะเฉพาะทาง ผลงานตีพิมพ์ (WESR) และหลักฐานสำคัญ'}
             </div>
@@ -710,8 +725,9 @@
           `
               : ''
           }
+          </div>
+          ${closingFooterHtml}
         </div>
-        ${closingFooterHtml}
       `);
     }
 
@@ -720,7 +736,7 @@
       .map(
         (html, idx) => `
         <div class="a4-sheet ${densityClass}" style="font-family: 'IBM Plex Sans Thai', sans-serif; color: #0f172a;">
-          <span class="a4-sheet-badge no-print">${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4 (210×297mm)</span>
+          <span class="a4-sheet-badge no-print" data-sheet-label="${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4">${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4</span>
           ${html}
         </div>
       `
@@ -728,10 +744,74 @@
       .join('');
   }
 
+  function autoFitA4Sheets() {
+    const root = document.getElementById('pdf-print-root');
+    if (!root) return;
+    const sheets = root.querySelectorAll('.a4-sheet');
+    const enabled = pdfDraft && pdfDraft.autoFit !== false;
+
+    sheets.forEach((sheet) => {
+      const inner = sheet.querySelector('.a4-sheet-inner');
+      const main = sheet.querySelector('.a4-sheet-main');
+      const badge = sheet.querySelector('.a4-sheet-badge');
+      if (!inner) return;
+
+      // Reset before measuring
+      inner.style.zoom = '1';
+      if (main) main.style.setProperty('--a4-gap', '7px');
+
+      const cs = window.getComputedStyle(sheet);
+      const availH = sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
+      if (!enabled || availH <= 0) {
+        if (badge && badge.dataset.sheetLabel) badge.textContent = badge.dataset.sheetLabel;
+        return;
+      }
+
+      // Temporarily disable space-evenly to measure natural content height accurately
+      if (main) main.style.justifyContent = 'flex-start';
+      const naturalH = inner.scrollHeight;
+
+      let scale = 1;
+      if (naturalH > availH) {
+        // Shrink cleanly to guarantee zero overflow on A4
+        scale = Math.max(0.72, (availH / naturalH) * 0.985);
+        inner.style.zoom = scale.toFixed(3);
+        if (main) main.style.justifyContent = 'space-between';
+      } else if (naturalH < availH * 0.88) {
+        // Gently scale up & distribute breathing room when user selects fewer sections
+        scale = Math.min(1.14, Math.sqrt(availH / Math.max(naturalH, 1)) * 0.96);
+        inner.style.zoom = scale.toFixed(3);
+        if (main) {
+          main.style.setProperty('--a4-gap', '11px');
+          main.style.justifyContent = 'space-evenly';
+        }
+      } else {
+        if (main) main.style.justifyContent = 'space-between';
+      }
+
+      if (badge && badge.dataset.sheetLabel) {
+        badge.textContent = `${badge.dataset.sheetLabel} • Auto-Fit ${Math.round(scale * 100)}%`;
+      }
+    });
+  }
+
   function renderPdfPreviewOnly() {
     const el = document.getElementById('pdf-print-root');
-    if (el) el.innerHTML = buildPdfPreviewHtml();
+    if (el) {
+      el.innerHTML = buildPdfPreviewHtml();
+      requestAnimationFrame(() => {
+        autoFitA4Sheets();
+        // Re-fit after images finish loading
+        el.querySelectorAll('img').forEach((img) => {
+          if (!img.complete) img.addEventListener('load', autoFitA4Sheets, { once: true });
+        });
+      });
+    }
   }
+
+  window.addEventListener('beforeprint', () => {
+    autoFitA4Sheets();
+  });
 
   window.pdfFieldUpdate = function (field, val) {
     pdfDraft[field] = val;
@@ -902,6 +982,13 @@
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="pdfApplyPreset('shph-duplex')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">🏥 A4 หน้า-หลัง (2 หน้า — ยื่น รพ.สต.)</button>
                 <button type="button" onclick="pdfApplyPreset('compact-1page')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold">📄 กระชับ 1 หน้า A4</button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <label class="inline-flex items-center gap-2 font-bold text-emerald-700 cursor-pointer">
+                  <input type="checkbox" ${pdfDraft.autoFit !== false ? 'checked' : ''} onchange="pdfFieldUpdate('autoFit', this.checked)" class="accent-emerald-600 w-4 h-4" />
+                  <span>✨ ปรับขนาดให้พอดีหน้า A4 อัตโนมัติ (Auto-Fit)</span>
+                </label>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1721,6 +1808,17 @@
     }
 
     if (window.lucide) lucide.createIcons();
+    if (cmsTab === 'pdf') {
+      requestAnimationFrame(() => {
+        autoFitA4Sheets();
+        const root = document.getElementById('pdf-print-root');
+        if (root) {
+          root.querySelectorAll('img').forEach((img) => {
+            if (!img.complete) img.addEventListener('load', autoFitA4Sheets, { once: true });
+          });
+        }
+      });
+    }
   }
 
   window.renderCmsBody = renderCmsBody;

@@ -46,12 +46,29 @@
       color: #0f172a;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 9mm 11mm;
+      padding: 8.5mm 10.5mm;
       box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.18);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+
+    .a4-sheet-inner {
+      width: 100%;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      gap: 6px;
+      transform-origin: top center;
+    }
+
+    .a4-sheet-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--a4-gap, 7px);
+      flex: 1 1 auto;
+      justify-content: space-evenly;
     }
 
     .a4-sheet-badge {
@@ -271,6 +288,6 @@
 
   <!-- Load live data.js (fresh) + Admin CMS & PDF Builder Controller -->
   <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="cms.js?v=20261203c"></script>
+  <script src="cms.js?v=20261203d"></script>
 </body>
 </html>
