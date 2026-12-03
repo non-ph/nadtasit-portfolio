@@ -238,7 +238,7 @@
     { id: 'innovations', label: 'นวัตกรรม & ทรัพย์สินทางปัญญา' },
     { id: 'publication', label: 'ผลงานตีพิมพ์ WESR & SRRT' },
     { id: 'evidence', label: 'ภาพหลักฐานสำคัญ (เกียรติบัตร)' },
-    { id: 'activities', label: 'ภาพกิจกรรมเด่น 4 ภาพ' },
+    { id: 'activities', label: 'ภาพกิจกรรมเด่น (เลือกได้)' },
     { id: 'closingFooter', label: 'คติประจำใจ & ความพร้อม' }
   ];
 
@@ -293,6 +293,7 @@
       enabledPillarIds: (d.primaryCarePillars || []).map((p) => p.id),
       enabledInnoIds: d.innovations.map((x) => x.id),
       enabledSkillIds: d.skills.map((_, i) => i),
+      enabledActIds: (d.activities || []).slice(0, 4).map((a) => a.id),
       enabledCertIds: ['cert-license', 'cert-degree', 'cert-patent', 'cert-dip-483181', 'cert-mra', 'cert-envocc-officer', 'cert-gcp', 'cert-cyber'].filter((id) =>
         d.certificates.some((c) => c.id === id)
       )
@@ -370,6 +371,19 @@
     } else {
       const top8 = ['cert-license', 'cert-degree', 'cert-patent', 'cert-dip-483181', 'cert-mra', 'cert-envocc-officer', 'cert-gcp', 'cert-cyber'];
       pdfDraft.enabledCertIds = top8.filter((id) => d.certificates.some((c) => c.id === id));
+    }
+    renderCmsBody();
+  };
+
+  window.pdfSelectAllActs = function (mode) {
+    const d = PORTFOLIO_DATA[pdfDraft.lang] || PORTFOLIO_DATA.th;
+    const acts = d.activities || [];
+    if (mode === 'all') {
+      pdfDraft.enabledActIds = acts.map((a) => a.id);
+    } else if (mode === 'none') {
+      pdfDraft.enabledActIds = [];
+    } else {
+      pdfDraft.enabledActIds = acts.slice(0, 4).map((a) => a.id);
     }
     renderCmsBody();
   };
@@ -680,23 +694,26 @@
         `;
       },
       activities: () => {
-        if (!d.activities || !d.activities.length) return '';
+        const allActs = d.activities || [];
+        const selIds = Array.isArray(pdfDraft.enabledActIds) ? pdfDraft.enabledActIds : allActs.slice(0, 4).map((a) => a.id);
+        const chosenActs = allActs.filter((a) => selIds.includes(a.id));
+        if (!chosenActs.length) return '';
+        const cols = chosenActs.length <= 2 ? chosenActs.length : chosenActs.length === 3 ? 3 : 4;
         return `
           <div class="cv-avoid-break">
             <div ${ed} style="font-size: 8.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 1.5px; margin-bottom: 5px;">
-              ${en ? 'Fieldwork, Innovation Showcases & Leadership Highlights' : 'ประมวลภาพกิจกรรมเด่น การนำเสนอนวัตกรรม และภาคสนาม'}
+              ${en ? `Fieldwork, Innovation Showcases & Leadership Highlights (${chosenActs.length} Photos)` : `ประมวลภาพกิจกรรมเด่น การนำเสนอนวัตกรรม และภาคสนาม (${chosenActs.length} ภาพ)`}
             </div>
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
-              ${d.activities
-                .slice(0, 4)
+            <div style="display: grid; grid-template-columns: repeat(${cols}, 1fr); gap: 5px;">
+              ${chosenActs
                 .map(
                   (act) => `
-                <div style="border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff;">
-                  <div style="height: 54px; background: #f8fafc; overflow: hidden;">
-                    <img src="${previewSrc(act.image)}" alt="${act.title}" style="width: 100%; height: 100%; object-fit: cover;" />
+                <div style="border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff; display: flex; flex-direction: column;">
+                  <div style="height: 76px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 2px; border-bottom: 1px solid #e2e8f0;">
+                    <img src="${previewSrc(act.image)}" alt="${act.title}" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
                   </div>
                   <div style="padding: 2.5px 4px; font-size: 6pt; line-height: 1.18;">
-                    <div ${ed} style="font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.title}</div>
+                    <div ${ed} style="font-weight: 700; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${act.title}</div>
                     <div ${ed} style="color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.place}</div>
                   </div>
                 </div>
@@ -1162,6 +1179,32 @@
                 `
                   )
                   .join('')}
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-600">เลือกภาพกิจกรรมเด่นที่จะแสดง (${(pdfDraft.enabledActIds || []).length}/${(d.activities || []).length} ภาพ):</span>
+                  <div class="flex items-center gap-1.5 text-[11px]">
+                    <button type="button" onclick="pdfSelectAllActs('all')" class="text-blue-600 font-bold hover:underline">เลือกทั้งหมด</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" onclick="pdfSelectAllActs('top4')" class="text-blue-600 font-semibold hover:underline">4 ภาพแรก</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" onclick="pdfSelectAllActs('none')" class="text-rose-600 font-semibold hover:underline">ล้าง</button>
+                  </div>
+                </div>
+                <div class="max-h-36 overflow-y-auto pr-1 space-y-1.5 border border-slate-100 rounded-xl p-2 bg-slate-50/70">
+                  ${(d.activities || [])
+                    .map(
+                      (a) => `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" ${(pdfDraft.enabledActIds || []).includes(a.id) ? 'checked' : ''}
+                        onchange="pdfToggleListItem('enabledActIds', '${a.id}', this.checked)" class="accent-amber-600 w-4 h-4 shrink-0" />
+                      <span class="truncate">${a.title}</span>
+                    </label>
+                  `
+                    )
+                    .join('')}
+                </div>
               </div>
 
               <div class="pt-2 border-t border-slate-100 space-y-2">
