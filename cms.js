@@ -199,6 +199,8 @@
         ld.experience[idx].logo = path;
       } else if (type === 'eduLogo' && ld.education?.[idx]?.logos?.[subIdx]) {
         ld.education[idx].logos[subIdx].src = path;
+      } else if (type === 'pillar' && ld.primaryCarePillars?.[idx]) {
+        ld.primaryCarePillars[idx].image = path;
       } else if (type === 'activity' && ld.activities?.[idx]) {
         ld.activities[idx].image = path;
       } else if (type === 'cert' && ld.certificates?.[idx]) {
@@ -656,6 +658,7 @@
       { id: 'innovations', label: '2. นวัตกรรม & Impact (+/-)' },
       { id: 'publication', label: '3. ตีพิมพ์ & ภาคสนาม' },
       { id: 'career', label: '4. ประสบการณ์ / การศึกษา / ทักษะ' },
+      { id: 'pillars', label: '🏥 4 มิติ รพ.สต. (+/-)' },
       { id: 'activities', label: '5. กิจกรรมเด่น (+/-)' },
       { id: 'certificates', label: '6. เกียรติบัตร (+/-)' },
       { id: 'layout', label: '7. ส่วนหัว / หัวข้อ / ส่วนล่าง' },
@@ -1366,6 +1369,69 @@
                 })
                 .join('')}
             </div>
+          </div>
+        </div>
+      `;
+    } else if (cmsTab === 'pillars') {
+      if (!Array.isArray(d.primaryCarePillars)) d.primaryCarePillars = [];
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-emerald-800">จัดการผลงานสาธารณสุขปฐมภูมิ 4 มิติ รพ.สต. (${d.primaryCarePillars.length} มิติ)</h4>
+            <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars.push({id:'pillar-'+Date.now().toString(36),number:String(PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars.length+1).padStart(2,'0'),pillar:'มิติใหม่',subtitle:'Primary Care',color:'emerald',icon:'heart-pulse',place:'รพ.สต.',image:'assets/pillar-promotion.jpg',items:['รายละเอียดผลงานข้อที่ 1']}); renderCmsBody()"
+              class="min-h-[40px] px-4 rounded-xl bg-emerald-600 text-white text-xs font-bold">+ เพิ่มมิติใหม่</button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${d.primaryCarePillars
+              .map((p, idx) => {
+                if (!Array.isArray(p.items)) p.items = [];
+                return `
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-700">#${idx + 1} ${escapeAttr(p.pillar)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="cmsMoveItem('primaryCarePillars',${idx},-1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold">▲</button>
+                    <button type="button" onclick="cmsMoveItem('primaryCarePillars',${idx},1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold">▼</button>
+                    <button type="button" onclick="if(confirm('ลบมิตินี้?')){PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-0.5 rounded bg-rose-50 text-xs text-rose-600 font-bold">ลบ</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <img src="${previewSrc(p.image)}" class="w-16 h-20 rounded-lg object-contain bg-white border shrink-0" />
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <div class="text-[11px] font-bold text-slate-600 truncate">ภาพประกอบ (${escapeAttr(p.image)})</div>
+                    <input type="file" accept="image/*" data-prefix="pillar"
+                      onchange="cmsHandleImageUpload(this, (path) => cmsSetSyncedMedia('pillar', ${idx}, 0, path))"
+                      class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${fieldInput('ชื่อมิติ (เช่น ส่งเสริมสุขภาพ)', p.pillar, `PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].pillar`)}
+                  ${fieldInput('คำบรรยายรอง (EN/TH)', p.subtitle || '', `PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].subtitle`)}
+                </div>
+                ${fieldInput('หน่วยงาน / พื้นที่ปฏิบัติงาน', p.place || '', `PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].place`)}
+                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">รายการผลงานย่อย (${p.items.length} ข้อ)</span>
+                    <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].items.push('รายละเอียดผลงานใหม่'); renderCmsBody()"
+                      class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">+ เพิ่มข้อ</button>
+                  </div>
+                  ${p.items
+                    .map(
+                      (it, iIdx) => `
+                    <div class="flex items-center gap-2">
+                      <input value="${escapeAttr(it)}" oninput="PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].items[${iIdx}]=this.value"
+                        class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                      <button type="button" onclick="PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].items.splice(${iIdx},1); renderCmsBody()"
+                        class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">ลบ</button>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+              })
+              .join('')}
           </div>
         </div>
       `;

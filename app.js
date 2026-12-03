@@ -1157,6 +1157,134 @@
     }
   }
 
+  // ---------- Render Primary Care 4 Pillars (SHPH / รพ.สต.) ----------
+  function renderPrimaryCarePillars() {
+    const { primaryCarePillars } = getData();
+    const grid = document.getElementById('primary-care-grid');
+    if (!grid || !Array.isArray(primaryCarePillars)) return;
+
+    const paletteMap = {
+      emerald: {
+        topBar: 'from-emerald-500 via-green-500 to-teal-400',
+        tint: 'from-emerald-50/85 via-white to-teal-50/55 dark:from-emerald-950/35 dark:via-slate-900/90 dark:to-teal-950/20',
+        border: 'border-emerald-200/90 dark:border-emerald-800/60 hover:border-emerald-400',
+        iconBg: 'from-emerald-500 to-teal-600',
+        pill: 'bg-emerald-100/90 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300/70',
+        check: 'text-emerald-600 dark:text-emerald-400',
+        sub: 'text-emerald-700 dark:text-emerald-300'
+      },
+      sky: {
+        topBar: 'from-sky-500 via-blue-600 to-cyan-400',
+        tint: 'from-sky-50/85 via-white to-blue-50/55 dark:from-sky-950/35 dark:via-slate-900/90 dark:to-blue-950/20',
+        border: 'border-sky-200/90 dark:border-sky-800/60 hover:border-sky-400',
+        iconBg: 'from-sky-500 to-blue-600',
+        pill: 'bg-sky-100/90 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border-sky-300/70',
+        check: 'text-sky-600 dark:text-sky-400',
+        sub: 'text-sky-700 dark:text-sky-300'
+      },
+      rose: {
+        topBar: 'from-rose-500 via-orange-500 to-amber-400',
+        tint: 'from-rose-50/80 via-white to-amber-50/50 dark:from-rose-950/35 dark:via-slate-900/90 dark:to-amber-950/20',
+        border: 'border-rose-200/90 dark:border-rose-800/60 hover:border-rose-400',
+        iconBg: 'from-rose-500 to-orange-500',
+        pill: 'bg-rose-100/90 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300/70',
+        check: 'text-rose-600 dark:text-rose-400',
+        sub: 'text-rose-700 dark:text-rose-300'
+      },
+      violet: {
+        topBar: 'from-violet-600 via-purple-500 to-fuchsia-400',
+        tint: 'from-violet-50/85 via-white to-fuchsia-50/50 dark:from-violet-950/35 dark:via-slate-900/90 dark:to-fuchsia-950/20',
+        border: 'border-violet-200/90 dark:border-violet-800/60 hover:border-violet-400',
+        iconBg: 'from-violet-600 to-purple-600',
+        pill: 'bg-violet-100/90 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 border-violet-300/70',
+        check: 'text-violet-600 dark:text-violet-400',
+        sub: 'text-violet-700 dark:text-violet-300'
+      }
+    };
+    const fallbackOrder = ['emerald', 'sky', 'rose', 'violet'];
+
+    grid.innerHTML = primaryCarePillars
+      .map((p, idx) => {
+        const st = paletteMap[p.color] || paletteMap[fallbackOrder[idx % fallbackOrder.length]];
+        return `
+        <article class="bento-card relative overflow-hidden rounded-3xl border ${st.border} bg-gradient-to-br ${st.tint} shadow-sm hover:shadow-lg transition-all flex flex-col sm:flex-row print-border">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${st.topBar} z-10"></div>
+          <div onclick="openPillarLightbox('${p.id}')" class="sm:w-44 md:w-48 shrink-0 relative cursor-pointer group bg-white/80 dark:bg-slate-900/70 border-b sm:border-b-0 sm:border-r border-slate-200/70 dark:border-slate-800 flex items-center justify-center p-2.5 pt-4 sm:pt-3">
+            <img src="${p.image}" alt="${p.pillar}" loading="lazy" class="w-full max-h-64 sm:max-h-full sm:h-full object-contain rounded-xl shadow-sm group-hover:scale-[1.02] transition-transform duration-300" />
+            <span class="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm backdrop-blur-sm">
+              <i data-lucide="zoom-in" class="w-3 h-3"></i>
+              <span>${currentLang === 'en' ? 'Zoom' : 'ขยายภาพ'}</span>
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3 pt-4 sm:pt-5">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${st.iconBg} text-white shadow-md flex items-center justify-center shrink-0">
+                    <i data-lucide="${p.icon || 'heart-pulse'}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-extrabold text-base text-slate-900 dark:text-white leading-snug">${p.pillar}</h3>
+                    <div class="text-[11px] font-bold ${st.sub}">${p.subtitle || ''}</div>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${st.pill}">#${p.number || String(idx + 1).padStart(2, '0')}</span>
+              </div>
+
+              ${
+                p.place
+                  ? `<div class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-800/70 px-2.5 py-1 rounded-lg border border-slate-200/70 dark:border-slate-700">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 ${st.check} shrink-0"></i>
+                      <span class="line-clamp-1">${p.place}</span>
+                    </div>`
+                  : ''
+              }
+
+              <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed pt-1">
+                ${(p.items || [])
+                  .map(
+                    (it) => `
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 ${st.check} shrink-0 mt-0.5"></i>
+                    <span>${it}</span>
+                  </li>
+                `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `;
+      })
+      .join('');
+  }
+
+  window.openPillarLightbox = function (id) {
+    const { primaryCarePillars } = getData();
+    const p = (primaryCarePillars || []).find((x) => x.id === id);
+    if (!p) return;
+
+    document.getElementById('lightbox-category').textContent = p.subtitle || 'Primary Care';
+    document.getElementById('lightbox-title').textContent = p.pillar;
+    document.getElementById('lightbox-issuer').textContent = p.place || '';
+    document.getElementById('lightbox-date').textContent = '';
+
+    document.getElementById('lightbox-image-wrap').innerHTML = createSmartImageHTML({
+      src: p.image,
+      alt: p.pillar,
+      icon: 'image',
+      darkBg: true,
+      isLightbox: true
+    });
+
+    const box = document.getElementById('cert-lightbox');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+  };
+
   // ---------- Render Activities Gallery (Vibrant Pastel Cards) ----------
   function renderActivities() {
     const { activities } = getData();
@@ -1455,6 +1583,7 @@
     renderInnovations();
     renderPublication();
     renderCareerAndSkills();
+    renderPrimaryCarePillars();
     renderActivities();
     renderCertFilters();
     renderCertificates();
