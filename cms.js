@@ -232,15 +232,14 @@
       email: d.profile.contact.email || 'mr.nadtasit01@gmail.com',
       // Tracking QR ?ref=
       refTag: '',
-      // Section Toggles
+      // Section Toggles (Default: Strict 2-Page Duplex A4 with 4 SHPH Pillars on Page 1)
       includeHighlights: true,
+      includePrimaryCare: true,
+      includePillarPhotos: true,
       includeExperience: true,
       includeEducation: true,
       includeSkills: true,
-      includeTrainings: true,
-      includePrimaryCare: true,
-      primaryCareSeparatePage: true,
-      includePillarPhotos: true,
+      includeTrainings: false,
       includePage2: true,
       includeImpactInInno: true,
       includePublication: true,
@@ -248,7 +247,7 @@
       includeActivitiesStrip: true,
       includeClosingFooter: true,
       // A4 Fit Density: 'normal' | 'compact' | 'ultra'
-      density: 'normal',
+      density: 'compact',
       // Per-item toggles
       enabledExpIds: d.experience.map((_, i) => i),
       enabledPillarIds: (d.primaryCarePillars || []).map((p) => p.id),
@@ -264,37 +263,24 @@
     const d = PORTFOLIO_DATA[pdfDraft.lang] || PORTFOLIO_DATA.th;
     if (preset === 'compact-1page') {
       pdfDraft.includeHighlights = true;
+      pdfDraft.includePrimaryCare = true;
+      pdfDraft.includePillarPhotos = true;
       pdfDraft.includeExperience = true;
       pdfDraft.includeEducation = true;
-      pdfDraft.includeSkills = true;
-      pdfDraft.includeTrainings = true;
-      pdfDraft.includePrimaryCare = false;
-      pdfDraft.primaryCareSeparatePage = false;
+      pdfDraft.includeSkills = false;
+      pdfDraft.includeTrainings = false;
       pdfDraft.includePage2 = false;
+      pdfDraft.includeClosingFooter = true;
       pdfDraft.density = 'compact';
-    } else if (preset === 'shph-2page') {
+    } else if (preset === 'shph-duplex') {
       pdfDraft.includeHighlights = true;
+      pdfDraft.includePrimaryCare = true;
+      pdfDraft.includePillarPhotos = true;
+      pdfDraft.enabledPillarIds = (d.primaryCarePillars || []).map((p) => p.id);
       pdfDraft.includeExperience = true;
       pdfDraft.includeEducation = true;
       pdfDraft.includeSkills = true;
       pdfDraft.includeTrainings = false;
-      pdfDraft.includePrimaryCare = true;
-      pdfDraft.primaryCareSeparatePage = true;
-      pdfDraft.includePillarPhotos = true;
-      pdfDraft.enabledPillarIds = (d.primaryCarePillars || []).map((p) => p.id);
-      pdfDraft.includePage2 = false;
-      pdfDraft.includeClosingFooter = true;
-      pdfDraft.density = 'normal';
-    } else if (preset === 'shph-3page') {
-      pdfDraft.includeHighlights = true;
-      pdfDraft.includeExperience = true;
-      pdfDraft.includeEducation = true;
-      pdfDraft.includeSkills = true;
-      pdfDraft.includeTrainings = true;
-      pdfDraft.includePrimaryCare = true;
-      pdfDraft.primaryCareSeparatePage = true;
-      pdfDraft.includePillarPhotos = true;
-      pdfDraft.enabledPillarIds = (d.primaryCarePillars || []).map((p) => p.id);
       pdfDraft.includePage2 = true;
       pdfDraft.includeImpactInInno = true;
       pdfDraft.includePublication = true;
@@ -304,7 +290,7 @@
       pdfDraft.density = 'compact';
     }
     renderCmsBody();
-    showToast('ปรับชุดหน้ากระดาษ A4 เรียบร้อยแล้ว');
+    showToast('ปรับชุดจัดหน้า A4 เรียบร้อยแล้ว (ไม่เกิน 2 หน้า)');
   };
 
   window.pdfSelectAllCerts = function (mode) {
@@ -405,47 +391,45 @@
     };
     const fallbackColors = ['emerald', 'sky', 'rose', 'violet'];
 
-    const renderPillarsBlock = (largeMode) => {
+    const renderPillarsBlock = () => {
       if (!pdfDraft.includePrimaryCare || !pillarList.length) return '';
       return `
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: ${largeMode ? '9px' : '6px'};">
-          ${pillarList
-            .map((p, idx) => {
-              const col = pillarColors[p.color] || pillarColors[fallbackColors[idx % fallbackColors.length]];
-              return `
-              <div class="cv-pillar-card cv-avoid-break" style="border: 1px solid ${col.border}; border-top: 3.5px solid ${col.bar}; border-radius: 9px; background: ${col.bg}; padding: ${largeMode ? '8px' : '6px'}; display: flex; flex-direction: column; gap: ${largeMode ? '6px' : '4px'};">
-                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
-                  <div>
-                    <div style="font-size: ${largeMode ? '9.2pt' : '8.2pt'}; font-weight: 800; color: ${col.title}; line-height: 1.2;">#${p.number || String(idx + 1).padStart(2, '0')} ${escapeAttr(p.pillar)}</div>
-                    <div style="font-size: 6.9pt; font-weight: 600; color: ${col.sub};">${escapeAttr(p.subtitle || '')}</div>
+        <div class="cv-avoid-break" style="margin-bottom: 7px;">
+          <div style="font-size: 9pt; font-weight: 800; color: #065f46; border-bottom: 1.5px solid #10b981; padding-bottom: 1.5px; margin-bottom: 5px;">
+            ${en ? '4 Pillars of Primary Health Care (Promotion • Prevention • Treatment • Rehab) — SHPH' : 'ผลงานสาธารณสุขปฐมภูมิ 4 มิติ (ส่งเสริม • ป้องกัน • รักษา • ฟื้นฟู) — รพ.สต.'}
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5.5px;">
+            ${pillarList
+              .map((p, idx) => {
+                const col = pillarColors[p.color] || pillarColors[fallbackColors[idx % fallbackColors.length]];
+                return `
+                <div class="cv-pillar-card" style="border: 1px solid ${col.border}; border-top: 2.5px solid ${col.bar}; border-radius: 7px; background: ${col.bg}; padding: 4.5px 6px; display: flex; flex-direction: column; gap: 3px;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 4px;">
+                    <div style="font-size: 7.8pt; font-weight: 800; color: ${col.title}; line-height: 1.15;">#${p.number || String(idx + 1).padStart(2, '0')} ${escapeAttr(p.pillar)}</div>
+                    <div style="font-size: 6.2pt; font-weight: 600; color: ${col.sub}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeAttr(p.place || '')}</div>
+                  </div>
+                  <div style="display: flex; gap: 5px; align-items: flex-start;">
+                    ${
+                      pdfDraft.includePillarPhotos && p.image
+                        ? `<img src="${previewSrc(p.image)}" alt="${escapeAttr(p.pillar)}" style="width: 44px; height: 62px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; background: #fff; flex-shrink: 0;" />`
+                        : ''
+                    }
+                    <ul style="margin: 0; padding-left: 11px; font-size: 6.6pt; color: #1e293b; line-height: 1.24;">
+                      ${(p.items || []).slice(0, 3).map((it) => `<li style="margin-bottom: 1.5px;">${escapeAttr(it)}</li>`).join('')}
+                    </ul>
                   </div>
                 </div>
-                ${
-                  p.place
-                    ? `<div style="font-size: 6.8pt; font-weight: 600; color: #334155; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(148,163,184,0.35);">📍 ${escapeAttr(p.place)}</div>`
-                    : ''
-                }
-                <div style="display: flex; gap: 7px; align-items: flex-start;">
-                  ${
-                    pdfDraft.includePillarPhotos && p.image
-                      ? `<img src="${previewSrc(p.image)}" alt="${escapeAttr(p.pillar)}" style="width: ${largeMode ? '84px' : '56px'}; height: ${largeMode ? '118px' : '78px'}; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; flex-shrink: 0;" />`
-                      : ''
-                  }
-                  <ul style="margin: 0; padding-left: 12px; font-size: ${largeMode ? '7.5pt' : '6.9pt'}; color: #1e293b; line-height: 1.32;">
-                    ${(p.items || []).map((it) => `<li style="margin-bottom: 2.5px;">${escapeAttr(it)}</li>`).join('')}
-                  </ul>
-                </div>
-              </div>
-            `;
-            })
-            .join('')}
+              `;
+              })
+              .join('')}
+          </div>
         </div>
       `;
     };
 
     const closingFooterHtml = pdfDraft.includeClosingFooter
       ? `
-        <div class="cv-avoid-break" style="margin-top: auto; padding: 6px 10px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 7.2pt;">
+        <div class="cv-avoid-break" style="margin-top: auto; padding: 5px 9px; border-radius: 7px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 6.9pt;">
           <div style="font-weight: 700; color: #1e3a8a;">${d.profile.motto}</div>
           <div style="color: #475569; margin-top: 1px;">${
             en
@@ -458,48 +442,48 @@
 
     const sheets = [];
 
-    // ===== SHEET 1: CORE PROFILE, EXPERIENCE, EDUCATION, SKILLS =====
+    // ===== SHEET 1 (FRONT OF A4): PROFILE + 4 HIGHLIGHTS + 4 SHPH PILLARS + EXP & EDU =====
     sheets.push(`
       <div>
-        <div class="cv-banner" style="background: linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%); color: #fff; border-radius: 11px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <img src="${previewSrc(d.profile.photo)}" alt="${escapeAttr(pdfDraft.nameTh)}" style="width: 68px; height: 84px; object-fit: cover; object-position: top; border-radius: 8px; border: 2px solid rgba(255,255,255,0.85); background: #fff;" />
+        <div class="cv-banner" style="background: linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%); color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px;">
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <img src="${previewSrc(d.profile.photo)}" alt="${escapeAttr(pdfDraft.nameTh)}" style="width: 60px; height: 74px; object-fit: cover; object-position: top; border-radius: 7px; border: 2px solid rgba(255,255,255,0.85); background: #fff;" />
             <div>
-              <div style="font-size: 15.5pt; font-weight: 700; line-height: 1.15;">${escapeAttr(pdfDraft.nameTh)}</div>
-              <div style="font-size: 8.8pt; font-weight: 600; color: #e0f2fe; letter-spacing: 0.04em; margin-top: 2px;">${escapeAttr(pdfDraft.nameEn)}</div>
-              <div style="font-size: 8.8pt; color: #f0f9ff; margin-top: 2px;">${escapeAttr(pdfDraft.targetRole)}</div>
-              <div style="font-size: 8pt; color: #ffffff; margin-top: 4px;">${contactParts.join(' &nbsp;|&nbsp; ')}</div>
+              <div style="font-size: 14.5pt; font-weight: 700; line-height: 1.12;">${escapeAttr(pdfDraft.nameTh)}</div>
+              <div style="font-size: 8.2pt; font-weight: 600; color: #e0f2fe; letter-spacing: 0.04em; margin-top: 1.5px;">${escapeAttr(pdfDraft.nameEn)}</div>
+              <div style="font-size: 8.2pt; color: #f0f9ff; margin-top: 1.5px;">${escapeAttr(pdfDraft.targetRole)}</div>
+              <div style="font-size: 7.6pt; color: #ffffff; margin-top: 3px;">${contactParts.join(' &nbsp;|&nbsp; ')}</div>
               ${
                 pdfDraft.privateFullAddress.trim()
-                  ? `<div style="font-size: 7.6pt; color: #e0f2fe; margin-top: 2px;">${en ? 'Address:' : 'ที่อยู่:'} ${escapeAttr(pdfDraft.privateFullAddress.trim())}</div>`
+                  ? `<div style="font-size: 7.2pt; color: #e0f2fe; margin-top: 1.5px;">${en ? 'Address:' : 'ที่อยู่:'} ${escapeAttr(pdfDraft.privateFullAddress.trim())}</div>`
                   : ''
               }
             </div>
           </div>
-          <div style="text-align: center; background: #fff; padding: 5px; border-radius: 8px; flex-shrink: 0;">
-            <img src="${qrSrc}" alt="QR" style="width: 58px; height: 58px; display: block; margin: 0 auto;" />
-            <div style="font-size: 6.3pt; color: #1e3a8a; font-weight: 700; margin-top: 2px;">Online Portfolio</div>
-            ${pdfDraft.refTag ? `<div style="font-size: 5.8pt; color: #64748b;">ref: ${escapeAttr(pdfDraft.refTag)}</div>` : ''}
+          <div style="text-align: center; background: #fff; padding: 4px; border-radius: 7px; flex-shrink: 0;">
+            <img src="${qrSrc}" alt="QR" style="width: 52px; height: 52px; display: block; margin: 0 auto;" />
+            <div style="font-size: 6pt; color: #1e3a8a; font-weight: 700; margin-top: 1.5px;">Online Portfolio</div>
+            ${pdfDraft.refTag ? `<div style="font-size: 5.5pt; color: #64748b;">ref: ${escapeAttr(pdfDraft.refTag)}</div>` : ''}
           </div>
         </div>
 
-        <div class="cv-avoid-break" style="margin-bottom: 8px; padding: 7px 11px; border-left: 3.5px solid #0284c7; background: #f8fafc; border-radius: 0 8px 8px 0;">
-          <div style="font-size: 8.2pt; font-weight: 700; color: #0369a1; text-transform: uppercase; margin-bottom: 2px;">${en ? 'Career Objective' : 'เป้าหมายทางอาชีพ'}</div>
-          <div style="font-size: 8.4pt; color: #1e293b; line-height: 1.38;">${escapeAttr(pdfDraft.objective)}</div>
+        <div class="cv-avoid-break" style="margin-bottom: 6px; padding: 5.5px 9px; border-left: 3px solid #0284c7; background: #f8fafc; border-radius: 0 7px 7px 0;">
+          <div style="font-size: 7.6pt; font-weight: 700; color: #0369a1; text-transform: uppercase; margin-bottom: 1px;">${en ? 'Career Objective' : 'เป้าหมายทางอาชีพ'}</div>
+          <div style="font-size: 7.7pt; color: #1e293b; line-height: 1.32;">${escapeAttr(pdfDraft.objective)}</div>
         </div>
 
         ${
           pdfDraft.includeHighlights
             ? `
-          <div class="cv-avoid-break" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 9px;">
+          <div class="cv-avoid-break" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px;">
             ${d.highlights
               .slice(0, 4)
               .map(
                 (h) => `
-              <div class="cv-chip" style="padding: 5.5px 7px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe;">
-                <div style="font-size: 10.5pt; font-weight: 800; color: #1d4ed8;">${h.value}</div>
-                <div style="font-size: 7.7pt; font-weight: 700; color: #0f172a;">${h.label}</div>
-                <div style="font-size: 6.7pt; color: #475569; line-height: 1.25;">${h.sub}</div>
+              <div class="cv-chip" style="padding: 4.5px 6px; border-radius: 7px; background: #eff6ff; border: 1px solid #bfdbfe;">
+                <div style="font-size: 9.8pt; font-weight: 800; color: #1d4ed8; line-height: 1.1;">${h.value}</div>
+                <div style="font-size: 7.2pt; font-weight: 700; color: #0f172a; margin-top: 1px;">${h.label}</div>
+                <div style="font-size: 6.2pt; color: #475569; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${h.sub}</div>
               </div>
             `
               )
@@ -509,25 +493,27 @@
             : ''
         }
 
-        <div style="display: grid; grid-template-columns: ${pdfDraft.includeExperience && pdfDraft.includeEducation ? '1.45fr 1fr' : '1fr'}; gap: 12px; margin-bottom: 8px;">
+        ${renderPillarsBlock()}
+
+        <div style="display: grid; grid-template-columns: ${pdfDraft.includeExperience && pdfDraft.includeEducation ? '1.45fr 1fr' : '1fr'}; gap: 10px; margin-bottom: 6px;">
           ${
             pdfDraft.includeExperience && expList.length
               ? `
             <div class="cv-avoid-break">
-              <div style="font-size: 9.6pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; margin-bottom: 5px;">
+              <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 1.5px; margin-bottom: 4px;">
                 ${en ? 'Work Experience' : 'ประสบการณ์การทำงาน'}
               </div>
               ${expList
                 .map(
                   (exp) => `
-                <div style="margin-bottom: 6px;">
-                  <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 8.6pt;">
+                <div style="margin-bottom: 5px;">
+                  <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 7.9pt;">
                     <span>${exp.role} — ${exp.organization}</span>
-                    <span style="color: #1d4ed8; font-size: 7.7pt; flex-shrink: 0; margin-left: 4px;">${exp.period}</span>
+                    <span style="color: #1d4ed8; font-size: 7pt; flex-shrink: 0; margin-left: 4px;">${exp.period}</span>
                   </div>
-                  <div style="font-size: 7.7pt; color: #475569; margin-bottom: 2px;">${exp.department}</div>
-                  <ul style="margin: 0; padding-left: 13px; font-size: 7.8pt; color: #334155; line-height: 1.32;">
-                    ${exp.duties.map((duty) => `<li style="margin-bottom: 1.5px;">${duty}</li>`).join('')}
+                  <div style="font-size: 7pt; color: #475569; margin-bottom: 1.5px;">${exp.department}</div>
+                  <ul style="margin: 0; padding-left: 12px; font-size: 7.1pt; color: #334155; line-height: 1.26;">
+                    ${exp.duties.map((duty) => `<li style="margin-bottom: 1px;">${duty}</li>`).join('')}
                   </ul>
                 </div>
               `
@@ -542,16 +528,16 @@
             pdfDraft.includeEducation
               ? `
             <div class="cv-avoid-break">
-              <div style="font-size: 9.6pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; margin-bottom: 5px;">
+              <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 1.5px; margin-bottom: 4px;">
                 ${en ? 'Education' : 'ประวัติการศึกษา'}
               </div>
               ${d.education
                 .map(
                   (edu) => `
-                <div style="margin-bottom: 5.5px;">
-                  <div style="font-size: 8.2pt; font-weight: 700; line-height: 1.25;">${edu.degree}</div>
-                  <div style="font-size: 7.6pt; color: #334155;">${edu.institution} (${edu.period})</div>
-                  ${edu.detail ? `<div style="font-size: 7.2pt; color: #1d4ed8; font-weight: 600;">${edu.detail}</div>` : ''}
+                <div style="margin-bottom: 4.5px;">
+                  <div style="font-size: 7.6pt; font-weight: 700; line-height: 1.2;">${edu.degree}</div>
+                  <div style="font-size: 7pt; color: #334155;">${edu.institution} (${edu.period})</div>
+                  ${edu.detail ? `<div style="font-size: 6.7pt; color: #1d4ed8; font-weight: 600;">${edu.detail}</div>` : ''}
                 </div>
               `
                 )
@@ -561,127 +547,37 @@
               : ''
           }
         </div>
-
-        ${
-          pdfDraft.includeSkills && skillList.length
-            ? `
-          <div class="cv-avoid-break" style="margin-bottom: 8px;">
-            <div style="font-size: 9.4pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; margin-bottom: 5px;">
-              ${en ? 'Core Skills & Digital Capabilities' : 'ทักษะและความสามารถพิเศษ'}
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-              ${skillList
-                .map(
-                  (sk) => `
-                <div style="padding: 5px 7px; border: 1px solid #dbeafe; border-radius: 7px; background: #f8fbff;">
-                  <div style="font-size: 8pt; font-weight: 700; color: #1e3a8a;">${sk.title}</div>
-                  <div style="font-size: 7.2pt; color: #334155; margin-top: 1px;">${sk.tags.join(' • ')}</div>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `
-            : ''
-        }
-
-        ${
-          pdfDraft.includeTrainings
-            ? `
-          <div class="cv-avoid-break">
-            <div style="font-size: 9.4pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; margin-bottom: 5px;">
-              ${en ? 'Key Specialized Trainings & Certifications' : 'การอบรมเฉพาะทางและการพัฒนาศักยภาพสำคัญ'}
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 7.4pt; color: #1e293b; line-height: 1.3;">
-              ${d.certificates
-                .filter((c) => !['cert-license', 'cert-degree', 'cert-patent'].includes(c.id))
-                .slice(0, 6)
-                .map(
-                  (c) => `
-                <div style="display: flex; align-items: flex-start; gap: 4px;">
-                  <span style="color: #1d4ed8; font-weight: 700;">•</span>
-                  <span><b>${c.title}</b> <span style="color: #475569;">(${c.issuer}, ${c.date})</span></span>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `
-            : ''
-        }
       </div>
-      ${!pdfDraft.includePage2 && !(pdfDraft.includePrimaryCare && pdfDraft.primaryCareSeparatePage) ? closingFooterHtml : ''}
+      ${!pdfDraft.includePage2 ? closingFooterHtml : ''}
     `);
 
-    // ===== SHEET (OPTIONAL DEDICATED SHPH 4 PILLARS A4 PAGE) =====
-    if (pdfDraft.includePrimaryCare && pdfDraft.primaryCareSeparatePage && pillarList.length) {
-      sheets.push(`
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #059669; padding-bottom: 4px; margin-bottom: 9px;">
-            <div style="font-size: 10.6pt; font-weight: 800; color: #065f46;">
-              ${en ? 'Primary Health Care Excellence (4 Pillars — SHPH)' : 'ผลงานสาธารณสุขปฐมภูมิ 4 มิติ (ส่งเสริม • ป้องกัน • รักษา • ฟื้นฟู) — รพ.สต.'}
-            </div>
-            <div style="font-size: 8.2pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
-          </div>
-          ${renderPillarsBlock(true)}
-          ${
-            !pdfDraft.includePage2 && pdfDraft.includePublication
-              ? `
-            <div class="cv-avoid-break" style="padding: 6px 10px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; margin-top: 9px;">
-              <div style="font-size: 7.8pt; font-weight: 700; color: #1e40af;">${en ? 'National Publication (WESR) & SRRT:' : 'ผลงานตีพิมพ์ระดับชาติ (WESR) และทีมสอบสวนโรค (SRRT):'}</div>
-              <div style="font-size: 7.8pt; font-weight: 700; color: #0f172a; margin-top: 1px;">“${d.publication.title}”</div>
-              <div style="font-size: 7.1pt; color: #334155;">${d.publication.journal}</div>
-            </div>
-          `
-              : ''
-          }
-        </div>
-        ${!pdfDraft.includePage2 ? closingFooterHtml : ''}
-      `);
-    }
-
-    // ===== SHEET (APPENDIX: INNOVATIONS, WESR, EVIDENCE, ACTIVITIES) =====
+    // ===== SHEET 2 (BACK OF A4 — STRICT MAX 2 PAGES FOR DUPLEX PRINTING) =====
     if (pdfDraft.includePage2) {
       sheets.push(`
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; margin-bottom: 8px;">
-            <div style="font-size: 10.4pt; font-weight: 700; color: #1e3a8a;">
-              ${en ? 'Innovations, Impact, Evidence & Activities' : 'ภาคผนวก: ผลงานนวัตกรรม ผลลัพธ์เชิงประจักษ์ หลักฐานสำคัญ และกิจกรรมเด่น'}
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 3.5px; margin-bottom: 7px;">
+            <div style="font-size: 10pt; font-weight: 700; color: #1e3a8a;">
+              ${en ? 'Innovations, Skills, WESR Publication & Key Evidence (Back Page)' : 'ด้านหลัง: นวัตกรรมดิจิทัล ทักษะเฉพาะทาง ผลงานตีพิมพ์ (WESR) และหลักฐานสำคัญ'}
             </div>
-            <div style="font-size: 8.2pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
+            <div style="font-size: 7.8pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
           </div>
-
-          ${
-            pdfDraft.includePrimaryCare && !pdfDraft.primaryCareSeparatePage && pillarList.length
-              ? `
-            <div style="margin-bottom: 8px;">
-              <div style="font-size: 8.8pt; font-weight: 700; color: #065f46; border-bottom: 1.5px solid #10b981; padding-bottom: 2px; margin-bottom: 5px;">
-                ${en ? '4 Pillars of Primary Health Care (SHPH)' : 'งานสาธารณสุขปฐมภูมิ 4 มิติ (รพ.สต.)'}
-              </div>
-              ${renderPillarsBlock(false)}
-            </div>
-          `
-              : ''
-          }
 
           ${
             innoList.length
               ? `
-            <div class="cv-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+            <div class="cv-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5.5px; margin-bottom: 7px;">
               ${innoList
                 .map(
                   (item) => `
-                <div style="display: flex; gap: 7px; padding: 5.5px; border: 1px solid #cbd5e1; border-radius: 7px; background: #ffffff; align-items: flex-start;">
-                  <img src="${previewSrc(item.images[0].src)}" alt="${item.title}" style="width: 64px; height: 46px; object-fit: contain; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 5px; flex-shrink: 0;" />
+                <div style="display: flex; gap: 6px; padding: 5px; border: 1px solid #cbd5e1; border-radius: 7px; background: #ffffff; align-items: flex-start;">
+                  <img src="${previewSrc(item.images[0].src)}" alt="${item.title}" style="width: 58px; height: 42px; object-fit: contain; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 5px; flex-shrink: 0;" />
                   <div style="min-width: 0;">
-                    <div style="font-size: 7.9pt; font-weight: 700; color: #0f172a; line-height: 1.2;">${item.title}</div>
-                    <div style="font-size: 6.8pt; font-weight: 700; color: #1d4ed8; margin: 1px 0 2px;">${item.badge}</div>
-                    <div style="font-size: 6.7pt; color: #334155; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.summary}</div>
+                    <div style="font-size: 7.6pt; font-weight: 700; color: #0f172a; line-height: 1.18;">${item.title}</div>
+                    <div style="font-size: 6.5pt; font-weight: 700; color: #1d4ed8; margin: 1px 0;">${item.badge}</div>
+                    <div style="font-size: 6.4pt; color: #334155; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${item.summary}</div>
                     ${
                       pdfDraft.includeImpactInInno && item.impactMetrics
-                        ? `<div style="margin-top: 2px; padding: 1.5px 4px; border-radius: 4px; background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 6.5pt; color: #065f46; font-weight: 600;">✓ ${item.impactMetrics.result}</div>`
+                        ? `<div style="margin-top: 2px; padding: 1px 4px; border-radius: 4px; background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 6.2pt; color: #065f46; font-weight: 600;">✓ ${item.impactMetrics.result}</div>`
                         : ''
                     }
                   </div>
@@ -697,10 +593,60 @@
           ${
             pdfDraft.includePublication
               ? `
-            <div class="cv-avoid-break" style="padding: 5.5px 9px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 7px; margin-bottom: 8px;">
-              <div style="font-size: 7.7pt; font-weight: 700; color: #1e40af;">${en ? 'National Publication (WESR) & SRRT:' : 'ผลงานตีพิมพ์ระดับชาติ (WESR) และทีมสอบสวนโรค (SRRT):'}</div>
-              <div style="font-size: 7.7pt; font-weight: 700; color: #0f172a; margin-top: 1px;">“${d.publication.title}”</div>
-              <div style="font-size: 7pt; color: #334155;">${d.publication.journal}</div>
+            <div class="cv-avoid-break" style="padding: 5px 8px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 7px; margin-bottom: 7px;">
+              <div style="font-size: 7.4pt; font-weight: 700; color: #1e40af;">${en ? 'National Publication (WESR) & SRRT:' : 'ผลงานตีพิมพ์ระดับชาติ (WESR) และทีมสอบสวนโรค (SRRT):'}</div>
+              <div style="font-size: 7.4pt; font-weight: 700; color: #0f172a; margin-top: 1px;">“${d.publication.title}”</div>
+              <div style="font-size: 6.7pt; color: #334155;">${d.publication.journal}</div>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            pdfDraft.includeSkills && skillList.length
+              ? `
+            <div class="cv-avoid-break" style="margin-bottom: 7px;">
+              <div style="font-size: 8.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 1.5px; margin-bottom: 4.5px;">
+                ${en ? 'Core Skills & Digital Capabilities' : 'ทักษะและความสามารถพิเศษ'}
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                ${skillList
+                  .map(
+                    (sk) => `
+                  <div style="padding: 4px 6.5px; border: 1px solid #dbeafe; border-radius: 6px; background: #f8fbff;">
+                    <div style="font-size: 7.4pt; font-weight: 700; color: #1e3a8a;">${sk.title}</div>
+                    <div style="font-size: 6.6pt; color: #334155; margin-top: 1px;">${sk.tags.join(' • ')}</div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          ${
+            pdfDraft.includeTrainings
+              ? `
+            <div class="cv-avoid-break" style="margin-bottom: 7px;">
+              <div style="font-size: 8.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #2563eb; padding-bottom: 1.5px; margin-bottom: 4px;">
+                ${en ? 'Key Specialized Trainings & Certifications' : 'การอบรมเฉพาะทางและการพัฒนาศักยภาพสำคัญ'}
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px 8px; font-size: 6.8pt; color: #1e293b; line-height: 1.24;">
+                ${d.certificates
+                  .filter((c) => !['cert-license', 'cert-degree', 'cert-patent'].includes(c.id))
+                  .slice(0, 6)
+                  .map(
+                    (c) => `
+                  <div style="display: flex; align-items: flex-start; gap: 3px;">
+                    <span style="color: #1d4ed8; font-weight: 700;">•</span>
+                    <span><b>${c.title}</b> <span style="color: #475569;">(${c.date})</span></span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
             </div>
           `
               : ''
@@ -709,21 +655,21 @@
           ${
             pdfDraft.includeEvidenceImages && evidenceCerts.length
               ? `
-            <div class="cv-avoid-break" style="margin-bottom: 8px;">
-              <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+            <div class="cv-avoid-break" style="margin-bottom: 6px;">
+              <div style="font-size: 8.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 1.5px; margin-bottom: 5px;">
                 ${en ? `Official Licenses, Patent & Key Certificates (${evidenceCerts.length} Selected)` : `ภาพหลักฐานสำคัญ: ใบประกอบวิชาชีพ ปริญญาบัตร อนุสิทธิบัตร ลิขสิทธิ์ และเกียรติบัตร (${evidenceCerts.length} ฉบับ)`}
               </div>
-              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
                 ${evidenceCerts
                   .map(
                     (c) => `
                   <div style="border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff; display: flex; flex-direction: column;">
-                    <div style="height: 80px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 2px; border-bottom: 1px solid #e2e8f0;">
+                    <div style="height: 66px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 2px; border-bottom: 1px solid #e2e8f0;">
                       <img src="${previewSrc(c.image)}" alt="${c.title}" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
                     </div>
-                    <div style="padding: 3px 4px; font-size: 6.2pt; line-height: 1.18;">
+                    <div style="padding: 2.5px 4px; font-size: 5.9pt; line-height: 1.15;">
                       <div style="font-weight: 700; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${c.title}</div>
-                      <div style="color: #1d4ed8; margin-top: 1px;">${c.date}</div>
+                      <div style="color: #1d4ed8; margin-top: 0.5px;">${c.date}</div>
                     </div>
                   </div>
                 `
@@ -738,20 +684,20 @@
           ${
             pdfDraft.includeActivitiesStrip && d.activities && d.activities.length
               ? `
-            <div class="cv-avoid-break" style="margin-bottom: 6px;">
-              <div style="font-size: 8.8pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 2px; margin-bottom: 6px;">
+            <div class="cv-avoid-break" style="margin-bottom: 5px;">
+              <div style="font-size: 8.5pt; font-weight: 700; color: #1e3a8a; border-bottom: 1.5px solid #1d4ed8; padding-bottom: 1.5px; margin-bottom: 5px;">
                 ${en ? 'Fieldwork, Innovation Showcases & Leadership Highlights' : 'ประมวลภาพกิจกรรมเด่น การนำเสนอนวัตกรรม และภาคสนาม'}
               </div>
-              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
                 ${d.activities
                   .slice(0, 4)
                   .map(
                     (act) => `
                   <div style="border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #fff;">
-                    <div style="height: 60px; background: #f8fafc; overflow: hidden;">
+                    <div style="height: 52px; background: #f8fafc; overflow: hidden;">
                       <img src="${previewSrc(act.image)}" alt="${act.title}" style="width: 100%; height: 100%; object-fit: cover;" />
                     </div>
-                    <div style="padding: 3px 4px; font-size: 6.1pt; line-height: 1.18;">
+                    <div style="padding: 2.5px 4px; font-size: 5.8pt; line-height: 1.15;">
                       <div style="font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.title}</div>
                       <div style="color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${act.place}</div>
                     </div>
@@ -774,7 +720,7 @@
       .map(
         (html, idx) => `
         <div class="a4-sheet ${densityClass}" style="font-family: 'IBM Plex Sans Thai', sans-serif; color: #0f172a;">
-          <span class="a4-sheet-badge no-print">หน้า ${idx + 1} / ${total} • A4 (210×297mm)</span>
+          <span class="a4-sheet-badge no-print">${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4 (210×297mm)</span>
           ${html}
         </div>
       `
@@ -950,13 +896,12 @@
               </div>
             </div>
 
-            <!-- Toggle Sections & Items (Strict A4 Controls) -->
+            <!-- Toggle Sections & Items (Strict 2-Page Duplex A4 Controls) -->
             <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
-              <div class="font-bold text-blue-800">ชุดจัดหน้ากระดาษ A4 ด่วน (บังคับพอดีแผ่น A4 เป๊ะ)</div>
+              <div class="font-bold text-blue-800">ชุดจัดหน้า A4 หน้า-หลัง (บังคับไม่เกิน 2 หน้า A4)</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="pdfApplyPreset('shph-2page')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">🏥 ยื่น รพ.สต. (2 หน้า A4)</button>
-                <button type="button" onclick="pdfApplyPreset('shph-3page')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold">📑 ครบทุกหลักฐาน (3 หน้า A4)</button>
-                <button type="button" onclick="pdfApplyPreset('compact-1page')" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold">📄 กระชับ 1 หน้า A4</button>
+                <button type="button" onclick="pdfApplyPreset('shph-duplex')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">🏥 A4 หน้า-หลัง (2 หน้า — ยื่น รพ.สต.)</button>
+                <button type="button" onclick="pdfApplyPreset('compact-1page')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold">📄 กระชับ 1 หน้า A4</button>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -971,7 +916,7 @@
                       ([val, lbl]) => `
                     <button type="button" onclick="pdfDraftDensity('${val}')"
                       class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                        (pdfDraft.density || 'normal') === val
+                        (pdfDraft.density || 'compact') === val
                           ? 'bg-blue-600 text-white border-blue-600'
                           : 'bg-white text-slate-600 border-slate-300'
                       }">${lbl}</button>
@@ -981,23 +926,22 @@
                 </div>
               </div>
 
-              <div class="font-bold text-blue-800 pt-2 border-t border-slate-100">เลือกเปิด/ปิดหมวดหมู่ที่จะแสดงใน PDF</div>
+              <div class="font-bold text-blue-800 pt-2 border-t border-slate-100">เลือกเปิด/ปิดหมวดหมู่ (หน้า 1 ด้านหน้า / หน้า 2 ด้านหลัง)</div>
               <div class="grid grid-cols-2 gap-2">
                 ${[
-                  ['includeHighlights', 'กล่อง 4 สถิติเด่น'],
-                  ['includeExperience', 'ประสบการณ์ทำงาน'],
-                  ['includeEducation', 'ประวัติการศึกษา'],
-                  ['includeSkills', 'ทักษะความสามารถ'],
-                  ['includeTrainings', 'การอบรมเฉพาะทาง (หน้า 1)'],
-                  ['includePrimaryCare', '🏥 4 มิติ รพ.สต.'],
-                  ['primaryCareSeparatePage', 'แยก 4 มิติเป็นหน้า A4 เฉพาะ'],
-                  ['includePillarPhotos', 'ภาพ Canva ใน 4 มิติ'],
-                  ['includePage2', 'เปิดหน้าภาคผนวก (นวัตกรรม/หลักฐาน)'],
-                  ['includeImpactInInno', 'ผลลัพธ์จริง (Impact Metrics)'],
-                  ['includePublication', 'ผลงานตีพิมพ์ WESR'],
-                  ['includeEvidenceImages', 'ภาพหลักฐานสำคัญ'],
-                  ['includeActivitiesStrip', 'ภาพกิจกรรมเด่น 4 ภาพ'],
-                  ['includeClosingFooter', 'ความพร้อม + คติประจำใจ']
+                  ['includeHighlights', 'หน้า 1: 4 สถิติเด่น'],
+                  ['includePrimaryCare', 'หน้า 1: 🏥 4 มิติ รพ.สต.'],
+                  ['includePillarPhotos', 'หน้า 1: ภาพ Canva ใน 4 มิติ'],
+                  ['includeExperience', 'หน้า 1: ประสบการณ์ทำงาน'],
+                  ['includeEducation', 'หน้า 1: ประวัติการศึกษา'],
+                  ['includePage2', 'เปิดหน้า 2 (ด้านหลัง A4)'],
+                  ['includeImpactInInno', 'หน้า 2: ผลลัพธ์จริง (Impact)'],
+                  ['includePublication', 'หน้า 2: ผลงานตีพิมพ์ WESR'],
+                  ['includeSkills', 'หน้า 2: ทักษะความสามารถ'],
+                  ['includeTrainings', 'หน้า 2: การอบรมเฉพาะทาง'],
+                  ['includeEvidenceImages', 'หน้า 2: ภาพหลักฐานสำคัญ'],
+                  ['includeActivitiesStrip', 'หน้า 2: ภาพกิจกรรม 4 ภาพ'],
+                  ['includeClosingFooter', 'ท้ายหน้า: คติ & ความพร้อม']
                 ]
                   .map(
                     ([k, lbl]) => `
