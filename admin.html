@@ -58,17 +58,28 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       transform-origin: top center;
     }
 
     .a4-sheet-main {
       display: flex;
       flex-direction: column;
-      gap: var(--a4-gap, 7px);
-      flex: 1 1 auto;
-      justify-content: space-evenly;
+      gap: 8px;
+    }
+
+    /* Inline click-to-edit visual cue on screen only (hidden on print) */
+    .a4-sheet [contenteditable="true"]:hover {
+      outline: 1.5px dashed #3b82f6;
+      outline-offset: 2px;
+      border-radius: 4px;
+      cursor: text;
+    }
+    .a4-sheet [contenteditable="true"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+      background: rgba(239, 246, 255, 0.7);
+      border-radius: 4px;
     }
 
     .a4-sheet-badge {
@@ -143,6 +154,10 @@
       .cv-pillar-card {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      .a4-sheet [contenteditable="true"] {
+        outline: none !important;
+        background: transparent !important;
       }
       .cv-avoid-break {
         break-inside: avoid;
@@ -288,6 +303,6 @@
 
   <!-- Load live data.js (fresh) + Admin CMS & PDF Builder Controller -->
   <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="cms.js?v=20261203d"></script>
+  <script src="cms.js?v=20261203e"></script>
 </body>
 </html>
