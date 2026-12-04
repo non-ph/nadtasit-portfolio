@@ -81,6 +81,7 @@
     renderCmsBody();
     if (window.lucide) lucide.createIcons();
     if (cmsTab === 'pdf') {
+      bindPdfInlineEdits();
       requestAnimationFrame(() => {
         autoFitA4Sheets();
         const root = document.getElementById('pdf-print-root');
@@ -282,12 +283,18 @@
         activities: 2,
         closingFooter: 2
       },
-      // Sub-options
+      // Sub-options & Visual Formatting (all saved in exported .json)
       includePillarPhotos: true,
       includeImpactInInno: true,
+      bannerTheme: 'ocean', // 'ocean' | 'navy' | 'emerald' | 'indigo'
+      pageMargin: 'normal', // 'narrow' | 'normal' | 'wide'
+      sectionGap: 8,        // 5 | 8 | 12 (px)
+      fontScale: 100,       // 85 - 115 (%)
       // A4 Fit Density: 'normal' | 'compact' | 'ultra' + Shrink-only Auto-Fit
       density: 'compact',
       autoFit: true,
+      // Persisted inline click-to-edit text overrides (key -> innerHTML)
+      inlineEdits: {},
       // Per-item toggles
       enabledExpIds: d.experience.map((_, i) => i),
       enabledPillarIds: (d.primaryCarePillars || []).map((p) => p.id),
@@ -394,15 +401,58 @@
     showToast('โหลดข้อมูลตั้งต้นจาก data.js ใหม่แล้ว');
   };
 
+  function captureAllPdfInlineEdits() {
+    const root = document.getElementById('pdf-print-root');
+    if (!root || !pdfDraft) return;
+    if (!pdfDraft.inlineEdits) pdfDraft.inlineEdits = {};
+    root.querySelectorAll('[data-edit-key]').forEach((el) => {
+      const k = el.getAttribute('data-edit-key');
+      if (k && el.dataset.edited === '1') {
+        pdfDraft.inlineEdits[k] = el.innerHTML;
+      }
+    });
+  }
+
+  function bindPdfInlineEdits() {
+    const root = document.getElementById('pdf-print-root');
+    if (!root || !pdfDraft) return;
+    if (!pdfDraft.inlineEdits) pdfDraft.inlineEdits = {};
+    root.querySelectorAll('[data-sec-block]').forEach((block) => {
+      const blockId = block.getAttribute('data-sec-block');
+      const editables = block.querySelectorAll('[contenteditable="true"]');
+      editables.forEach((el, idx) => {
+        const key = `${blockId}::${idx}`;
+        el.setAttribute('data-edit-key', key);
+        if (Object.prototype.hasOwnProperty.call(pdfDraft.inlineEdits, key)) {
+          el.innerHTML = pdfDraft.inlineEdits[key];
+          el.dataset.edited = '1';
+        }
+        el.addEventListener('input', () => {
+          el.dataset.edited = '1';
+          pdfDraft.inlineEdits[key] = el.innerHTML;
+        });
+      });
+    });
+  }
+
+  window.pdfClearInlineEdits = function () {
+    if (!confirm('ล้างข้อความที่คลิกแก้บนหน้ากระดาษทั้งหมดกลับเป็นค่าเดิม?')) return;
+    pdfDraft.inlineEdits = {};
+    renderPdfPreviewOnly();
+    showToast('ล้างข้อความที่แก้บนหน้ากระดาษแล้ว');
+  };
+
   window.pdfExportJson = function () {
-    const blob = new Blob([JSON.stringify(pdfDraft, null, 2)], { type: 'application/json;charset=utf-8' });
+    captureAllPdfInlineEdits();
+    const payload = Object.assign({ _schemaVersion: 2, _exportedAt: new Date().toISOString() }, pdfDraft);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = `nadtasit-cv-draft-${pdfDraft.refTag || 'local'}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('ส่งออกไฟล์ตั้งค่า PDF (.json) ลงเครื่องแล้ว (ไม่ถูกอัปโหลดขึ้น GitHub)');
+    showToast('ส่งออกไฟล์ตั้งค่า PDF (.json) ครบทั้งรูปแบบ ข้อความที่แก้ และการจัดหน้าแล้ว');
   };
 
   window.pdfImportJson = function (inputEl) {
@@ -412,9 +462,13 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        pdfDraft = Object.assign({}, pdfDraft, parsed);
+        // Merge cleanly while preserving nested objects (sectionPages, inlineEdits)
+        const nextDraft = Object.assign({}, pdfDraft, parsed);
+        if (parsed.sectionPages) nextDraft.sectionPages = Object.assign({}, pdfDraft.sectionPages, parsed.sectionPages);
+        if (parsed.inlineEdits) nextDraft.inlineEdits = Object.assign({}, parsed.inlineEdits);
+        pdfDraft = nextDraft;
         renderCmsBody();
-        showToast('นำเข้าไฟล์ตั้งค่า PDF (.json) เรียบร้อยแล้ว');
+        showToast('นำเข้าไฟล์ตั้งค่า PDF (.json) ครบทั้งการจัดหน้า รูปแบบ และข้อความที่แก้แล้ว');
       } catch (err) {
         alert('ไฟล์ .json ไม่ถูกต้อง: ' + err.message);
       }
@@ -736,13 +790,30 @@
     const page2Ids = secOrder.filter((id) => secPages[id] === 2 && id !== 'closingFooter');
     const footerPage = secPages.closingFooter || 0;
 
+    const bannerGradients = {
+      ocean: 'linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%)',
+      navy: 'linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%)',
+      emerald: 'linear-gradient(120deg, #065f46 0%, #059669 55%, #0d9488 100%)',
+      indigo: 'linear-gradient(120deg, #312e81 0%, #4f46e5 55%, #0284c7 100%)'
+    };
+    const bannerBg = bannerGradients[pdfDraft.bannerTheme || 'ocean'] || bannerGradients.ocean;
+    const marginMap = { narrow: '6.5mm 8.5mm', normal: '8.5mm 10.5mm', wide: '11mm 13mm' };
+    const sheetPadding = marginMap[pdfDraft.pageMargin || 'normal'] || marginMap.normal;
+    const secGap = Number(pdfDraft.sectionGap || 8);
+    const fontScale = Math.max(85, Math.min(115, Number(pdfDraft.fontScale || 100)));
+
+    const wrapSec = (id) => {
+      const innerHtml = sectionRenderers[id] ? sectionRenderers[id]() : '';
+      return innerHtml ? `<div data-sec-block="${id}">${innerHtml}</div>` : '';
+    };
+
     const sheets = [];
 
     // ===== SHEET 1 (FRONT OF A4) =====
     sheets.push(`
-      <div class="a4-sheet-inner">
-        <div class="a4-sheet-main">
-          <div class="cv-banner" style="background: linear-gradient(120deg, #0284c7 0%, #2563eb 55%, #0d9488 100%); color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+      <div class="a4-sheet-inner" style="font-size: ${fontScale}%; gap: ${secGap}px;">
+        <div class="a4-sheet-main" style="gap: ${secGap}px;">
+          <div data-sec-block="banner" class="cv-banner" style="background: ${bannerBg}; color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
             <div style="display: flex; align-items: center; gap: 11px;">
               <img src="${previewSrc(d.profile.photo)}" alt="${escapeAttr(pdfDraft.nameTh)}" style="width: 60px; height: 74px; object-fit: cover; object-position: top; border-radius: 7px; border: 2px solid rgba(255,255,255,0.85); background: #fff;" />
               <div>
@@ -763,26 +834,26 @@
               ${pdfDraft.refTag ? `<div style="font-size: 5.5pt; color: #64748b;">ref: ${escapeAttr(pdfDraft.refTag)}</div>` : ''}
             </div>
           </div>
-          ${page1Ids.map((id) => (sectionRenderers[id] ? sectionRenderers[id]() : '')).join('')}
+          ${page1Ids.map((id) => wrapSec(id)).join('')}
         </div>
-        ${footerPage === 1 ? sectionRenderers.closingFooter() : ''}
+        ${footerPage === 1 ? wrapSec('closingFooter') : ''}
       </div>
     `);
 
     // ===== SHEET 2 (BACK OF A4 — SHOWN ONLY IF AT LEAST 1 SECTION IS ASSIGNED TO PAGE 2) =====
     if (page2Ids.length > 0 || footerPage === 2) {
       sheets.push(`
-        <div class="a4-sheet-inner">
-          <div class="a4-sheet-main">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 3.5px;">
+        <div class="a4-sheet-inner" style="font-size: ${fontScale}%; gap: ${secGap}px;">
+          <div class="a4-sheet-main" style="gap: ${secGap}px;">
+            <div data-sec-block="page2head" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 3.5px;">
               <div ${ed} style="font-size: 9.8pt; font-weight: 700; color: #1e3a8a;">
                 ${escapeAttr(pdfDraft.page2Title || (en ? 'Back Page' : 'ด้านหลัง: ผลงานและหลักฐานสำคัญ'))}
               </div>
               <div ${ed} style="font-size: 7.8pt; color: #475569; font-weight: 600;">${escapeAttr(pdfDraft.nameTh)} (${escapeAttr(licenseDisplay)})</div>
             </div>
-            ${page2Ids.map((id) => (sectionRenderers[id] ? sectionRenderers[id]() : '')).join('')}
+            ${page2Ids.map((id) => wrapSec(id)).join('')}
           </div>
-          ${footerPage === 2 ? sectionRenderers.closingFooter() : ''}
+          ${footerPage === 2 ? wrapSec('closingFooter') : ''}
         </div>
       `);
     }
@@ -791,7 +862,7 @@
     return sheets
       .map(
         (html, idx) => `
-        <div class="a4-sheet ${densityClass}" style="font-family: 'IBM Plex Sans Thai', sans-serif; color: #0f172a;">
+        <div class="a4-sheet ${densityClass}" style="font-family: 'IBM Plex Sans Thai', sans-serif; color: #0f172a; padding: ${sheetPadding};">
           <span class="a4-sheet-badge no-print" data-sheet-label="${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4">${idx === 0 ? 'ด้านหน้า' : 'ด้านหลัง'} • หน้า ${idx + 1} / ${total} • A4</span>
           ${html}
         </div>
@@ -838,6 +909,7 @@
     const el = document.getElementById('pdf-print-root');
     if (el) {
       el.innerHTML = buildPdfPreviewHtml();
+      bindPdfInlineEdits();
       requestAnimationFrame(() => {
         autoFitA4Sheets();
         // Re-fit after images finish loading
@@ -859,6 +931,11 @@
 
   window.pdfDraftDensity = function (val) {
     pdfDraft.density = val;
+    renderCmsBody();
+  };
+
+  window.pdfStyleUpdate = function (field, val) {
+    pdfDraft[field] = val;
     renderCmsBody();
   };
 
@@ -1005,8 +1082,13 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-blue-800">✏️ แก้ไขข้อความเฉพาะฉบับพิมพ์ (ไม่กระทบหน้าเว็บหลัก)</span>
               </div>
-              <div class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5">
-                💡 <b>คลิกแก้บนหน้ากระดาษได้เลย:</b> สามารถคลิกที่ข้อความทุกจุดในตัวอย่างหน้ากระดาษ A4 ด้านขวา เพื่อพิมพ์แก้/ย่อข้อความได้โดยตรงก่อนกดพิมพ์!
+              <div class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span>💡 <b>คลิกแก้บนหน้ากระดาษได้เลย:</b> ข้อความที่คลิกแก้บนกระดาษจะถูกบันทึกรวมในไฟล์ <code>.json</code> ด้วย!</span>
+                ${
+                  pdfDraft.inlineEdits && Object.keys(pdfDraft.inlineEdits).length
+                    ? `<button type="button" onclick="pdfClearInlineEdits()" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-rose-200 text-rose-600 font-bold text-[10px]">ล้างที่แก้ (${Object.keys(pdfDraft.inlineEdits).length})</button>`
+                    : ''
+                }
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
@@ -1053,6 +1135,79 @@
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="pdfApplyPreset('shph-duplex')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">🏥 A4 หน้า-หลัง (2 หน้า — ยื่น รพ.สต.)</button>
                 <button type="button" onclick="pdfApplyPreset('compact-1page')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold">📄 กระชับ 1 หน้า A4</button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <span class="font-semibold text-slate-600">ธีมสีหัวกระดาษ:</span>
+                <div class="flex flex-wrap items-center gap-1">
+                  ${[
+                    ['ocean', 'ฟ้า-มิ้นต์'],
+                    ['navy', 'กรมท่าทางการ'],
+                    ['emerald', 'เขียวมรกต'],
+                    ['indigo', 'ม่วง-คราม']
+                  ]
+                    .map(
+                      ([val, lbl]) => `
+                    <button type="button" onclick="pdfStyleUpdate('bannerTheme','${val}')"
+                      class="px-2 py-1 rounded-lg text-[10px] font-bold border ${
+                        (pdfDraft.bannerTheme || 'ocean') === val
+                          ? 'bg-blue-600 text-white border-blue-600'
+                          : 'bg-white text-slate-600 border-slate-300'
+                      }">${lbl}</button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-600 text-[11px]">ขอบกระดาษ:</span>
+                  <div class="flex gap-1">
+                    ${[
+                      ['narrow', 'แคบ'],
+                      ['normal', 'กลาง'],
+                      ['wide', 'กว้าง']
+                    ]
+                      .map(
+                        ([val, lbl]) => `
+                      <button type="button" onclick="pdfStyleUpdate('pageMargin','${val}')"
+                        class="px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                          (pdfDraft.pageMargin || 'normal') === val
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-slate-600 border-slate-300'
+                        }">${lbl}</button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-semibold text-slate-600 text-[11px]">ช่องว่างหมวด:</span>
+                  <div class="flex gap-1">
+                    ${[
+                      [5, 'แน่น'],
+                      [8, 'ปกติ'],
+                      [12, 'โปร่ง']
+                    ]
+                      .map(
+                        ([val, lbl]) => `
+                      <button type="button" onclick="pdfStyleUpdate('sectionGap',${val})"
+                        class="px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                          Number(pdfDraft.sectionGap || 8) === val
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-slate-600 border-slate-300'
+                        }">${lbl}</button>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+                <div class="sm:col-span-2 flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-600 text-[11px]">ขนาดตัวอักษร (${pdfDraft.fontScale || 100}%):</span>
+                  <input type="range" min="85" max="115" step="5" value="${pdfDraft.fontScale || 100}"
+                    oninput="pdfStyleUpdate('fontScale', Number(this.value))" class="flex-1 accent-blue-600" />
+                </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1922,6 +2077,7 @@
 
     if (window.lucide) lucide.createIcons();
     if (cmsTab === 'pdf') {
+      bindPdfInlineEdits();
       requestAnimationFrame(() => {
         autoFitA4Sheets();
         const root = document.getElementById('pdf-print-root');
