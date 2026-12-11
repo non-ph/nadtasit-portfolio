@@ -1,4 +1,4 @@
-// Auto-updated: added newly approved DIP software copyrights (PDPA-Safe) — 2026-12-11T05:14:59.309Z
+// Updated DIP copyright registration numbers per official registry export (PDPA-Safe) — 2026-12-11T05:16:22.700Z
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -155,9 +155,9 @@ const PORTFOLIO_DATA = {
         "accent": "amber"
       },
       {
-        "value": "4 ระบบ",
+        "value": "8 ระบบ",
         "label": "ลิขสิทธิ์ซอฟต์แวร์ (DIP)",
-        "sub": "1.Smart MRA 2.Smart HI CI Alert 3.SRRT EBS Command Center 4.โปรแกรมระบบบริหารจัดการและติดตามการจัดส่งยาทางไกล (Telemedicine) สำหรับผู้ป่วยโรคเรื้อรัง",
+        "sub": "Smart MRA, MRA Hub Thailand, Smart HI CI Alert, SRRT EBS, Epi-Triage Alert, SMART ANC, SHIFT-UP, Telemedicine",
         "accent": "sky"
       },
       {
@@ -180,7 +180,7 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": true,
         "title": "โปรแกรม Smart MRA",
         "subtitle": "ระบบตรวจประเมินคุณภาพการบันทึกเวชระเบียนตามคู่มือ สปสช.",
-        "badge": "ลิขสิทธิ์เลขที่ ว1.014305",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.014332",
         "badgeColor": "sky",
         "category": "Digital Health & MRA",
         "summary": "ระบบจำลองการตรวจสอบคุณภาพการบันทึกเวชระเบียน (Medical Record Audit) พัฒนาขึ้นเพื่อแก้ปัญหาความคลาดเคลื่อนและความล่าช้าในการทบทวนความสมบูรณ์ของเวชระเบียนแบบดั้งเดิม ช่วยให้บุคลากรทางการแพทย์และทีมคุณภาพโรงพยาบาลสามารถฝึกประเมิน ตรวจสอบเกณฑ์มาตรฐาน และวิเคราะห์จุดบกพร่องได้อย่างแม่นยำและเป็นระบบ ส่งผลให้ลดความผิดพลาดของการบันทึกข้อมูล เพิ่มความพร้อมในการรับรองคุณภาพโรงพยาบาล (HA) และยกระดับมาตรฐานการจัดเก็บข้อมูลทางคลินิก",
@@ -346,12 +346,12 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": false,
         "title": "ระบบ SRRT EBS Command Center",
         "subtitle": "ระบบเฝ้าระวังเหตุการณ์ผิดปกติและสอบสวนโรคเคลื่อนที่เร็วด้วยปัญญาประดิษฐ์",
-        "badge": "ลิขสิทธิ์เลขที่ ว1.001567 (คำขอ 483285)",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.014004 (คำขอ 483285)",
         "badgeColor": "sky",
         "category": "AI & Event-Based Surveillance",
         "summary": "แพลตฟอร์มศูนย์บัญชาการเฝ้าระวังเหตุการณ์ผิดปกติทางระบาดวิทยา (Event-Based Surveillance: EBS) ที่ประยุกต์ใช้ปัญญาประดิษฐ์ช่วยคัดกรอง วิเคราะห์สัญญาณข่าวสารโรคระบาด และสนับสนุนการสั่งการทีมเฝ้าระวังสอบสวนเคลื่อนที่เร็ว (SRRT) ได้อย่างทันท่วงที ลดความล่าช้าในการตรวจจับการระบาดในพื้นที่",
         "features": [
-          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.001567 (คำขอเลขที่ 483285 ออกให้ 16 ต.ค. 2569)",
+          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.014004 (คำขอเลขที่ 483285 ออกให้ 16 ต.ค. 2569)",
           "บูรณาการ AI วิเคราะห์สัญญาณข่าวและเหตุการณ์ผิดปกติทางสาธารณสุข (EBS) ในพื้นที่รับผิดชอบ",
           "สนับสนุนการติดตามสถานการณ์และประสานงานทีม SRRT แบบรวมศูนย์ (Command Center)"
         ],
@@ -366,7 +366,7 @@ const PORTFOLIO_DATA = {
         "images": [
           {
             "src": "assets/dip-483285.jpg",
-            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001567 (SRRT EBS Command Center)"
+            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.014004 (SRRT EBS Command Center)"
           }
         ]
       },
@@ -376,12 +376,12 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": false,
         "title": "ระบบบริหารจัดการและติดตามการจัดส่งยาทางไกล (Telemedicine)",
         "subtitle": "โปรแกรมบริหารจัดการและติดตามการจัดส่งยาทางไกลสำหรับผู้ป่วยโรคเรื้อรัง",
-        "badge": "ลิขสิทธิ์เลขที่ ว1.001562 (คำขอ 483185)",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.013999 (คำขอ 483185)",
         "badgeColor": "teal",
         "category": "Telemedicine & NCD Care",
         "summary": "ซอฟต์แวร์สนับสนุนบริการการแพทย์ทางไกล (Telemedicine) สำหรับผู้ป่วยโรคไม่ติดต่อเรื้อรัง (NCDs) แก้ปัญหาความแออัดในโรงพยาบาลและการขาดความต่อเนื่องในการรับยา ช่วยบริหารจัดการคิวจัดส่งยา ติดตามสถานะการจัดส่งถึงบ้านผู้ป่วย และตรวจสอบความต่อเนื่องในการรักษาได้อย่างเป็นระบบ",
         "features": [
-          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.001562 (คำขอเลขที่ 483185 ออกให้ 16 ต.ค. 2569)",
+          "จดแจ้งลิขสิทธิ์โปรแกรมคอมพิวเตอร์กับกรมทรัพย์สินทางปัญญา เลขทะเบียน ว1.013999 (คำขอเลขที่ 483185 ออกให้ 16 ต.ค. 2569)",
           "บริหารจัดการรายการและติดตามสถานะการจัดส่งยาทางไกลสำหรับผู้ป่วยโรคเรื้อรังในชุมชน",
           "ช่วยลดความแออัดของห้องตรวจผู้ป่วยนอกและเพิ่มการเข้าถึงบริการสุขภาพของผู้ป่วยติดบ้าน/ติดเตียง"
         ],
@@ -396,7 +396,7 @@ const PORTFOLIO_DATA = {
         "images": [
           {
             "src": "assets/dip-483185.jpg",
-            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001562 (Telemedicine จัดส่งยาทางไกล)"
+            "caption": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.013999 (Telemedicine จัดส่งยาทางไกล)"
           }
         ]
       }
@@ -675,7 +675,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "id": "cert-dip-483285",
-        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001567 — SRRT EBS Command Center",
+        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.014004 — SRRT EBS Command Center",
         "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
         "date": "16 ตุลาคม 2569",
         "category": "ip",
@@ -684,7 +684,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "id": "cert-dip-483185",
-        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.001562 — ระบบจัดส่งยาทางไกล Telemedicine",
+        "title": "หนังสือแสดงการแจ้งข้อมูลลิขสิทธิ์ ว1.013999 — ระบบจัดส่งยาทางไกล Telemedicine",
         "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
         "date": "16 ตุลาคม 2569",
         "category": "ip",
@@ -1069,9 +1069,9 @@ const PORTFOLIO_DATA = {
         "accent": "amber"
       },
       {
-        "value": "4 Systems",
+        "value": "8 Systems",
         "label": "Software Copyrights (DIP)",
-        "sub": "1. Smart MRA • 2. Smart HI CI Alert • 3. SRRT EBS Command Center • 4. Telemedicine Medication Delivery Tracker for Chronic Patients",
+        "sub": "Smart MRA, MRA Hub Thailand, Smart HI CI Alert, SRRT EBS, Epi-Triage Alert, SMART ANC, SHIFT-UP, Telemedicine",
         "accent": "sky"
       },
       {
@@ -1094,7 +1094,7 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": true,
         "title": "Smart MRA",
         "subtitle": "Medical Record Audit Web Application (NHSO Standard)",
-        "badge": "Copyright No. ว1.014305",
+        "badge": "Copyright No. ว1.014332",
         "badgeColor": "sky",
         "category": "Digital Health & MRA",
         "summary": "An interactive Medical Record Audit (MRA) simulation system designed to address inconsistencies and delays in manual chart reviews. It enables healthcare professionals and hospital quality teams to practice auditing, verify compliance criteria, and identify documentation gaps systematically—reducing recording errors, enhancing Hospital Accreditation (HA) readiness, and elevating clinical data standards.",
@@ -1260,12 +1260,12 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": false,
         "title": "SRRT EBS Command Center",
         "subtitle": "AI-Assisted Event-Based Surveillance & Rapid Response Command System",
-        "badge": "Copyright No. ว1.001567 (Ref. 483285)",
+        "badge": "Copyright No. ว1.014004 (Ref. 483285)",
         "badgeColor": "sky",
         "category": "AI & Event-Based Surveillance",
         "summary": "An Event-Based Surveillance (EBS) command platform integrating AI to detect unusual public health signals, triage outbreak rumors, and coordinate Rapid Response Team (SRRT) deployment—accelerating early outbreak detection and field response.",
         "features": [
-          "Registered software copyright with DIP Thailand (No. ว1.001567, Ref. 483285, issued 16 Oct 2026)",
+          "Registered software copyright with DIP Thailand (No. ว1.014004, Ref. 483285, issued 16 Oct 2026)",
           "AI-assisted signal verification for Event-Based Surveillance (EBS)",
           "Centralized coordination workflow for district SRRT operations"
         ],
@@ -1280,7 +1280,7 @@ const PORTFOLIO_DATA = {
         "images": [
           {
             "src": "assets/dip-483285.jpg",
-            "caption": "DIP Software Copyright Certificate ว1.001567 (SRRT EBS Command Center)"
+            "caption": "DIP Software Copyright Certificate ว1.014004 (SRRT EBS Command Center)"
           }
         ]
       },
@@ -1290,12 +1290,12 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": false,
         "title": "Telemedicine Medication Delivery Tracker",
         "subtitle": "Remote Medication Management & Delivery System for Chronic Disease Patients",
-        "badge": "Copyright No. ว1.001562 (Ref. 483185)",
+        "badge": "Copyright No. ว1.013999 (Ref. 483185)",
         "badgeColor": "teal",
         "category": "Telemedicine & NCD Care",
         "summary": "A telemedicine logistics application designed for chronic non-communicable disease (NCD) patients. Addresses hospital overcrowding and medication adherence gaps by organizing remote dispensing queues and tracking home medication deliveries systematically.",
         "features": [
-          "Registered software copyright with DIP Thailand (No. ว1.001562, Ref. 483185, issued 16 Oct 2026)",
+          "Registered software copyright with DIP Thailand (No. ว1.013999, Ref. 483185, issued 16 Oct 2026)",
           "End-to-end medication dispatch tracking for chronic disease patients",
           "Reduces OPD congestion and improves continuity of care for homebound patients"
         ],
@@ -1310,7 +1310,7 @@ const PORTFOLIO_DATA = {
         "images": [
           {
             "src": "assets/dip-483185.jpg",
-            "caption": "DIP Software Copyright Certificate ว1.001562 (Telemedicine Delivery Tracker)"
+            "caption": "DIP Software Copyright Certificate ว1.013999 (Telemedicine Delivery Tracker)"
           }
         ]
       }
@@ -1589,7 +1589,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "id": "cert-dip-483285",
-        "title": "Software Copyright ว1.001567 — SRRT EBS Command Center",
+        "title": "Software Copyright ว1.014004 — SRRT EBS Command Center",
         "issuer": "Department of Intellectual Property (DIP)",
         "date": "16 October 2026",
         "category": "ip",
@@ -1598,7 +1598,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "id": "cert-dip-483185",
-        "title": "Software Copyright ว1.001562 — Telemedicine Medication Delivery Tracker",
+        "title": "Software Copyright ว1.013999 — Telemedicine Medication Delivery Tracker",
         "issuer": "Department of Intellectual Property (DIP)",
         "date": "16 October 2026",
         "category": "ip",

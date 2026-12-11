@@ -854,7 +854,7 @@
             <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
             <span>Zero-PII Guarantee (PDPA 100%): ${isEn ? 'No patient HN/AN or names stored' : 'ไม่จัดเก็บเลข HN/AN หรือชื่อผู้ป่วยตามคู่มือ สปสช.'}</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold text-xs">ว1.014305</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 font-bold text-xs">ว1.014332</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
