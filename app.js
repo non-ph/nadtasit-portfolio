@@ -275,13 +275,14 @@
       .join('');
   }
 
-  // ---------- Render Publication & Fieldwork ----------
+  // ---------- Render Publication ----------
   function renderPublication() {
     const { publication } = getData();
     document.getElementById('pub-badge').textContent = publication.badge;
     document.getElementById('pub-title').textContent = `“${publication.title}”`;
     document.getElementById('pub-journal').textContent = publication.journal;
-    document.getElementById('pub-fieldwork').textContent = publication.fieldworkSummary;
+    const fwEl = document.getElementById('pub-fieldwork');
+    if (fwEl) fwEl.textContent = publication.fieldworkSummary || '';
 
     document.getElementById('fieldwork-photos').innerHTML = publication.fieldPhotos
       .map(

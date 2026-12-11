@@ -1,4 +1,4 @@
-// Updated DIP copyright registration numbers per official registry export (PDPA-Safe) — 2026-12-11T05:16:22.700Z
+// Removed SRRT fieldwork sub-card & synced EN publication title (PDPA-Safe) — 2026-12-11T05:49:45.674Z
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -945,7 +945,7 @@ const PORTFOLIO_DATA = {
         "viewDetail": "View Details",
         "tryDemo": "Launch Live Demo",
         "pubEyebrow": "Academic & Field Operations",
-        "pubTitle": "National Publication (WESR) & Rapid Response Team (SRRT) Operations",
+        "pubTitle": "Academic Publications (WESR)",
         "fieldworkLabel": "SRRT Rapid Response & Environmental Health",
         "careerEyebrow": "Career & Qualifications",
         "careerTitle": "Work Experience, Education & Core Competencies",
@@ -1319,7 +1319,7 @@ const PORTFOLIO_DATA = {
       "badge": "Accepted National Publication • WESR (Nov 2026)",
       "title": "Mass Casualty Traffic Accident Investigation: Passenger Van Rear-End Collision with Trailer Truck on Mittraphap Road, Non Sila District, Khon Kaen, 12 September 2026",
       "journal": "Weekly Epidemiological Surveillance Report (WESR) — Division of Epidemiology, Department of Disease Control",
-      "fieldworkSummary": "Active SRRT field investigator for mass casualty incidents, Scrub Typhus, and Typhoid Fever; conducts hospital environmental health and waste management audits while driving workplace health promotion with community health volunteer (VHV) networks.",
+      "fieldworkSummary": "",
       "fieldPhotos": [
         {
           "src": "assets/field-mx4ril5g.jpg",
