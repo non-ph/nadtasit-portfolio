@@ -71,8 +71,8 @@
               <i data-lucide="${icon}" class="w-5 h-5"></i>
             </div>
             <div class="text-xs font-semibold ${textMain} max-w-[260px]">${alt}</div>
-            <div class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 ${textMuted}">
-              assets/${labelText.replace(/^assets\//, '')}
+            <div class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800/90 ${textMuted}">
+              ${currentLang === 'en' ? 'Official document image pending upload' : 'เอกสารรับรอง (อยู่ระหว่างอัปโหลดภาพ)'}
             </div>
           </div>
           ${wmHtml}
@@ -108,8 +108,8 @@
             <i data-lucide="${icon}" class="w-5 h-5"></i>
           </div>
           <div class="text-xs font-semibold ${textMain} line-clamp-2 max-w-[220px]">${alt}</div>
-          <div class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800/80 ${textMuted}">
-            assets/${labelText.replace(/^assets\//, '')}
+          <div class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800/80 ${textMuted}">
+            ${currentLang === 'en' ? 'Document pending upload' : 'รออัปโหลดเอกสารรับรอง'}
           </div>
         </div>
         ${wmHtml}
@@ -204,27 +204,37 @@
       .map((item, idx) => {
         const coverImg = item.images[0];
         const th = innoThemes[idx % innoThemes.length];
+        const isPatent = item.id === 'patent-27248';
+        const statusBadgeClass = item.hasLiveDemo
+          ? 'bg-emerald-500 text-white'
+          : isPatent
+            ? 'bg-amber-400 text-slate-950'
+            : 'bg-sky-600 text-white';
+        const statusBadgeLabel = item.hasLiveDemo
+          ? (ui.sections.badgeLiveDemo || 'Live Demo')
+          : isPatent
+            ? (ui.sections.badgePatent || 'อนุสิทธิบัตร / สิ่งประดิษฐ์')
+            : (currentLang === 'en' ? 'Software Copyright (DIP)' : 'ลิขสิทธิ์ซอฟต์แวร์ (DIP)');
+
         return `
           <article class="bento-card relative group rounded-3xl border ${th.border} bg-gradient-to-br ${th.tint} overflow-hidden shadow-sm hover:shadow-lg flex flex-col print-border">
             <div class="h-1.5 w-full bg-gradient-to-r ${th.topBar}"></div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 px-3.5 py-2.5 bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/70 dark:border-slate-800">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${th.numBg} text-white shadow-sm">
+                #${item.number} • ${item.category}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm ${statusBadgeClass}">
+                ${statusBadgeLabel}
+              </span>
+            </div>
             <div onclick="openInnovationModal('${item.id}')" class="relative border-b border-slate-200/80 dark:border-slate-800 cursor-pointer">
               ${createSmartImageHTML({
                 src: coverImg.src,
                 alt: coverImg.caption,
-                icon: item.id === 'patent-27248' ? 'file-badge' : 'monitor-smartphone',
+                icon: isPatent ? 'file-badge' : 'monitor-smartphone',
                 aspectClass: 'aspect-[16/9]',
-                watermark: item.id === 'patent-27248'
+                watermark: isPatent
               })}
-              <span class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full text-[11px] font-bold ${th.numBg} text-white shadow-md">
-                #${item.number} • ${item.category}
-              </span>
-              <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-sm shadow-sm ${
-                item.hasLiveDemo
-                  ? 'bg-emerald-500 text-white'
-                  : 'bg-amber-400 text-slate-950'
-              }">
-                ${item.hasLiveDemo ? (ui.sections.badgeLiveDemo || 'Live Demo') : (ui.sections.badgePatent || 'อนุสิทธิบัตร / นวัตกรรมสิ่งประดิษฐ์')}
-              </span>
             </div>
 
             <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
@@ -479,9 +489,9 @@
               <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-snug">${edu.institution}</div>
               ${
                 edu.detail
-                  ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border ${theme.detailBg} mt-1">
-                      <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
-                      <span>${edu.detail}</span>
+                  ? `<div class="flex items-start gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border ${theme.detailBg} mt-1 leading-snug break-words">
+                      <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                      <span class="min-w-0">${edu.detail}</span>
                     </div>`
                   : ''
               }
