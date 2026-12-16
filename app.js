@@ -674,16 +674,19 @@
       }
     }
 
-    document.getElementById('additional-trainings-list').innerHTML = additionalTrainings
-      .map(
-        (t) => `
-        <li class="flex items-start gap-2.5 bg-white/80 dark:bg-slate-800/50 rounded-xl px-3 py-2 border border-sky-100 dark:border-slate-800">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
-          <span>${t}</span>
-        </li>
-      `
-      )
-      .join('');
+    const addTrainEl = document.getElementById('additional-trainings-list');
+    if (addTrainEl && Array.isArray(additionalTrainings)) {
+      addTrainEl.innerHTML = additionalTrainings
+        .map(
+          (t) => `
+          <li class="flex items-start gap-2.5 bg-white/80 dark:bg-slate-800/50 rounded-xl px-3 py-2 border border-sky-100 dark:border-slate-800">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+            <span>${t}</span>
+          </li>
+        `
+        )
+        .join('');
+    }
 
     lucide.createIcons();
   }

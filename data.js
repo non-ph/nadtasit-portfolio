@@ -1,4 +1,4 @@
-// Polished data consistency, removed duplicate trainings, ordered pending certs (PDPA-Safe) — 2026-12-16T08:55:10.352Z
+// Streamlined public profile & removed redundant sections (PDPA-Safe) — 2026-12-16T09:21:08.981Z
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -120,11 +120,6 @@ const PORTFOLIO_DATA = {
           "label": "วันเกิด / อายุ",
           "value": "28 มีนาคม 2546 (อายุ 23 ปี)",
           "icon": "calendar"
-        },
-        {
-          "label": "สัญชาติ / ศาสนา",
-          "value": "ไทย / พุทธ",
-          "icon": "flag"
         },
         {
           "label": "ที่อยู่ปัจจุบัน",
@@ -1034,11 +1029,6 @@ const PORTFOLIO_DATA = {
           "label": "Date of Birth / Age",
           "value": "28 March 2003 (Age 23)",
           "icon": "calendar"
-        },
-        {
-          "label": "Nationality / Religion",
-          "value": "Thai / Buddhism",
-          "icon": "flag"
         },
         {
           "label": "Current Location",

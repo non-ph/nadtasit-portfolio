@@ -192,23 +192,18 @@
             </div>
           </div>
 
-          <!-- CTA Buttons: 1 Clear Primary CTA + 2 Secondary Outline/Ghost -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+          <!-- CTA Buttons: 2 Focused Action Buttons (Compact 2-col on mobile) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-800">
             <a href="#innovations"
-              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white text-sm font-bold shadow-md transition">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span data-i18n="hero.ctaInno">ชม 4 นวัตกรรมเด่น</span>
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-6 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white text-xs sm:text-sm font-bold shadow-md whitespace-nowrap transition">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+              <span data-i18n="hero.ctaInno">ชมผลงานนวัตกรรมเด่น</span>
             </a>
             <button onclick="openLiveDemo('smart-mra')" type="button"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-200 text-sm font-semibold transition">
-              <i data-lucide="play-circle" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-5 rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-200 text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              <i data-lucide="play-circle" class="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0"></i>
               <span data-i18n="hero.ctaDemo">ทดลองใช้งาน 3 ระบบ</span>
             </button>
-            <a href="#contact"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
-              <i data-lucide="mail" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
-              <span data-i18n="hero.ctaContact">ติดต่อทางอีเมล</span>
-            </a>
           </div>
         </div>
       </div>
@@ -221,7 +216,7 @@
         <h2 data-i18n="sections.innoTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
           นวัตกรรมดิจิทัลและทรัพย์สินทางปัญญา
         </h2>
-        <p data-i18n="sections.innoDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p data-i18n="sections.innoDesc" class="hidden sm:block text-sm text-slate-600 dark:text-slate-400 mt-1">
           บูรณาการองค์ความรู้สาธารณสุขเข้ากับเทคโนโลยีดิจิทัลและ AI เพื่อยกระดับคุณภาพบริการและเฝ้าระวังโรคเชิงรุก
         </p>
       </div>
@@ -286,11 +281,6 @@
                 <p id="pub-journal">
                   รายงานการเฝ้าระวังทางระบาดวิทยาประจำสัปดาห์ (WESR) — กองระบาดวิทยา กรมควบคุมโรค
                 </p>
-              </div>
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">#WESR</span>
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60">#Epidemiology</span>
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">#MassCasualtyInvestigation</span>
               </div>
             </div>
           </div>
@@ -370,7 +360,7 @@
         <h2 data-i18n="sections.pillarsTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
           งานสาธารณสุขปฐมภูมิ 4 มิติ (ส่งเสริม • ป้องกัน • รักษา • ฟื้นฟู)
         </h2>
-        <p data-i18n="sections.pillarsDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p data-i18n="sections.pillarsDesc" class="hidden sm:block text-sm text-slate-600 dark:text-slate-400 mt-1">
           ประสบการณ์ปฏิบัติงานจริงใน รพ.สต. และโรงพยาบาลชุมชน ครอบคลุมภารกิจหลัก 4 ด้าน พร้อมลงพื้นที่ทำงานกับชุมชนและเครือข่าย อสม. ได้ทันที
         </p>
       </div>
@@ -384,7 +374,7 @@
         <h2 data-i18n="sections.actTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
           กิจกรรมเด่น การฝึกปฏิบัติงาน และภาวะผู้นำ
         </h2>
-        <p data-i18n="sections.actDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p data-i18n="sections.actDesc" class="hidden sm:block text-sm text-slate-600 dark:text-slate-400 mt-1">
           ประมวลภาพการนำเสนอนวัตกรรม การฝึกปฏิบัติงานในโรงพยาบาล โครงการพัฒนาทักษะ และกิจกรรมจิตอาสา
         </p>
       </div>
@@ -400,7 +390,7 @@
           <h2 data-i18n="sections.certTitle" class="section-title font-bold text-slate-900 dark:text-white mt-2">
             คลังเกียรติบัตร คุณวุฒิ และอนุสิทธิบัตร
           </h2>
-          <p data-i18n="sections.certDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p data-i18n="sections.certDesc" class="hidden sm:block text-sm text-slate-600 dark:text-slate-400 mt-1">
             รวบรวมใบอนุญาตประกอบวิชาชีพ คุณวุฒิ อนุสิทธิบัตร และประกาศนียบัตรการอบรมเฉพาะทาง
           </p>
         </div>
@@ -410,19 +400,9 @@
       <div id="certificates-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"></div>
       <div id="certificates-more-wrap" class="text-center pt-1"></div>
 
-      <div class="relative overflow-hidden rounded-3xl border border-sky-200/80 dark:border-slate-800 bg-gradient-to-br from-white via-sky-50/50 to-emerald-50/40 dark:from-slate-900/90 dark:to-slate-900/75 p-5 sm:p-6 shadow-sm">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400"></div>
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mb-3.5 pt-1">
-          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-          </span>
-          <span data-i18n="sections.addTrainTitle">การอบรมและพัฒนาศักยภาพเพิ่มเติม</span>
-        </h3>
-        <ul id="additional-trainings-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
-        <p data-i18n="sections.certFootnote" class="mt-4 pt-3 border-t border-sky-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 italic">
-          * หมายเหตุ: เลขใบอนุญาตประกอบวิชาชีพฉบับเต็มและเอกสารฉบับจริงพร้อมแสดงประกอบการพิจารณา
-        </p>
-      </div>
+      <p data-i18n="sections.certFootnote" class="text-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 italic">
+        * หมายเหตุ: เลขใบอนุญาตประกอบวิชาชีพฉบับเต็มและเอกสารฉบับจริงพร้อมแสดงประกอบการพิจารณา
+      </p>
     </section>
 
     <!-- 7. CONTACT (EMAIL ONLY — PDPA SAFE) & COMPACT QR CODE CARD -->
@@ -469,9 +449,9 @@
             </div>
           </div>
 
-          <div class="lg:col-span-4 flex items-center justify-center">
-            <div class="bg-white text-slate-900 rounded-2xl p-2.5 sm:p-3.5 shadow-md w-full sm:max-w-[185px] flex flex-row sm:flex-col items-center gap-3 sm:gap-2 text-left sm:text-center">
-              <div id="qr-container" class="w-20 h-20 sm:w-32 sm:h-32 shrink-0 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden"></div>
+          <div class="hidden lg:flex lg:col-span-4 items-center justify-center">
+            <div class="bg-white text-slate-900 rounded-2xl p-3.5 shadow-md w-full max-w-[185px] flex flex-col items-center gap-2 text-center">
+              <div id="qr-container" class="w-32 h-32 shrink-0 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden"></div>
               <div class="min-w-0 space-y-0.5">
                 <div data-i18n="sections.qrTitle" class="text-xs font-bold text-slate-800">แฟ้มสะสมผลงานออนไลน์</div>
                 <div data-i18n="sections.qrSub" class="text-[11px] text-slate-500 leading-snug">สแกนเพื่อเปิดแฟ้มผลงานบนมือถือ</div>
@@ -652,7 +632,7 @@
 
   <!-- Public Scripts Only (No Admin CMS or Auth Code on Public Page) -->
   <script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="app.js?v=20261216b"></script>
+  <script src="app.js?v=20261216c"></script>
   <script src="demos.js?v=20261202d"></script>
 </body>
 </html>
