@@ -9,6 +9,106 @@
   let activeDemoId = 'smart-mra';
   let showAllActivities = false;
   let showAllCertificates = false;
+  let lightboxState = { slides: [], index: 0, icon: 'image' };
+
+  function getItemSlides(item, fallbackCaption = '') {
+    if (Array.isArray(item.images) && item.images.length) {
+      return item.images
+        .map((im) => (typeof im === 'string' ? { src: im, caption: fallbackCaption } : { src: im.src, caption: im.caption || fallbackCaption }))
+        .filter((im) => im && im.src);
+    }
+    return item.image ? [{ src: item.image, caption: fallbackCaption }] : [];
+  }
+
+  function renderGalleryLightboxSlide() {
+    const wrap = document.getElementById('lightbox-image-wrap');
+    if (!wrap || !lightboxState.slides.length) return;
+    const { slides, index, icon } = lightboxState;
+    const cur = slides[index] || slides[0];
+    const multi = slides.length > 1;
+
+    wrap.innerHTML = `
+      <div class="relative w-full">
+        ${createSmartImageHTML({
+          src: cur.src,
+          alt: cur.caption || '',
+          icon,
+          darkBg: true,
+          isLightbox: true
+        })}
+        ${
+          multi
+            ? `
+          <button type="button" onclick="stepGalleryLightbox(-1)" aria-label="รูปก่อนหน้า"
+            class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center shadow-lg transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button type="button" onclick="stepGalleryLightbox(1)" aria-label="รูปถัดไป"
+            class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/20 flex items-center justify-center shadow-lg transition">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+          <div class="absolute top-2.5 left-1/2 -translate-x-1/2 z-30 px-3 py-0.5 rounded-full bg-slate-900/80 text-white text-xs font-bold border border-white/15 backdrop-blur-sm">
+            ${index + 1} / ${slides.length}
+          </div>
+        `
+            : ''
+        }
+      </div>
+      ${
+        cur.caption && multi
+          ? `<div class="px-4 py-2 text-center text-xs text-slate-200 bg-slate-900/95 border-t border-slate-800">${cur.caption}</div>`
+          : ''
+      }
+      ${
+        multi
+          ? `
+        <div class="px-3 py-2.5 bg-slate-950 border-t border-slate-800 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar">
+          ${slides
+            .map(
+              (s, i) => `
+            <button type="button" onclick="goGalleryLightbox(${i})"
+              class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 transition ${
+                i === index ? 'border-sky-400 scale-105 shadow-md' : 'border-slate-700 opacity-60 hover:opacity-100'
+              }">
+              <img src="${s.src}" alt="" class="w-full h-full object-cover" />
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `
+          : ''
+      }
+    `;
+    lucide.createIcons();
+  }
+
+  window.stepGalleryLightbox = function (delta) {
+    if (!lightboxState.slides.length) return;
+    lightboxState.index = (lightboxState.index + delta + lightboxState.slides.length) % lightboxState.slides.length;
+    renderGalleryLightboxSlide();
+  };
+
+  window.goGalleryLightbox = function (idx) {
+    if (idx < 0 || idx >= lightboxState.slides.length) return;
+    lightboxState.index = idx;
+    renderGalleryLightboxSlide();
+  };
+
+  function openGalleryLightbox({ category, title, issuer, date, slides, icon = 'image' }) {
+    if (!slides || !slides.length) return;
+    lightboxState = { slides, index: 0, icon };
+    document.getElementById('lightbox-category').textContent = category || '';
+    document.getElementById('lightbox-title').textContent = title || '';
+    document.getElementById('lightbox-issuer').textContent = issuer || '';
+    document.getElementById('lightbox-date').textContent = date || '';
+    renderGalleryLightboxSlide();
+
+    const box = document.getElementById('cert-lightbox');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
 
   const getData = () => PORTFOLIO_DATA[currentLang] || PORTFOLIO_DATA.th;
 
@@ -1277,14 +1377,20 @@
     grid.innerHTML = primaryCarePillars
       .map((p, idx) => {
         const st = paletteMap[p.color] || paletteMap[fallbackOrder[idx % fallbackOrder.length]];
+        const slides = getItemSlides(p, p.pillar);
+        const coverSrc = slides[0] ? slides[0].src : p.image;
+        const countLabel =
+          slides.length > 1
+            ? (currentLang === 'en' ? `${slides.length} Photos` : `${slides.length} ภาพ`)
+            : (currentLang === 'en' ? 'Zoom' : 'ขยายภาพ');
         return `
         <article class="bento-card relative overflow-hidden rounded-3xl border ${st.border} bg-gradient-to-br ${st.tint} shadow-sm hover:shadow-lg transition-all flex flex-col sm:flex-row print-border">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${st.topBar} z-10"></div>
           <div onclick="openPillarLightbox('${p.id}')" class="sm:w-44 md:w-48 shrink-0 relative cursor-pointer group bg-white/80 dark:bg-slate-900/70 border-b sm:border-b-0 sm:border-r border-slate-200/70 dark:border-slate-800 flex items-center justify-center p-2 pt-3.5 sm:pt-3">
-            <img src="${p.image}" alt="${p.pillar}" loading="lazy" class="w-full max-h-48 sm:max-h-full sm:h-full object-contain rounded-xl shadow-sm group-hover:scale-[1.02] transition-transform duration-300" />
+            <img src="${coverSrc}" alt="${p.pillar}" loading="lazy" class="w-full max-h-48 sm:max-h-full sm:h-full object-contain rounded-xl shadow-sm group-hover:scale-[1.02] transition-transform duration-300" />
             <span class="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm backdrop-blur-sm">
-              <i data-lucide="zoom-in" class="w-3 h-3"></i>
-              <span>${currentLang === 'en' ? 'Zoom' : 'ขยายภาพ'}</span>
+              <i data-lucide="${slides.length > 1 ? 'images' : 'zoom-in'}" class="w-3 h-3"></i>
+              <span>${countLabel}</span>
             </span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-3 pt-4 sm:pt-5">
@@ -1335,25 +1441,14 @@
     const { primaryCarePillars } = getData();
     const p = (primaryCarePillars || []).find((x) => x.id === id);
     if (!p) return;
-
-    document.getElementById('lightbox-category').textContent = p.subtitle || 'Primary Care';
-    document.getElementById('lightbox-title').textContent = p.pillar;
-    document.getElementById('lightbox-issuer').textContent = p.place || '';
-    document.getElementById('lightbox-date').textContent = '';
-
-    document.getElementById('lightbox-image-wrap').innerHTML = createSmartImageHTML({
-      src: p.image,
-      alt: p.pillar,
-      icon: 'image',
-      darkBg: true,
-      isLightbox: true
+    openGalleryLightbox({
+      category: p.subtitle || 'Primary Care',
+      title: p.pillar,
+      issuer: p.place || '',
+      date: '',
+      slides: getItemSlides(p, p.pillar),
+      icon: 'image'
     });
-
-    const box = document.getElementById('cert-lightbox');
-    box.classList.remove('hidden');
-    box.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-    lucide.createIcons();
   };
 
   // ---------- Render Activities Gallery (Vibrant Pastel Cards) ----------
@@ -1378,13 +1473,15 @@
     grid.innerHTML = visibleActs
       .map((act, idx) => {
         const at = actThemes[idx % actThemes.length];
+        const slides = getItemSlides(act, act.title);
+        const coverSrc = slides[0] ? slides[0].src : act.image;
         return `
         <article onclick="openActivityLightbox('${act.id}')"
           class="bento-card cursor-pointer group rounded-2xl border ${at.border} bg-gradient-to-br ${at.tint} overflow-hidden shadow-sm hover:shadow-md flex flex-col print-border">
           <div class="h-1 w-full bg-gradient-to-r ${at.bar}"></div>
           <div class="relative border-b border-slate-200/80 dark:border-slate-800">
             ${createSmartImageHTML({
-              src: act.image,
+              src: coverSrc,
               alt: act.title,
               icon: 'camera',
               aspectClass: 'aspect-[4/3]',
@@ -1393,6 +1490,14 @@
             <span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${at.pill} text-white shadow-sm max-w-[88%] truncate">
               ${act.category}
             </span>
+            ${
+              slides.length > 1
+                ? `<span class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/75 text-white backdrop-blur-sm flex items-center gap-1 shadow-sm">
+                    <i data-lucide="images" class="w-3 h-3"></i>
+                    <span>${slides.length}</span>
+                  </span>`
+                : ''
+            }
           </div>
           <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-1.5 sm:gap-2">
             <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
@@ -1433,25 +1538,14 @@
     const { activities } = getData();
     const act = activities.find((a) => a.id === id);
     if (!act) return;
-
-    document.getElementById('lightbox-category').textContent = act.category;
-    document.getElementById('lightbox-title').textContent = act.title;
-    document.getElementById('lightbox-issuer').textContent = act.place;
-    document.getElementById('lightbox-date').textContent = act.date;
-
-    document.getElementById('lightbox-image-wrap').innerHTML = createSmartImageHTML({
-      src: act.image,
-      alt: act.title,
-      icon: 'camera',
-      darkBg: true,
-      isLightbox: true
+    openGalleryLightbox({
+      category: act.category,
+      title: act.title,
+      issuer: act.place,
+      date: act.date,
+      slides: getItemSlides(act, act.title),
+      icon: 'camera'
     });
-
-    const box = document.getElementById('cert-lightbox');
-    box.classList.remove('hidden');
-    box.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-    lucide.createIcons();
   };
 
   // ---------- Render Compact 2-Page A4 Print CV Sheet (With Visual Evidence) ----------
@@ -1702,7 +1796,28 @@
     document.getElementById('lang-toggle').addEventListener('click', () => {
       currentLang = currentLang === 'th' ? 'en' : 'th';
       localStorage.setItem('nadtasit-lang', currentLang);
-      // Floating Back-to-Top Button
+      // Keyboard arrows + Touch Swipe support for Multi-Image Lightbox
+    let swipeStartX = 0;
+    const lbWrap = document.getElementById('lightbox-image-wrap');
+    if (lbWrap) {
+      lbWrap.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) swipeStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lbWrap.addEventListener('touchend', (e) => {
+        if (!lightboxState.slides || lightboxState.slides.length <= 1) return;
+        const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : swipeStartX;
+        const diff = endX - swipeStartX;
+        if (Math.abs(diff) > 40) stepGalleryLightbox(diff < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('cert-lightbox');
+      if (!lb || lb.classList.contains('hidden') || lightboxState.slides.length <= 1) return;
+      if (e.key === 'ArrowRight') stepGalleryLightbox(1);
+      else if (e.key === 'ArrowLeft') stepGalleryLightbox(-1);
+    });
+
+    // Floating Back-to-Top Button
     const backBtn = document.getElementById('back-to-top-btn');
     if (backBtn) {
       window.addEventListener(

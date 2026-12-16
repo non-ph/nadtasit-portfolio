@@ -221,6 +221,68 @@
     });
   };
 
+  function cmsEnsureGallery(item) {
+    if (!item) return [];
+    if (!Array.isArray(item.images) || !item.images.length) {
+      item.images = item.image ? [{ src: item.image, caption: '' }] : [];
+    } else {
+      item.images = item.images.map((im) => (typeof im === 'string' ? { src: im, caption: '' } : im));
+    }
+    return item.images;
+  }
+
+  window.cmsAddGalleryPhotos = async function (inputEl, listKey, idx, prefix) {
+    const files = Array.from(inputEl.files || []);
+    if (!files.length) return;
+    try {
+      for (let i = 0; i < files.length; i++) {
+        setStatus(`กำลังเตรียมรูปภาพ (${i + 1}/${files.length})...`);
+        const file = files[i];
+        const keepPng = file.type === 'image/png';
+        const { dataUrl, base64 } = await compressImageFile(file, 1280, 0.86, keepPng);
+        const repoPath = `assets/${prefix}-${Date.now().toString(36)}-${i}.${keepPng ? 'png' : 'jpg'}`;
+        pendingUploads[repoPath] = { base64, dataUrl };
+        ['th', 'en'].forEach((l) => {
+          const item = PORTFOLIO_DATA[l]?.[listKey]?.[idx];
+          if (!item) return;
+          const imgs = cmsEnsureGallery(item);
+          imgs.push({ src: repoPath, caption: '' });
+          item.image = imgs[0].src;
+        });
+      }
+      renderCmsBody();
+      setStatus(`เพิ่ม ${files.length} รูปภาพใหม่และซิงก์ทั้ง TH/EN เรียบร้อย — กด "บันทึก & เผยแพร่ขึ้น GitHub" เพื่ออัปขึ้นเว็บจริง`);
+    } catch (err) {
+      setStatus('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้: ' + err.message, true);
+    }
+  };
+
+  window.cmsRemoveGalleryPhoto = function (listKey, idx, imgIdx) {
+    if (!confirm('ยืนยันการลบรูปภาพนี้ออกจากอัลบั้ม?')) return;
+    ['th', 'en'].forEach((l) => {
+      const item = PORTFOLIO_DATA[l]?.[listKey]?.[idx];
+      if (!item) return;
+      const imgs = cmsEnsureGallery(item);
+      if (imgIdx >= 0 && imgIdx < imgs.length) imgs.splice(imgIdx, 1);
+      item.image = imgs[0] ? imgs[0].src : '';
+    });
+    renderCmsBody();
+  };
+
+  window.cmsSetGalleryCover = function (listKey, idx, imgIdx) {
+    ['th', 'en'].forEach((l) => {
+      const item = PORTFOLIO_DATA[l]?.[listKey]?.[idx];
+      if (!item) return;
+      const imgs = cmsEnsureGallery(item);
+      if (imgIdx > 0 && imgIdx < imgs.length) {
+        const [picked] = imgs.splice(imgIdx, 1);
+        imgs.unshift(picked);
+        item.image = imgs[0].src;
+      }
+    });
+    renderCmsBody();
+  };
+
   function previewSrc(path) {
     return pendingUploads[path] ? pendingUploads[path].dataUrl : path;
   }
@@ -1916,6 +1978,7 @@
             ${d.primaryCarePillars
               .map((p, idx) => {
                 if (!Array.isArray(p.items)) p.items = [];
+                const pImgs = cmsEnsureGallery(p);
                 return `
               <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between">
@@ -1926,13 +1989,37 @@
                     <button type="button" onclick="if(confirm('ลบมิตินี้?')){PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-0.5 rounded bg-rose-50 text-xs text-rose-600 font-bold">ลบ</button>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                  <img src="${previewSrc(p.image)}" class="w-16 h-20 rounded-lg object-contain bg-white border shrink-0" />
-                  <div class="flex-1 min-w-0 space-y-1">
-                    <div class="text-[11px] font-bold text-slate-600 truncate">ภาพประกอบ (${escapeAttr(p.image)})</div>
-                    <input type="file" accept="image/*" data-prefix="pillar"
-                      onchange="cmsHandleImageUpload(this, (path) => cmsSetSyncedMedia('pillar', ${idx}, 0, path))"
-                      class="block w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white" />
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-700">อัลบั้มรูปภาพ (${pImgs.length} รูป • รูปแรกคือภาพปก)</span>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">
+                      <span>+ เพิ่มรูป (เลือกได้หลายรูป)</span>
+                      <input type="file" accept="image/*" multiple onchange="cmsAddGalleryPhotos(this, 'primaryCarePillars', ${idx}, 'pillar')" class="hidden" />
+                    </label>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${pImgs
+                      .map(
+                        (im, imgIdx) => `
+                      <div class="p-2 rounded-lg bg-white border border-slate-200 space-y-1.5">
+                        <div class="flex items-center gap-2">
+                          <img src="${previewSrc(im.src)}" class="w-12 h-12 rounded-md object-cover bg-slate-100 border shrink-0" />
+                          <div class="flex-1 min-w-0 space-y-1">
+                            <div class="flex items-center justify-between gap-1">
+                              <span class="text-[10px] font-bold ${imgIdx === 0 ? 'text-emerald-700' : 'text-slate-500'}">${imgIdx === 0 ? '★ ภาพปก' : `รูปที่ ${imgIdx + 1}`}</span>
+                              <div class="flex items-center gap-1">
+                                ${imgIdx > 0 ? `<button type="button" onclick="cmsSetGalleryCover('primaryCarePillars', ${idx}, ${imgIdx})" class="text-[10px] text-blue-600 font-bold hover:underline">ตั้งเป็นปก</button>` : ''}
+                                <button type="button" onclick="cmsRemoveGalleryPhoto('primaryCarePillars', ${idx}, ${imgIdx})" class="text-[10px] text-rose-600 font-bold">ลบ</button>
+                              </div>
+                            </div>
+                            <input value="${escapeAttr(im.caption || '')}" oninput="PORTFOLIO_DATA['${cmsLang}'].primaryCarePillars[${idx}].images[${imgIdx}].caption=this.value" placeholder="คำบรรยายภาพ (ไม่บังคับ)"
+                              class="w-full px-2 py-1 rounded border border-slate-300 text-[11px]" />
+                          </div>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1974,28 +2061,56 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           ${d.activities
-            .map(
-              (act, idx) => `
+            .map((act, idx) => {
+              const aImgs = cmsEnsureGallery(act);
+              return `
             <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-blue-700">#${idx + 1}</span>
+                <span class="text-xs font-bold text-blue-700">#${idx + 1} (${aImgs.length} รูป)</span>
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="cmsMoveItem('activities',${idx},-1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนขึ้น">▲</button>
                   <button type="button" onclick="cmsMoveItem('activities',${idx},1)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold" title="เลื่อนลง">▼</button>
                   <button type="button" onclick="if(confirm('ลบกิจกรรมนี้?')){PORTFOLIO_DATA['${cmsLang}'].activities.splice(${idx},1); renderCmsBody();}" class="px-2.5 py-0.5 rounded bg-rose-50 text-xs text-rose-600 font-bold">ลบ</button>
                 </div>
               </div>
-              <img src="${previewSrc(act.image)}" class="w-full h-32 rounded-xl object-contain bg-slate-100 border" />
-              <input type="file" accept="image/*" data-prefix="activity"
-                onchange="cmsHandleImageUpload(this, (p) => cmsSetSyncedMedia('activity', ${idx}, 0, p))"
-                class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white" />
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-slate-600">อัลบั้มภาพกิจกรรม (${aImgs.length} รูป)</span>
+                  <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">
+                    <span>+ เพิ่มรูป (เลือกหลายรูปได้)</span>
+                    <input type="file" accept="image/*" multiple onchange="cmsAddGalleryPhotos(this, 'activities', ${idx}, 'activity')" class="hidden" />
+                  </label>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5">
+                  ${aImgs
+                    .map(
+                      (im, imgIdx) => `
+                    <div class="p-1.5 rounded-lg bg-white border border-slate-200 flex items-center gap-2">
+                      <img src="${previewSrc(im.src)}" class="w-12 h-10 rounded object-cover bg-slate-100 border shrink-0" />
+                      <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-[10px] font-bold ${imgIdx === 0 ? 'text-blue-700' : 'text-slate-500'}">${imgIdx === 0 ? '★ ภาพปก' : `รูปที่ ${imgIdx + 1}`}</span>
+                          <div class="flex items-center gap-1.5">
+                            ${imgIdx > 0 ? `<button type="button" onclick="cmsSetGalleryCover('activities', ${idx}, ${imgIdx})" class="text-[10px] text-blue-600 font-bold hover:underline">ตั้งเป็นปก</button>` : ''}
+                            <button type="button" onclick="cmsRemoveGalleryPhoto('activities', ${idx}, ${imgIdx})" class="text-[10px] text-rose-600 font-bold">ลบ</button>
+                          </div>
+                        </div>
+                        <input value="${escapeAttr(im.caption || '')}" oninput="PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].images[${imgIdx}].caption=this.value" placeholder="คำบรรยายภาพ"
+                          class="w-full px-2 py-0.5 rounded border border-slate-300 text-[11px]" />
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
               ${fieldInput('ชื่อกิจกรรม', act.title, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].title`)}
               ${fieldInput('หมวดหมู่กิจกรรม', act.category || '', `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].category`)}
               ${fieldInput('สถานที่', act.place, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].place`)}
               ${fieldInput('วันที่', act.date, `PORTFOLIO_DATA['${cmsLang}'].activities[${idx}].date`)}
             </div>
-          `
-            )
+          `;
+            })
             .join('')}
         </div>
       `;
