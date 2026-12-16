@@ -7,6 +7,8 @@
   let currentLang = localStorage.getItem('nadtasit-lang') || 'th';
   let activeCertCategory = 'all';
   let activeDemoId = 'smart-mra';
+  let showAllActivities = false;
+  let showAllCertificates = false;
 
   const getData = () => PORTFOLIO_DATA[currentLang] || PORTFOLIO_DATA.th;
 
@@ -174,14 +176,14 @@
       .map((h, i) => {
         const st = metricCards[i % metricCards.length];
         return `
-        <div class="bento-card overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-4 shadow-sm flex flex-col justify-between gap-1">
+        <div class="bento-card overflow-hidden rounded-2xl border ${st.border} bg-gradient-to-br ${st.tint} p-3 sm:p-4 shadow-sm flex flex-col justify-between gap-1">
           <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${st.bar}"></div>
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${st.text}">${h.value}</div>
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="text-lg sm:text-2xl font-extrabold tracking-tight ${st.text}">${h.value}</div>
             <i data-lucide="${st.icon}" class="w-4 h-4 ${st.text} opacity-75 shrink-0"></i>
           </div>
-          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${h.label}</div>
-          <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${h.sub}</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">${h.label}</div>
+          <div class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">${h.sub}</div>
         </div>
       `;
       })
@@ -606,6 +608,10 @@
         ? certificates
         : certificates.filter((c) => c.category === activeCertCategory);
 
+    const CERT_INIT = 6;
+    const isExpandable = activeCertCategory === 'all' && list.length > CERT_INIT;
+    const visibleList = isExpandable && !showAllCertificates ? list.slice(0, CERT_INIT) : list;
+
     const certCatThemes = {
       ip: { bar: 'from-amber-400 via-orange-500 to-yellow-400', badge: 'bg-amber-100/90 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300/70', tint: 'from-white via-white to-amber-50/55 dark:from-slate-900/90 dark:to-amber-950/20', border: 'border-amber-200/80 dark:border-slate-800 hover:border-amber-400' },
       license: { bar: 'from-blue-600 via-sky-500 to-indigo-500', badge: 'bg-blue-100/90 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-300/70', tint: 'from-white via-white to-blue-50/55 dark:from-slate-900/90 dark:to-blue-950/20', border: 'border-blue-200/80 dark:border-slate-800 hover:border-blue-400' },
@@ -614,7 +620,7 @@
     };
     const defaultCertTheme = { bar: 'from-sky-500 via-blue-500 to-indigo-500', badge: 'bg-sky-100/90 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border-sky-300/70', tint: 'from-white via-white to-sky-50/55 dark:from-slate-900/90 dark:to-sky-950/20', border: 'border-sky-200/80 dark:border-slate-800 hover:border-sky-400' };
 
-    document.getElementById('certificates-grid').innerHTML = list
+    document.getElementById('certificates-grid').innerHTML = visibleList
       .map((cert) => {
         const ct = certCatThemes[cert.category] || defaultCertTheme;
         return `
@@ -629,16 +635,16 @@
               aspectClass: 'aspect-[4/3]',
               watermark: true
             })}
-            <span class="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-lg bg-slate-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition no-print">
-              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+            <span class="absolute top-2 right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition no-print">
+              <i data-lucide="zoom-in" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             </span>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
-            <div class="space-y-1.5">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${ct.badge}">${cert.categoryLabel}</span>
-              <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition">${cert.title}</h4>
+          <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold border max-w-full truncate ${ct.badge}">${cert.categoryLabel}</span>
+              <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition">${cert.title}</h4>
             </div>
-            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">
               <div class="truncate">${cert.issuer}</div>
               <div class="font-semibold text-slate-700 dark:text-slate-300 mt-0.5">${cert.date}</div>
             </div>
@@ -647,6 +653,26 @@
       `;
       })
       .join('');
+
+    const moreCertWrap = document.getElementById('certificates-more-wrap');
+    if (moreCertWrap) {
+      if (isExpandable) {
+        const remaining = list.length - CERT_INIT;
+        moreCertWrap.innerHTML = `
+          <button type="button" onclick="toggleAllCertificates()"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl border border-blue-300 dark:border-blue-800 bg-white/95 dark:bg-slate-900/90 hover:bg-blue-50 dark:hover:bg-slate-800 text-blue-700 dark:text-sky-300 text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="${showAllCertificates ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+            <span>${
+              showAllCertificates
+                ? (currentLang === 'en' ? 'Show Fewer Certificates' : 'ย่อรายการเกียรติบัตร')
+                : (currentLang === 'en' ? `View All Certificates (+${remaining} more • ${list.length} total)` : `ดูเกียรติบัตรและลิขสิทธิ์ทั้งหมด (+${remaining} ใบ • รวม ${list.length} ใบ)`)
+            }</span>
+          </button>
+        `;
+      } else {
+        moreCertWrap.innerHTML = '';
+      }
+    }
 
     document.getElementById('additional-trainings-list').innerHTML = additionalTrainings
       .map(
@@ -666,6 +692,17 @@
     activeCertCategory = catId;
     renderCertFilters();
     renderCertificates();
+  };
+
+  window.toggleAllCertificates = function () {
+    showAllCertificates = !showAllCertificates;
+    renderCertificates();
+  };
+
+  window.toggleAllActivities = function () {
+    showAllActivities = !showAllActivities;
+    renderActivities();
+    lucide.createIcons();
   };
 
   // ---------- Render Contact (Email Only — PDPA Safe) & QR ----------
@@ -695,6 +732,26 @@
       profile.contact.portfolioUrl ||
       (window.location.protocol.startsWith('http') ? window.location.href : 'https://non-ph.github.io/nadtasit-portfolio/');
     const qrBox = document.getElementById('qr-container');
+
+    const shareBtn = document.getElementById('share-portfolio-btn');
+    const shareLbl = document.getElementById('share-btn-label');
+    if (shareLbl) {
+      shareLbl.textContent = currentLang === 'en' ? 'Share / Copy Link' : 'แชร์ / คัดลอกลิงก์';
+    }
+    if (shareBtn) {
+      shareBtn.onclick = async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: document.title,
+              url: targetUrl
+            });
+            return;
+          } catch (_) {}
+        }
+        copyText(targetUrl, currentLang === 'en' ? 'Portfolio link copied!' : 'คัดลอกลิงก์แฟ้มผลงานแล้ว!');
+      };
+    }
 
     if (qrBox) {
       const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(targetUrl)}`;
@@ -1220,8 +1277,8 @@
         return `
         <article class="bento-card relative overflow-hidden rounded-3xl border ${st.border} bg-gradient-to-br ${st.tint} shadow-sm hover:shadow-lg transition-all flex flex-col sm:flex-row print-border">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${st.topBar} z-10"></div>
-          <div onclick="openPillarLightbox('${p.id}')" class="sm:w-44 md:w-48 shrink-0 relative cursor-pointer group bg-white/80 dark:bg-slate-900/70 border-b sm:border-b-0 sm:border-r border-slate-200/70 dark:border-slate-800 flex items-center justify-center p-2.5 pt-4 sm:pt-3">
-            <img src="${p.image}" alt="${p.pillar}" loading="lazy" class="w-full max-h-64 sm:max-h-full sm:h-full object-contain rounded-xl shadow-sm group-hover:scale-[1.02] transition-transform duration-300" />
+          <div onclick="openPillarLightbox('${p.id}')" class="sm:w-44 md:w-48 shrink-0 relative cursor-pointer group bg-white/80 dark:bg-slate-900/70 border-b sm:border-b-0 sm:border-r border-slate-200/70 dark:border-slate-800 flex items-center justify-center p-2 pt-3.5 sm:pt-3">
+            <img src="${p.image}" alt="${p.pillar}" loading="lazy" class="w-full max-h-48 sm:max-h-full sm:h-full object-contain rounded-xl shadow-sm group-hover:scale-[1.02] transition-transform duration-300" />
             <span class="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-slate-900/75 text-white text-[10px] font-bold flex items-center gap-1 shadow-sm backdrop-blur-sm">
               <i data-lucide="zoom-in" class="w-3 h-3"></i>
               <span>${currentLang === 'en' ? 'Zoom' : 'ขยายภาพ'}</span>
@@ -1311,7 +1368,11 @@
       { bar: 'from-cyan-500 to-indigo-500', pill: 'bg-gradient-to-r from-cyan-500 to-indigo-500', tint: 'from-white via-white to-cyan-50/60 dark:from-slate-900/90 dark:to-cyan-950/20', border: 'border-cyan-200/80 dark:border-slate-800 hover:border-cyan-400', date: 'text-cyan-700 dark:text-cyan-400' }
     ];
 
-    grid.innerHTML = activities
+    const ACT_INIT = 4;
+    const isExpandable = activities.length > ACT_INIT;
+    const visibleActs = isExpandable && !showAllActivities ? activities.slice(0, ACT_INIT) : activities;
+
+    grid.innerHTML = visibleActs
       .map((act, idx) => {
         const at = actThemes[idx % actThemes.length];
         return `
@@ -1323,17 +1384,18 @@
               src: act.image,
               alt: act.title,
               icon: 'camera',
-              aspectClass: 'aspect-[4/3]'
+              aspectClass: 'aspect-[4/3]',
+              fit: 'cover'
             })}
-            <span class="absolute top-2.5 left-2.5 z-20 px-3 py-0.5 rounded-full text-[11px] font-bold ${at.pill} text-white shadow-sm">
+            <span class="absolute top-2 left-2 z-20 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${at.pill} text-white shadow-sm max-w-[88%] truncate">
               ${act.category}
             </span>
           </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+          <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-1.5 sm:gap-2">
+            <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
               ${act.title}
             </h4>
-            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+            <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">
               <div class="truncate">${act.place}</div>
               <div class="font-bold ${at.date} mt-0.5">${act.date}</div>
             </div>
@@ -1342,6 +1404,26 @@
       `;
       })
       .join('');
+
+    const moreActWrap = document.getElementById('activities-more-wrap');
+    if (moreActWrap) {
+      if (isExpandable) {
+        const remaining = activities.length - ACT_INIT;
+        moreActWrap.innerHTML = `
+          <button type="button" onclick="toggleAllActivities()"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl border border-amber-300 dark:border-amber-800 bg-white/95 dark:bg-slate-900/90 hover:bg-amber-50 dark:hover:bg-slate-800 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="${showAllActivities ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+            <span>${
+              showAllActivities
+                ? (currentLang === 'en' ? 'Show Fewer Activities' : 'ย่อรายการกิจกรรม')
+                : (currentLang === 'en' ? `View All Activities (+${remaining} more • ${activities.length} total)` : `ดูกิจกรรมเด่นทั้งหมด (+${remaining} รายการ • รวม ${activities.length} รายการ)`)
+            }</span>
+          </button>
+        `;
+      } else {
+        moreActWrap.innerHTML = '';
+      }
+    }
   }
 
   window.openActivityLightbox = function (id) {
@@ -1617,7 +1699,25 @@
     document.getElementById('lang-toggle').addEventListener('click', () => {
       currentLang = currentLang === 'th' ? 'en' : 'th';
       localStorage.setItem('nadtasit-lang', currentLang);
-      renderAll();
+      // Floating Back-to-Top Button
+    const backBtn = document.getElementById('back-to-top-btn');
+    if (backBtn) {
+      window.addEventListener(
+        'scroll',
+        () => {
+          const show = window.scrollY > 400;
+          backBtn.classList.toggle('opacity-0', !show);
+          backBtn.classList.toggle('pointer-events-none', !show);
+          backBtn.classList.toggle('translate-y-3', !show);
+        },
+        { passive: true }
+      );
+      backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    renderAll();
       showToast(currentLang === 'en' ? 'Switched to English' : 'สลับเป็นภาษาไทยแล้ว');
     });
 

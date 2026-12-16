@@ -1,4 +1,4 @@
-// Removed SRRT fieldwork sub-card & synced EN publication title (PDPA-Safe) — 2026-12-11T05:49:45.674Z
+// Polished data consistency, removed duplicate trainings, ordered pending certs (PDPA-Safe) — 2026-12-16T08:55:10.352Z
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -268,7 +268,7 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": true,
         "title": "ระบบ Epi-Triage Alert (AI)",
         "subtitle": "นวัตกรรม AI คัดกรองและแจ้งเตือนการสอบสวนโรค 75 โรคติดต่อสำคัญ",
-        "badge": "Web App + LINE OA + AI",
+        "badge": "ลิขสิทธิ์เลขที่ ว1.014385 • AI",
         "badgeColor": "emerald",
         "category": "AI & SRRT Response",
         "summary": "ระบบคัดกรองอาการและประเมินความเสี่ยงโรคติดต่อเบื้องต้นด้วยปัญญาประดิษฐ์ (AI) ออกแบบมาเพื่อลดความแออัดและระยะเวลารอคอยในจุดคัดกรองผู้ป่วย รวมถึงสนับสนุนการสอบสวนโรคภาคสนาม ระบบช่วยวิเคราะห์กลุ่มอาการ ประวัติเสี่ยง และจัดลำดับความเร่งด่วนในการแยกกักหรือส่งต่อได้อย่างรวดเร็ว ช่วยเพิ่มประสิทธิภาพการคัดแยกผู้ป่วยติดเชื้อ ลดความเสี่ยงการแพร่กระจายเชื้อในสถานพยาบาล และแบ่งเบาภาระงานของเจ้าหน้าที่ด่านหน้า",
@@ -409,7 +409,7 @@ const PORTFOLIO_DATA = {
       "fieldPhotos": [
         {
           "src": "assets/field-mx4ril5g.jpg",
-          "caption": "ภาพการลงพื้นที่สอบสวนโรค / ทีม SRRT"
+          "caption": "หนังสือตอบรับตีพิมพ์ผลงานวิชาการ (WESR) กองระบาดวิทยา กรมควบคุมโรค"
         }
       ]
     },
@@ -518,7 +518,7 @@ const PORTFOLIO_DATA = {
           "PDPA Zero-PII",
           "Cybersecurity (สกมช.)"
         ],
-        "desc": "เจ้าของลิขสิทธิ์ซอฟต์แวร์ 2 ระบบ ประยุกต์ใช้ AI พัฒนาเครื่องมือช่วยคัดกรอง ตรวจประเมิน และแจ้งเตือนอัตโนมัติ"
+        "desc": "เจ้าของลิขสิทธิ์ซอฟต์แวร์ 8 ระบบ ประยุกต์ใช้ AI พัฒนาเครื่องมือช่วยคัดกรอง ตรวจประเมิน และแจ้งเตือนอัตโนมัติ"
       },
       {
         "title": "สื่อสารความเสี่ยงและกราฟิกดีไซน์",
@@ -692,6 +692,42 @@ const PORTFOLIO_DATA = {
         "image": "assets/dip-483185.jpg"
       },
       {
+        "id": "cert-mpox",
+        "title": "หลักสูตรการเฝ้าระวังและป้องกันโรคฝีดาษวานร (Mpox)",
+        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
+        "date": "11 ตุลาคม 2569",
+        "category": "research",
+        "categoryLabel": "วิจัย & ระบาดวิทยา",
+        "image": "assets/cert-mpox.jpg"
+      },
+      {
+        "id": "cert-drowning",
+        "title": "หลักสูตรผู้จัดการแผนงานป้องกันการจมน้ำ (Drowning Prevention Program Manager)",
+        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
+        "date": "7 กันยายน 2569",
+        "category": "envocc",
+        "categoryLabel": "อาชีวฯ & สิ่งแวดล้อม",
+        "image": "assets/cert-drowning.jpg"
+      },
+      {
+        "id": "cert-cc",
+        "title": "หลักสูตรประกาศนียบัตรรับรองพื้นฐานด้านความมั่นคงปลอดภัยไซเบอร์ (Certified in Cybersecurity)",
+        "issuer": "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)",
+        "date": "13 ตุลาคม 2569",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
+        "image": "assets/cert-cc.jpg"
+      },
+      {
+        "id": "cert-ai-agent",
+        "title": "หลักสูตร AI Agent การสร้างผู้ช่วยอัจฉริยะเพื่อการทำงาน",
+        "issuer": "สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (สดช.)",
+        "date": "1 กันยายน 2569",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
+        "image": "assets/cert-ai-agent.jpg"
+      },
+      {
         "id": "cert-dip-486620",
         "title": "หนังสือรับรองลิขสิทธิ์ ว1.014305 — ระบบบันทึกและประเมินคุณภาพการบันทึกเวชระเบียนตามเกณฑ์ MRA สปสช. (MRA Hub Thailand)",
         "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
@@ -735,49 +771,13 @@ const PORTFOLIO_DATA = {
         "category": "ip",
         "categoryLabel": "ทรัพย์สินทางปัญญา",
         "image": "assets/dip-487260.jpg"
-      },
-      {
-        "id": "cert-mpox",
-        "title": "หลักสูตรการเฝ้าระวังและป้องกันโรคฝีดาษวานร (Mpox)",
-        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
-        "date": "11 ตุลาคม 2569",
-        "category": "research",
-        "categoryLabel": "วิจัย & ระบาดวิทยา",
-        "image": "assets/cert-mpox.jpg"
-      },
-      {
-        "id": "cert-drowning",
-        "title": "หลักสูตรผู้จัดการแผนงานป้องกันการจมน้ำ (Drowning Prevention Program Manager)",
-        "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
-        "date": "7 กันยายน 2569",
-        "category": "envocc",
-        "categoryLabel": "อาชีวฯ & สิ่งแวดล้อม",
-        "image": "assets/cert-drowning.jpg"
-      },
-      {
-        "id": "cert-cc",
-        "title": "หลักสูตรประกาศนียบัตรรับรองพื้นฐานด้านความมั่นคงปลอดภัยไซเบอร์ (Certified in Cybersecurity)",
-        "issuer": "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)",
-        "date": "13 ตุลาคม 2569",
-        "category": "mra-digital",
-        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
-        "image": "assets/cert-cc.jpg"
-      },
-      {
-        "id": "cert-ai-agent",
-        "title": "หลักสูตร AI Agent การสร้างผู้ช่วยอัจฉริยะเพื่อการทำงาน",
-        "issuer": "สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ (สดช.)",
-        "date": "1 กันยายน 2569",
-        "category": "mra-digital",
-        "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
-        "image": "assets/cert-ai-agent.jpg"
       }
     ],
     "additionalTrainings": [
-      "การปฐมพยาบาลแมง-แมลงกัดต่อย (สถาบันการแพทย์ฉุกเฉินแห่งชาติ : สพฉ., พ.ย. 2569)",
-      "การเฝ้าระวังโรคไข้หวัดนก (กองระบาดวิทยา กรมควบคุมโรค, ต.ค. 2569)",
-      "ชุดหลักสูตร AI Agent และการทำงานยุคดิจิทัล (สำนักงานคณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ : สดช., ก.ย. 2569)",
-      "การอบรม EMR, CPR & AED (การปฐมพยาบาลและกู้ชีพฉุกเฉิน)"
+      "การอบรมอาสาสมัครฉุกเฉินการแพทย์ EMR (40 ชม.), CPR & AED (การปฐมพยาบาลและกู้ชีพฉุกเฉิน)",
+      "วิทยากรโครงการปฐมพยาบาลเบื้องต้นเด็กจมน้ำ ประจำปี 2568 (รร.บ้านตำแย จ.มหาสารคาม)",
+      "การประชุมวิชาการ “สบช.โมเดล” พัฒนาสมรรถนะสู่การสร้างสุขภาวะชุมชนที่ยั่งยืน",
+      "ปฏิบัติการอาสากู้ชีพ-กู้ภัย ช่วยเหลือผู้ประสบอุบัติเหตุและผู้ประสบภัยน้ำท่วม จ.หนองคาย–อุดรธานี"
     ],
     "activities": [
       {
@@ -1182,7 +1182,7 @@ const PORTFOLIO_DATA = {
         "hasLiveDemo": true,
         "title": "Epi-Triage Alert (AI)",
         "subtitle": "AI-Powered Disease Investigation Triage for 75 Priority Diseases",
-        "badge": "Web App + LINE OA + AI",
+        "badge": "Copyright No. ว1.014385 • AI",
         "badgeColor": "emerald",
         "category": "AI & SRRT Response",
         "summary": "An AI-powered symptom screening and epidemiological risk assessment system developed to reduce triage bottlenecks and waiting times while supporting field investigations. By analyzing symptom clusters and exposure histories, it rapidly prioritizes isolation and referral protocols—enhancing infectious disease triage accuracy, minimizing nosocomial transmission risks, and streamlining frontline healthcare workflows.",
@@ -1323,7 +1323,7 @@ const PORTFOLIO_DATA = {
       "fieldPhotos": [
         {
           "src": "assets/field-mx4ril5g.jpg",
-          "caption": "SRRT Field Investigation Operations"
+          "caption": "Official WESR Acceptance Letter — Division of Epidemiology, DDC"
         }
       ]
     },
@@ -1432,7 +1432,7 @@ const PORTFOLIO_DATA = {
           "PDPA Zero-PII",
           "Cybersecurity (NCSA)"
         ],
-        "desc": "Author of 2 copyrighted health software systems integrating Generative AI, LINE automation, and privacy-by-design."
+        "desc": "Author of 8 copyrighted health software systems integrating Generative AI, LINE automation, and privacy-by-design."
       },
       {
         "title": "Risk Communication & Visual Design",
@@ -1606,6 +1606,42 @@ const PORTFOLIO_DATA = {
         "image": "assets/dip-483185.jpg"
       },
       {
+        "id": "cert-mpox",
+        "title": "Mpox Surveillance & Prevention Certification",
+        "issuer": "Department of Disease Control, MOPH",
+        "date": "11 October 2026",
+        "category": "research",
+        "categoryLabel": "Research & Ethics",
+        "image": "assets/cert-mpox.jpg"
+      },
+      {
+        "id": "cert-drowning",
+        "title": "Drowning Prevention Course for Program Manager",
+        "issuer": "Department of Disease Control, MOPH",
+        "date": "7 September 2026",
+        "category": "envocc",
+        "categoryLabel": "EnvOcc & Health",
+        "image": "assets/cert-drowning.jpg"
+      },
+      {
+        "id": "cert-cc",
+        "title": "Certified in Cybersecurity Foundation Program",
+        "issuer": "National Cyber Security Agency (NCSA Thailand)",
+        "date": "13 October 2026",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & Cyber",
+        "image": "assets/cert-cc.jpg"
+      },
+      {
+        "id": "cert-ai-agent",
+        "title": "AI Agent: Building Intelligent Assistants for Work",
+        "issuer": "Office of the National Digital Economy and Society Commission (ONDE)",
+        "date": "1 September 2026",
+        "category": "mra-digital",
+        "categoryLabel": "MRA & Cyber",
+        "image": "assets/cert-ai-agent.jpg"
+      },
+      {
         "id": "cert-dip-486620",
         "title": "Software Copyright ว1.014305 — MRA Hub Thailand — NHSO Medical Record Audit Recording & Quality Assessment System",
         "issuer": "Department of Intellectual Property (DIP)",
@@ -1649,49 +1685,13 @@ const PORTFOLIO_DATA = {
         "category": "ip",
         "categoryLabel": "Intellectual Property",
         "image": "assets/dip-487260.jpg"
-      },
-      {
-        "id": "cert-mpox",
-        "title": "Mpox Surveillance & Prevention Certification",
-        "issuer": "Department of Disease Control, MOPH",
-        "date": "11 October 2026",
-        "category": "research",
-        "categoryLabel": "Research & Ethics",
-        "image": "assets/cert-mpox.jpg"
-      },
-      {
-        "id": "cert-drowning",
-        "title": "Drowning Prevention Course for Program Manager",
-        "issuer": "Department of Disease Control, MOPH",
-        "date": "7 September 2026",
-        "category": "envocc",
-        "categoryLabel": "EnvOcc & Health",
-        "image": "assets/cert-drowning.jpg"
-      },
-      {
-        "id": "cert-cc",
-        "title": "Certified in Cybersecurity Foundation Program",
-        "issuer": "National Cyber Security Agency (NCSA Thailand)",
-        "date": "13 October 2026",
-        "category": "mra-digital",
-        "categoryLabel": "MRA & Cyber",
-        "image": "assets/cert-cc.jpg"
-      },
-      {
-        "id": "cert-ai-agent",
-        "title": "AI Agent: Building Intelligent Assistants for Work",
-        "issuer": "Office of the National Digital Economy and Society Commission (ONDE)",
-        "date": "1 September 2026",
-        "category": "mra-digital",
-        "categoryLabel": "MRA & Cyber",
-        "image": "assets/cert-ai-agent.jpg"
       }
     ],
     "additionalTrainings": [
-      "First Aid for Venomous Bites & Stings (NIEMS, Nov 2026)",
-      "Avian Influenza Surveillance Training (Division of Epidemiology, DDC, Oct 2026)",
-      "AI Agent & Digital Workplace Certification Series (ONDE, Sep 2026)",
-      "Emergency Medical Responder (EMR), CPR & AED Certified"
+      "Emergency Medical Responder (EMR 40-hr), CPR & AED Certified",
+      "Guest Instructor: Pediatric Drowning First-Aid Training Program (2025)",
+      "Academic Conference: PBRI Model for Sustainable Community Health & Well-being",
+      "Emergency Rescue Volunteer: Accident Response & Flood Relief Operations (Nong Khai & Udon Thani)"
     ],
     "activities": [
       {
