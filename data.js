@@ -1,4 +1,4 @@
-// Streamlined public profile & removed redundant sections (PDPA-Safe) — 2026-12-16T09:21:08.981Z
+// Added TO BE NUMBER ONE National Commendation & 5 DIP copyright certificate images (PDPA-Safe) — 2026-12-23T09:33:24.702Z
 const PORTFOLIO_DATA = {
   "th": {
     "ui": {
@@ -570,6 +570,15 @@ const PORTFOLIO_DATA = {
         "image": "assets/patent-27248.jpg"
       },
       {
+        "id": "cert-tobe-phrasamut",
+        "title": "ประกาศเกียรติคุณ ผู้ขับเคลื่อนการดำเนินงานชมรม TO BE NUMBER ONE อำเภอพระสมุทรเจดีย์ (ระดับประเทศ ประจำปี 2569)",
+        "issuer": "จังหวัดสมุทรปราการ (ผู้ว่าราชการจังหวัดสมุทรปราการ)",
+        "date": "27 พฤศจิกายน 2569",
+        "category": "license",
+        "categoryLabel": "ประกาศเกียรติคุณระดับประเทศ",
+        "image": "assets/cert-tobe-phrasamut.jpg"
+      },
+      {
         "id": "cert-mra",
         "title": "หลักสูตรการตรวจประเมินคุณภาพการบันทึกเวชระเบียนสำหรับผู้ป่วยทางกาย (ระบบอิเล็กทรอนิกส์)",
         "issuer": "กรมบัญชีกลาง / สปสช. / สำนักงานประกันสังคม",
@@ -687,6 +696,51 @@ const PORTFOLIO_DATA = {
         "image": "assets/dip-483185.jpg"
       },
       {
+        "id": "cert-dip-486620",
+        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014305 — ระบบบันทึกและประเมินคุณภาพการบันทึกเวชระเบียนตามเกณฑ์ MRA สปสช. (MRA Hub Thailand)",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "18 ธันวาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-486620.jpg"
+      },
+      {
+        "id": "cert-dip-486634",
+        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014332 — ระบบบันทึกและประเมินคุณภาพการบันทึกเวชระเบียนตามเกณฑ์ MRA สปสช. (Smart MRA)",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "22 ธันวาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-486634.jpg"
+      },
+      {
+        "id": "cert-dip-486621",
+        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014302 — ระบบผู้ช่วยคนขึ้นเวรและส่งเวร SBAR อัจฉริยะ (SHIFT-UP)",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "18 ธันวาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-486621.jpg"
+      },
+      {
+        "id": "cert-dip-487259",
+        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014384 — ระบบค้นหาและติดตามหญิงตั้งครรภ์เชิงรุก (SMART ANC)",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "21 ธันวาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-487259.jpg"
+      },
+      {
+        "id": "cert-dip-487260",
+        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014385 — ระบบคัดกรองและแจ้งเตือนการสอบสวนโรคทางระบาดวิทยาอัจฉริยะ (Epi-Triage Alert)",
+        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
+        "date": "21 ธันวาคม 2569",
+        "category": "ip",
+        "categoryLabel": "ทรัพย์สินทางปัญญา",
+        "image": "assets/dip-487260.jpg"
+      },
+      {
         "id": "cert-mpox",
         "title": "หลักสูตรการเฝ้าระวังและป้องกันโรคฝีดาษวานร (Mpox)",
         "issuer": "กรมควบคุมโรค กระทรวงสาธารณสุข",
@@ -721,51 +775,6 @@ const PORTFOLIO_DATA = {
         "category": "mra-digital",
         "categoryLabel": "MRA & ดิจิทัล/ไซเบอร์",
         "image": "assets/cert-ai-agent.jpg"
-      },
-      {
-        "id": "cert-dip-486620",
-        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014305 — ระบบบันทึกและประเมินคุณภาพการบันทึกเวชระเบียนตามเกณฑ์ MRA สปสช. (MRA Hub Thailand)",
-        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
-        "date": "ธันวาคม 2569",
-        "category": "ip",
-        "categoryLabel": "ทรัพย์สินทางปัญญา",
-        "image": "assets/dip-486620.jpg"
-      },
-      {
-        "id": "cert-dip-486634",
-        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014332 — ระบบบันทึกและประเมินคุณภาพการบันทึกเวชระเบียนตามเกณฑ์ MRA สปสช. (Smart MRA)",
-        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
-        "date": "ธันวาคม 2569",
-        "category": "ip",
-        "categoryLabel": "ทรัพย์สินทางปัญญา",
-        "image": "assets/dip-486634.jpg"
-      },
-      {
-        "id": "cert-dip-486621",
-        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014302 — ระบบผู้ช่วยคนขึ้นเวรและส่งเวร SBAR อัจฉริยะ (SHIFT-UP)",
-        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
-        "date": "ธันวาคม 2569",
-        "category": "ip",
-        "categoryLabel": "ทรัพย์สินทางปัญญา",
-        "image": "assets/dip-486621.jpg"
-      },
-      {
-        "id": "cert-dip-487259",
-        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014384 — ระบบค้นหาและติดตามหญิงตั้งครรภ์เชิงรุก (SMART ANC)",
-        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
-        "date": "ธันวาคม 2569",
-        "category": "ip",
-        "categoryLabel": "ทรัพย์สินทางปัญญา",
-        "image": "assets/dip-487259.jpg"
-      },
-      {
-        "id": "cert-dip-487260",
-        "title": "หนังสือรับรองลิขสิทธิ์ ว1.014385 — ระบบคัดกรองและแจ้งเตือนการสอบสวนโรคทางระบาดวิทยาอัจฉริยะ (Epi-Triage Alert)",
-        "issuer": "กรมทรัพย์สินทางปัญญา (DIP)",
-        "date": "ธันวาคม 2569",
-        "category": "ip",
-        "categoryLabel": "ทรัพย์สินทางปัญญา",
-        "image": "assets/dip-487260.jpg"
       }
     ],
     "additionalTrainings": [
@@ -1479,6 +1488,15 @@ const PORTFOLIO_DATA = {
         "image": "assets/patent-27248.jpg"
       },
       {
+        "id": "cert-tobe-phrasamut",
+        "title": "National Commendation — TO BE NUMBER ONE Club Operations Driver, Phra Samut Chedi District (2026)",
+        "issuer": "Samut Prakan Province (Governor of Samut Prakan)",
+        "date": "27 November 2026",
+        "category": "license",
+        "categoryLabel": "National Commendation",
+        "image": "assets/cert-tobe-phrasamut.jpg"
+      },
+      {
         "id": "cert-mra",
         "title": "Electronic Medical Record Audit Quality Assessment Course",
         "issuer": "CGD / NHSO / Social Security Office",
@@ -1596,6 +1614,51 @@ const PORTFOLIO_DATA = {
         "image": "assets/dip-483185.jpg"
       },
       {
+        "id": "cert-dip-486620",
+        "title": "Software Copyright ว1.014305 — MRA Hub Thailand — NHSO Medical Record Audit Recording & Quality Assessment System",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "18 December 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-486620.jpg"
+      },
+      {
+        "id": "cert-dip-486634",
+        "title": "Software Copyright ว1.014332 — Smart MRA — NHSO Medical Record Audit Recording & Quality Assessment System",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "22 December 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-486634.jpg"
+      },
+      {
+        "id": "cert-dip-486621",
+        "title": "Software Copyright ว1.014302 — SHIFT-UP — Smart Shift Handover (SBAR) Assistant System",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "18 December 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-486621.jpg"
+      },
+      {
+        "id": "cert-dip-487259",
+        "title": "Software Copyright ว1.014384 — SMART ANC — Proactive Pregnant Women Tracking & Follow-up System",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "21 December 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-487259.jpg"
+      },
+      {
+        "id": "cert-dip-487260",
+        "title": "Software Copyright ว1.014385 — Epi-Triage Alert — Intelligent Epidemiological Investigation Screening & Alert System",
+        "issuer": "Department of Intellectual Property (DIP)",
+        "date": "21 December 2026",
+        "category": "ip",
+        "categoryLabel": "Intellectual Property",
+        "image": "assets/dip-487260.jpg"
+      },
+      {
         "id": "cert-mpox",
         "title": "Mpox Surveillance & Prevention Certification",
         "issuer": "Department of Disease Control, MOPH",
@@ -1630,51 +1693,6 @@ const PORTFOLIO_DATA = {
         "category": "mra-digital",
         "categoryLabel": "MRA & Cyber",
         "image": "assets/cert-ai-agent.jpg"
-      },
-      {
-        "id": "cert-dip-486620",
-        "title": "Software Copyright ว1.014305 — MRA Hub Thailand — NHSO Medical Record Audit Recording & Quality Assessment System",
-        "issuer": "Department of Intellectual Property (DIP)",
-        "date": "December 2026",
-        "category": "ip",
-        "categoryLabel": "Intellectual Property",
-        "image": "assets/dip-486620.jpg"
-      },
-      {
-        "id": "cert-dip-486634",
-        "title": "Software Copyright ว1.014332 — Smart MRA — NHSO Medical Record Audit Recording & Quality Assessment System",
-        "issuer": "Department of Intellectual Property (DIP)",
-        "date": "December 2026",
-        "category": "ip",
-        "categoryLabel": "Intellectual Property",
-        "image": "assets/dip-486634.jpg"
-      },
-      {
-        "id": "cert-dip-486621",
-        "title": "Software Copyright ว1.014302 — SHIFT-UP — Smart Shift Handover (SBAR) Assistant System",
-        "issuer": "Department of Intellectual Property (DIP)",
-        "date": "December 2026",
-        "category": "ip",
-        "categoryLabel": "Intellectual Property",
-        "image": "assets/dip-486621.jpg"
-      },
-      {
-        "id": "cert-dip-487259",
-        "title": "Software Copyright ว1.014384 — SMART ANC — Proactive Pregnant Women Tracking & Follow-up System",
-        "issuer": "Department of Intellectual Property (DIP)",
-        "date": "December 2026",
-        "category": "ip",
-        "categoryLabel": "Intellectual Property",
-        "image": "assets/dip-487259.jpg"
-      },
-      {
-        "id": "cert-dip-487260",
-        "title": "Software Copyright ว1.014385 — Epi-Triage Alert — Intelligent Epidemiological Investigation Screening & Alert System",
-        "issuer": "Department of Intellectual Property (DIP)",
-        "date": "December 2026",
-        "category": "ip",
-        "categoryLabel": "Intellectual Property",
-        "image": "assets/dip-487260.jpg"
       }
     ],
     "additionalTrainings": [
